@@ -284,6 +284,14 @@
     }
     .st-val.gold { color: var(--gold); }
     .st-val.warn { color: var(--warn); }
+	.st-pre {
+      font-family: system-ui, sans-serif;
+      font-size: 0.68em;
+      font-weight: 500;
+      opacity: 0.72;
+      margin-right: 2px;
+      letter-spacing: 0;
+    }
 
     .status-pill {
       display: inline-block;
@@ -2475,19 +2483,19 @@
       curValEl.className = isEndingSoon ? "st-val warn" : "st-val";
       if (nowH >= fH && nowH < sH) {
         curLblEl.textContent = "U toku • Sabah";
-        curValEl.textContent = `do ${formatHM(sH)}`;
+        curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(sH)}`;
       } else if (nowH >= sH && nowH < dH) {
         curLblEl.textContent = nowH < sH + 0.25 ? "Izlazak sunca" : "Vakat • Duha";
-        curValEl.textContent = nowH < sH + 0.25 ? "Pauza" : `do ${formatHM(dH - 10/60)}`;
+        curValEl.innerHTML = nowH < sH + 0.25 ? "Pauza" : `<span class="st-pre">do</span>${formatHM(dH - 10/60)}`;
       } else if (nowH >= dH && nowH < aH) {
         curLblEl.textContent = `U toku • ${todayTimes[2].name}`;
-        curValEl.textContent = `do ${formatHM(aH)}`;
+        curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(aH)}`;
       } else if (nowH >= aH && nowH < mH) {
         curLblEl.textContent = "U toku • Ikindija";
-        curValEl.textContent = `do ${formatHM(mH)}`;
+        curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(mH)}`;
       } else if (nowH >= mH && nowH < iH) {
         curLblEl.textContent = "U toku • Akšam";
-        curValEl.textContent = `do ${formatHM(iH)}`;
+        curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(iH)}`;
       } else {
         const midH = computeNightMarkers(now, todayTimes).midNight;
         const diffMid = nowH >= iH
@@ -2495,7 +2503,7 @@
           : ((midH < fH && nowH < midH) ? (midH - nowH) : 0);
         if (diffMid > 0) {
           curLblEl.textContent = "U toku • Jacija";
-          curValEl.textContent = `do ${formatHM(midH)}`;
+          curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(midH)}`;
         } else {
           curLblEl.textContent = "Zadnji dio noći";
           curValEl.textContent = "Tehedžud";
@@ -3208,9 +3216,32 @@
       compassStatus.textContent = "Senzor je ugašen radi uštede baterije.";
     }
 
-    document.getElementById("openQiblaBtn").addEventListener("click", () => {
+    function attachCompassListeners() {
+      window.addEventListener("deviceorientationabsolute", onOrientation);
+      window.addEventListener("deviceorientation", onOrientation);
+      compassSensorTimer = setTimeout(() => {
+        if (smoothHeading === null && compassActive) {
+          compassStatus.textContent = "Kompas senzor ne šalje podatke — koristite uputstvo sa Suncem iznad.";
+        }
+      }, 2500);
+      compassActive = true;
+      document.getElementById("startCompassBtn").textContent = "Zaustavi kompas";
+      compassStatus.textContent = "Pomjerajte telefon lagano u obliku osmice (∞) za kalibraciju...";
+    }
+
+    document.getElementById("openQiblaBtn").addEventListener("click", async () => {
       updateQiblaStatic();
       qiblaModal.classList.add("open");
+      if (navigator.permissions && navigator.permissions.query) {
+        try {
+          const st = await navigator.permissions.query({ name: "magnetometer" });
+          if (st.state === "granted" && !compassActive) {
+            attachCompassListeners();
+          } else if (st.state === "denied") {
+            compassStatus.textContent = "Senzor je blokiran. Otvori link u Chrome-u -> ikonica pored adrese -> Dozvole -> Senzori pokreta -> Dozvoli.";
+          }
+        } catch (e) {}
+      }
     });
     document.getElementById("closeQiblaBtn").addEventListener("click", () => { stopCompass(); qiblaModal.classList.remove("open"); });
     qiblaModal.addEventListener("click", e => { if (e.target === qiblaModal) { stopCompass(); qiblaModal.classList.remove("open"); } });
@@ -3223,7 +3254,7 @@
           try { perm = await DeviceOrientationEvent.requestPermission(true); }
           catch (_) { perm = await DeviceOrientationEvent.requestPermission(); }
           if (perm !== "granted") {
-            compassStatus.textContent = "Dozvola odbijena. U Chrome-u otvorite Vaš GitHub link -> ikonica pored adrese -> Dozvole -> Senzori pokreta -> Dozvoli.";
+            compassStatus.textContent = "Dozvola odbijena. U Chrome-u: ikonica pored adrese -> Dozvole -> Senzori pokreta -> Dozvoli.";
             return;
           }
         } catch (err) {
@@ -3231,16 +3262,7 @@
           return;
         }
       }
-      window.addEventListener("deviceorientationabsolute", onOrientation);
-	  window.addEventListener("deviceorientation", onOrientation); // ignorise ako nije absolute
-      compassSensorTimer = setTimeout(() => {
-        if (smoothHeading === null && compassActive) {
-          compassStatus.textContent = "Kompas senzor nije dostupan u ovom pregledniku — koristite Sunce iznad.";
-        }
-      }, 2500);
-      compassActive = true;
-      document.getElementById("startCompassBtn").textContent = "Zaustavi kompas";
-      compassStatus.textContent = "Pomjerajte telefon lagano u obliku osmice (∞) za kalibraciju...";
+      attachCompassListeners();
     });
 
     // Modal Tesbih

@@ -68,7 +68,6 @@
       border-radius: 50%;
       pointer-events: none;
       will-change: transform;
-      transition: translate var(--ptrans, 0.6s var(--ease));
     }
     .bg-orb-1 {
       top: -6%;
@@ -100,7 +99,6 @@
       -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.45) 58%, transparent 92%);
       mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.45) 58%, transparent 92%);
       translate: calc(var(--px, 0) * 0.35px) calc(var(--sy, 0) * -0.07px + var(--py, 0) * 0.35px);
-      transition: translate var(--ptrans, 0.6s var(--ease));
       animation: starBreathe 7s ease-in-out infinite alternate;
     }
     .bg-layer::after {
@@ -112,7 +110,6 @@
       -webkit-mask-image: radial-gradient(circle at 50% 34%, #000 18%, rgba(0, 0, 0, 0.42) 74%, transparent 100%);
       mask-image: radial-gradient(circle at 50% 34%, #000 18%, rgba(0, 0, 0, 0.42) 74%, transparent 100%);
       translate: calc(var(--px, 0) * 0.65px) calc(var(--sy, 0) * -0.13px + var(--py, 0) * 0.65px);
-      transition: translate var(--ptrans, 0.6s var(--ease));
       animation: patDrift 21s ease-in-out infinite alternate;
       will-change: transform;
     }
@@ -4854,32 +4851,49 @@
       updateParallaxScroll(e.target.scrollTop || 0);
     }, { passive: true });
 
-    // Meki odziv slojeva pozadine na dodir/povlacenje prsta
+    // Zero-delay 120Hz parallax na dodir (bez CSS transition kašnjenja)
     let pTouchX = 0, pTouchY = 0, pActive = false;
-    document.querySelector(".app")?.addEventListener("touchstart", (e) => {
+    let pCurX = 0, pCurY = 0, pTargetX = 0, pTargetY = 0, pRaf = null;
+    const rootStyle = document.documentElement.style;
+
+    function tickParallax() {
+      const k = pActive ? 0.48 : 0.16;
+      pCurX += (pTargetX - pCurX) * k;
+      pCurY += (pTargetY - pCurY) * k;
+      if (!pActive && Math.abs(pCurX) < 0.08 && Math.abs(pCurY) < 0.08) {
+        pCurX = 0; pCurY = 0;
+        rootStyle.setProperty("--px", "0");
+        rootStyle.setProperty("--py", "0");
+        pRaf = null;
+        return;
+      }
+      rootStyle.setProperty("--px", pCurX.toFixed(2));
+      rootStyle.setProperty("--py", pCurY.toFixed(2));
+      pRaf = requestAnimationFrame(tickParallax);
+    }
+
+    const appEl = document.querySelector(".app");
+    appEl?.addEventListener("touchstart", (e) => {
       if (e.touches.length !== 1 || document.querySelector(".modal-backdrop.open")) return;
       pTouchX = e.touches[0].clientX;
       pTouchY = e.touches[0].clientY;
       pActive = true;
-      document.documentElement.style.setProperty("--ptrans", "0.1s linear");
     }, { passive: true });
-    document.querySelector(".app")?.addEventListener("touchmove", (e) => {
+    appEl?.addEventListener("touchmove", (e) => {
       if (!pActive || e.touches.length !== 1) return;
-      const dx = Math.max(-22, Math.min(22, (e.touches[0].clientX - pTouchX) * 0.22));
-      const dy = Math.max(-22, Math.min(22, (e.touches[0].clientY - pTouchY) * 0.22));
-      document.documentElement.style.setProperty("--px", dx.toFixed(1));
-      document.documentElement.style.setProperty("--py", dy.toFixed(1));
+      pTargetX = Math.max(-22, Math.min(22, (e.touches[0].clientX - pTouchX) * 0.24));
+      pTargetY = Math.max(-22, Math.min(22, (e.touches[0].clientY - pTouchY) * 0.24));
+      if (!pRaf) pRaf = requestAnimationFrame(tickParallax);
     }, { passive: true });
     const resetTouchParallax = () => {
       if (!pActive) return;
       pActive = false;
-      const rs = document.documentElement.style;
-      rs.setProperty("--ptrans", "0.65s cubic-bezier(0.22, 1, 0.36, 1)");
-      rs.setProperty("--px", "0");
-      rs.setProperty("--py", "0");
+      pTargetX = 0;
+      pTargetY = 0;
+      if (!pRaf) pRaf = requestAnimationFrame(tickParallax);
     };
-    document.querySelector(".app")?.addEventListener("touchend", resetTouchParallax, { passive: true });
-    document.querySelector(".app")?.addEventListener("touchcancel", resetTouchParallax, { passive: true });
+    appEl?.addEventListener("touchend", resetTouchParallax, { passive: true });
+    appEl?.addEventListener("touchcancel", resetTouchParallax, { passive: true });
 
     renderDaily();
     startClock();

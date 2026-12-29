@@ -190,11 +190,11 @@
     }
     .seg-btn.active { color: var(--text); }
 
-    .view { animation: viewIn 0.2s var(--ease) both; }
+    .view { animation: viewIn 0.2s var(--ease); }
     .view.hidden { display: none; }
     @keyframes viewIn {
       from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+      to { opacity: 1; transform: none; }
     }
 
     /* Hero Glass Kartica - sat + U toku | Sljedeci u jednoj cistoj kartici */
@@ -290,7 +290,7 @@
       font-size: 0.68em;
       font-weight: 500;
       opacity: 0.72;
-      margin-right: 2px;
+      margin-right: 5px;
       letter-spacing: 0;
     }
 
@@ -439,10 +439,10 @@
       width: 0%;
       border-radius: 99px;
       background: var(--accent);
-      opacity: 0.72;
+      opacity: 0.78;
       transition: width 0.6s var(--ease);
     }
-    .row.ongoing.warn .row-prog-fill { background: var(--warn); opacity: 0.9; }
+    .row.ongoing.warn .row-prog-fill { background: var(--warn); opacity: 0.92; }
     .row.active {
       background: rgba(255, 255, 255, 0.045);
       border-bottom-color: transparent;
@@ -473,7 +473,7 @@
 
     /* Nocne trecine + trajanje dana/noci */
     .night-strip {
-      margin-top: 8px;
+      margin-top: 9px;
       border-radius: 18px;
       padding: 9px 10px 8px;
       display: grid;
@@ -488,7 +488,7 @@
       grid-column: 1 / -1;
       margin-top: 8px;
       padding-top: 7px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       text-align: center;
       font-size: 11px;
       font-weight: 500;
@@ -2547,7 +2547,7 @@
       const dateStr = `${days[target.getDay()]}, ${String(target.getDate()).padStart(2,"0")}.${String(target.getMonth()+1).padStart(2,"0")}.${target.getFullYear()}.`;
       const dtEl = document.getElementById("dateText");
       dtEl.innerHTML = dayOffset === 0
-        ? `Danas • ${dateStr}`
+        ? `${dateStr}`
         : `<span>${dateStr}</span><span class="return-pill">&#8634; Danas</span>`;
       dtEl.classList.toggle("not-today", dayOffset !== 0);
 
@@ -2920,8 +2920,16 @@
 
     function updateClockAndCountdown() {
       const now = new Date();
-      clockEl.innerHTML =
-        `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}<span class="clock-sec">:${String(now.getSeconds()).padStart(2, "0")}</span>`;
+      const hmStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const secStr = `:${String(now.getSeconds()).padStart(2, "0")}`;
+      const hmEl = document.getElementById("clockHM");
+      const secEl = document.getElementById("clockSec");
+      if (!hmEl || !secEl) {
+        clockEl.innerHTML = `<span id="clockHM">${hmStr}</span><span class="clock-sec" id="clockSec">${secStr}</span>`;
+      } else {
+        if (hmEl.textContent !== hmStr) hmEl.textContent = hmStr;
+        if (secEl.textContent !== secStr) secEl.textContent = secStr;
+      }
 
       const todayTimes = (dayOffset === 0 && lastRenderedTimes) ? lastRenderedTimes : computeTimesSync(now).list;
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();

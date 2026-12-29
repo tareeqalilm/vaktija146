@@ -52,7 +52,6 @@
       background-color: var(--bg-base);
       color: var(--text);
       overflow-x: hidden;
-      overscroll-behavior-y: none; /* Sprečava Chrome pull-to-refresh */
     }
 
     .bg-layer {
@@ -941,7 +940,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s var(--ease);
-      overscroll-behavior: contain;
+      overscroll-behavior-y: contain;
     }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .sheet {
@@ -959,16 +958,26 @@
       will-change: transform;
       box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.55);
       overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .modal-backdrop.open .sheet { transform: translateY(0); }
     .sheet-handle {
-      width: 44px;
+      width: 46px;
       height: 5px;
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.30);
       border-radius: 99px;
       margin: 0 auto 12px;
       cursor: grab;
       touch-action: none;
+      position: relative;
+    }
+    .sheet-handle::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      bottom: -16px;
+      left: -40px;
+      right: -40px;
     }
     .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .sheet-head h2 { font-size: 17px; font-weight: 700; }
@@ -3515,7 +3524,7 @@
       guideModal.classList.add("open");
     });
 	
-	// Univerzalni Swipe-to-Dismiss (povlačenje kartice prema dole za zatvaranje)
+	// Univerzalni lagani Swipe-to-Dismiss (povlačenje kartice prema dole)
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
       const sheet = backdrop.querySelector(".sheet");
       if (!sheet) return;
@@ -3523,42 +3532,46 @@
       let startY = 0;
       let currentY = 0;
       let isDragging = false;
-      let canDrag = false;
+      let isTop = false;
 
       sheet.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1) return;
         startY = e.touches[0].clientY;
         currentY = startY;
-        // Dozvoli povlačenje ako je dodir na ručkici ili ako je sadržaj na samom vrhu
-        const onHandle = !!e.target.closest(".sheet-handle, .sheet-head");
-        canDrag = onHandle || sheet.scrollTop <= 0;
+        isTop = sheet.scrollTop <= 0;
         isDragging = false;
       }, { passive: true });
 
       sheet.addEventListener("touchmove", (e) => {
-        if (!canDrag || e.touches.length !== 1) return;
+        if (e.touches.length !== 1) return;
         const y = e.touches[0].clientY;
         currentY = y;
         const deltaY = y - startY;
 
-        if (deltaY > 6) {
+        // Ako je na vrhu i prst vuče prema dole — povuci karticu
+        if (isTop && deltaY > 8) {
           isDragging = true;
           sheet.style.transition = "none";
           sheet.style.transform = `translateY(${deltaY}px)`;
-          if (e.cancelable) e.preventDefault(); // Blokira Chrome pull-to-refresh
-        } else if (deltaY < 0 && sheet.scrollTop > 0) {
-          canDrag = false;
+          if (e.cancelable) e.preventDefault(); // Blokira refresh samo dok vučete karticu prema dole
+        } else if (deltaY < 0) {
+          // Prst ide prema gore (skroluje sadržaj teksta) — ne ometaj
+          isTop = false;
+          if (isDragging) {
+            isDragging = false;
+            sheet.style.transition = "";
+            sheet.style.transform = "";
+          }
         }
       }, { passive: false });
 
       const finishDrag = () => {
         if (!isDragging) return;
         isDragging = false;
-        canDrag = false;
         const deltaY = currentY - startY;
 
-        if (deltaY > 95) {
-          // Prevukao dovoljno — dovrši glatko zatvaranje
+        if (deltaY > 85) {
+          // Prevučeno dovoljno za zatvaranje
           sheet.style.transition = "transform 0.2s var(--ease)";
           sheet.style.transform = "translateY(100%)";
           setTimeout(() => {
@@ -3569,7 +3582,7 @@
             else backdrop.classList.remove("open");
           }, 180);
         } else {
-          // Nije povukao dovoljno — vrati karticu meko na vrh
+          // Nije povučeno dovoljno — vrati karticu glatko nazad
           sheet.style.transition = "transform 0.2s var(--ease)";
           sheet.style.transform = "translateY(0)";
           setTimeout(() => {
@@ -3579,11 +3592,11 @@
         }
       };
 
-      sheet.addEventListener("touchend", finishDrag);
-      sheet.addEventListener("touchcancel", finishDrag);
+      sheet.addEventListener("touchend", finishDrag, { passive: true });
+      sheet.addEventListener("touchcancel", finishDrag, { passive: true });
     });
-
-    // Toast helper
+	
+	// Toast helper
     let toastTimer = null;
     function showToast(msg) {
       const t = document.getElementById("toast");

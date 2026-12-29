@@ -7,6 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Vaktija 14.6°</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="vaktija-icon.png" />
   <style>
@@ -197,7 +200,11 @@
     /* Hero Glass Kartica - cist sat bez guzve */
     .hero {
       border-radius: 22px;
-      padding: 15px 18px 14px;
+      padding: 14px 18px 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       margin-bottom: 8px;
       background: linear-gradient(180deg, var(--accent-soft) 0%, var(--glass) 84%);
@@ -217,12 +224,21 @@
       margin-bottom: 4px;
     }
     .clock {
-      font-size: 44px;
-      font-weight: 700;
-      letter-spacing: 1px;
+      display: block;
+      font-family: "Barlow Condensed", system-ui, sans-serif;
+      font-size: 62px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
       font-variant-numeric: tabular-nums;
-      line-height: 1.06;
+      line-height: 0.96;
       color: #ffffff;
+    }
+    .clock-sec {
+      font-size: 0.56em;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 3px;
+      letter-spacing: 0.5px;
     }
 
     /* Posebna kartica ispod sata: U toku | Sljedeci */
@@ -387,6 +403,7 @@
       font-size: 17px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+	  font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 21px; letter-spacing: 0.4px;
     }
     .row.active .row-time { color: var(--accent-light); }
 
@@ -567,6 +584,48 @@
     .acc-chev { display: flex; color: var(--muted); transform: rotate(-90deg); }
     .acc-card:active { transform: scale(0.986); transition: transform 0.12s var(--ease); }
     .acc-body { display: none; }
+    .acc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .card-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .num-list { display: flex; flex-direction: column; gap: 6px; }
+    .num-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 9px 11px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.065);
+      border-radius: 13px;
+    }
+    .num-idx {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-idx.rukn { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+    .num-idx.wajib { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+    .num-txt { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .num-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 
     .guide-sheet-meta {
       display: flex;
@@ -610,6 +669,115 @@
     .toast.show {
       opacity: 1;
       transform: translate(-50%, 0);
+    }
+	
+	/* Sub-tabovi unutar Vodica (Rekati / Namaz / Post) */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .sub-tab {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+    .gsub.hidden { display: none; }
+
+    /* Unutar Bottom Sheet-a za Namaz / Abdest */
+    .rk-switch {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .rk-btn {
+      flex: 1;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rk-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-light);
+    }
+    .s-step {
+      padding: 11px 12px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+    .s-step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .s-step-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .s-step-body { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .s-step-body strong { color: var(--text); }
+    .s-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .t-rukn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .t-wajib { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .t-sunnah { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+	.t-cond { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); }
+    .num-idx.cond { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.34); color: #7dd3fc; }
+    .s-src {
+      display: block;
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: var(--accent-light);
+      opacity: 0.85;
+    }
+    .ar-line {
+      direction: rtl;
+      text-align: right;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #ffffff;
+      margin: 6px 0 4px;
+      font-family: "Amiri", "Traditional Arabic", serif;
+    }
+    .tr-line { font-size: 12px; color: var(--accent-light); font-style: italic; margin-bottom: 3px; }
+    .sheet-note {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
     }
 
     .info-footer {
@@ -1059,157 +1227,225 @@
 
     <!-- 3. VODIČ PO SUNNETU / SELEFU -->
     <div id="guideView" class="view hidden">
-      <div class="guide-wrap" id="guideWrap">
-        <div class="guide-toggles">
-          <button type="button" class="g-toggle active" data-filter="all">Sve</button>
-          <button type="button" class="g-toggle" data-filter="fard">Farz</button>
-          <button type="button" class="g-toggle" data-filter="muakkadah">12 Mu'ekkede</button>
-          <button type="button" class="g-toggle" data-filter="extra">Nafile</button>
-          <button type="button" class="g-toggle" data-filter="witr">Vitr</button>
-        </div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-gsub="rekati">Rekati</button>
+        <button type="button" class="sub-tab" data-gsub="namaz">Namaz i Abdest</button>
+        <button type="button" class="sub-tab" data-gsub="post">Post</button>
+      </div>
 
-        <div class="glass guide-card">
-          <table class="guide-tbl">
-            <thead>
-              <tr>
-                <th>Namaz</th>
-                <th>Prije</th>
-                <th>Farz</th>
-                <th>Poslije</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Sabah</td>
-                <td><span class="r-badge b-muakkadah">2</span></td>
-                <td><span class="r-badge b-fard">2</span></td>
-                <td><span class="r-badge empty">—</span></td>
-              </tr>
-              <tr>
-                <td>Podne</td>
-                <td><span class="r-badge b-muakkadah">2+2</span></td>
-                <td><span class="r-badge b-fard">4</span></td>
-                <td><span class="r-badge b-muakkadah">2</span></td>
-              </tr>
-              <tr>
-                <td>Ikindija</td>
-                <td><span class="r-badge b-extra">2+2</span></td>
-                <td><span class="r-badge b-fard">4</span></td>
-                <td><span class="r-badge empty">—</span></td>
-              </tr>
-              <tr>
-                <td>Akšam</td>
-                <td><span class="r-badge b-extra">2</span></td>
-                <td><span class="r-badge b-fard">3</span></td>
-                <td><span class="r-badge b-muakkadah">2</span></td>
-              </tr>
-              <tr>
-                <td>Jacija</td>
-                <td><span class="r-badge b-extra">2</span></td>
-                <td><span class="r-badge b-fard">4</span></td>
-                <td><span class="r-badge b-muakkadah">2</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <!-- SUB-TAB 1: REKATI -->
+      <div id="gsubRekati" class="gsub">
+        <div class="guide-wrap" id="guideWrap">
+          <div class="guide-toggles">
+            <button type="button" class="g-toggle active" data-filter="all">Sve</button>
+            <button type="button" class="g-toggle" data-filter="fard">Farz</button>
+            <button type="button" class="g-toggle" data-filter="muakkadah">12 Mu'ekkede</button>
+            <button type="button" class="g-toggle" data-filter="extra">Nafile</button>
+            <button type="button" class="g-toggle" data-filter="witr">Vitr</button>
+          </div>
 
-        <div class="hadith-note">
-          <strong>12 potvrđenih sunneta (Mu'ekkede):</strong> „Ko u toku dana i noći klanja 12 rekata mimo farza, Allah će mu sagraditi kuću u Džennetu.“ (Muslim)
-        </div>
+          <div class="glass guide-card">
+            <table class="guide-tbl">
+              <thead>
+                <tr><th>Namaz</th><th>Prije</th><th>Farz</th><th>Poslije</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sabah</td><td><span class="r-badge b-muakkadah">2</span></td><td><span class="r-badge b-fard">2</span></td><td><span class="r-badge empty">—</span></td></tr>
+                <tr><td>Podne</td><td><span class="r-badge b-muakkadah">2+2</span></td><td><span class="r-badge b-fard">4</span></td><td><span class="r-badge b-muakkadah">2</span></td></tr>
+                <tr><td>Ikindija</td><td><span class="r-badge b-extra">2+2</span></td><td><span class="r-badge b-fard">4</span></td><td><span class="r-badge empty">—</span></td></tr>
+                <tr><td>Akšam</td><td><span class="r-badge b-extra">2</span></td><td><span class="r-badge b-fard">3</span></td><td><span class="r-badge b-muakkadah">2</span></td></tr>
+                <tr><td>Jacija</td><td><span class="r-badge b-extra">2</span></td><td><span class="r-badge b-fard">4</span></td><td><span class="r-badge b-muakkadah">2</span></td></tr>
+              </tbody>
+            </table>
+          </div>
 
-        <div class="sec-head">Dobrovoljni namazi i propisi</div>
+          <div class="hadith-note">
+            <strong>12 potvrđenih sunneta (Mu'ekkede):</strong> „Ko u toku dana i noći klanja 12 rekata mimo farza, Allah će mu sagraditi kuću u Džennetu.“ (Muslim)
+          </div>
+
+          <div class="sec-head">Dobrovoljni namazi i propisi</div>
+          <div class="acc-list">
+            <div class="glass acc-card extra-prayer-card card-witr">
+              <div class="acc-top">
+                <div class="acc-left">
+                  <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span>
+                  <div><div class="acc-title">Vitr namaz</div><div class="acc-sub">Od jacije do pojave zore</div></div>
+                </div>
+                <div class="acc-right"><span class="r-badge b-witr">1, 3+</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              </div>
+              <div class="acc-body"><div class="acc-text">
+                Poslanik ﷺ je rekao: <strong>„Učinite zadnji namaz noći neparnim (vitr).“</strong> (Buhari i Muslim). Vrijeme vitra traje <strong>sve do pojave zore (sabaha)</strong> — ko se nada da će ustati krajem noći, bolje je da ga ostavi za kraj noći (Muslim 755).
+              </div></div>
+            </div>
+
+            <div class="glass acc-card extra-prayer-card card-extra-prayer">
+              <div class="acc-top">
+                <div class="acc-left">
+                  <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M18 12l.8 2.2L21 15l-2.2.8L18 18l-.8-2.2L15 15l2.2-.8z"/></svg></span>
+                  <div><div class="acc-title">Tehedžud (Noćni namaz)</div><div class="acc-sub" id="guideNightSub">Najbolje u zadnjoj trećini noći</div></div>
+                </div>
+                <div class="acc-right"><span class="r-badge b-tahajjud">2+2...</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              </div>
+              <div class="acc-body"><div class="acc-text">
+                Najvredniji namaz nakon propisanih farzova. Klanja se <strong>dva po dva rekata</strong> (Buhari 990, Muslim 749), a zatim se završava vitrom. Najbolje vrijeme je <strong>zadnja trećina noći</strong>.
+              </div></div>
+            </div>
+
+            <div class="glass acc-card extra-prayer-card card-extra-prayer">
+              <div class="acc-top">
+                <div class="acc-left">
+                  <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V3"/><path d="M4.93 10.93l1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="M19.07 10.93l-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span>
+                  <div><div class="acc-title">Duha namaz</div><div class="acc-sub">Jutarnji namaz (nakon izlaska)</div></div>
+                </div>
+                <div class="acc-right"><span class="r-badge b-extra">2 do 8</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              </div>
+              <div class="acc-body"><div class="acc-text">
+                Klanja se od momenta kada sunce odskoči (~15 min nakon izlaska) pa do pred zeval (~10 min pred podne). <strong>2 rekata Duha namaza zamjenjuju sadaku za svaki od 360 zglobova</strong> (Muslim).
+              </div></div>
+            </div>
+
+            <div class="glass acc-card">
+              <div class="acc-top">
+                <div class="acc-left">
+                  <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg></span>
+                  <div><div class="acc-title">Vremena zabrane nafile</div><div class="acc-sub" id="forbiddenTodaySub">Današnji termini</div></div>
+                </div>
+                <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              </div>
+              <div class="acc-body"><div class="acc-text" id="forbiddenDetails">
+                Po hadisu u Muslimu, zabranjeno je klanjati dobrovoljne namaze u 3 kratka termina: pri izlasku sunca (~15 min), kada je sunce u zenitu (~10 min pred podne) i pri zalasku sunca (~15 min pred akšam).
+              </div></div>
+            </div>
+
+            <div class="glass acc-card">
+              <div class="acc-top">
+                <div class="acc-left">
+                  <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 7a5 5 0 0 1 0 10" fill="currentColor" fill-opacity="0.22"/></svg></span>
+                  <div><div class="acc-title">Vrijeme jacije (po Sunnetu)</div><div class="acc-sub">Traje do polovine noći</div></div>
+                </div>
+                <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              </div>
+              <div class="acc-body"><div class="acc-text">
+                Po vjerodostojnom hadisu u Sahih Muslimu (612), <strong>vrijeme jacije traje do polovine noći</strong> (sredina između akšama i zore). Ne treba je bez opravdanog razloga odgađati poslije polovine noći.
+              </div></div>
+            </div>
+
+            <div class="glass acc-card" id="fridayGuideCard">
+              <div class="acc-top">
+                <div class="acc-left">
+                  <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11c0-4 3.5-7 8-9 4.5 2 8 5 8 9v9"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span>
+                  <div><div class="acc-title">Adabi Petka (Džuma)</div><div class="acc-sub">Sunneti najodabranijeg dana u sedmici</div></div>
+                </div>
+                <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              </div>
+              <div class="acc-body"><div class="acc-text">
+                • <strong>Gusul (kupanje)</strong>, čista odjeća i miris (Buhari)<br>
+                • <strong>Učenje sure El-Kehf</strong> (svjetlo između dva petka)<br>
+                • <strong>Puno salavata</strong> na Poslanika ﷺ<br>
+                • <strong>Rani dolazak</strong> na džumu i slušanje hutbe<br>
+                • <strong>Zadnji sahat pred akšam:</strong> vrijeme kada se dova posebno prima (Buhari i Muslim)
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: NAMAZ I ABDEST (PO SUNNETU I SELEFU) -->
+      <div id="gsubNamaz" class="gsub hidden">
+        <div class="sec-head" style="margin-top:2px;">Osnove po Kur'anu, Sunnetu i Selefu</div>
         <div class="acc-list">
-          <div class="glass acc-card extra-prayer-card card-witr">
+          <div class="glass acc-card salah-card" data-salah="conditions">
             <div class="acc-top">
-              <div>
-                <div class="acc-title">Vitr namaz</div>
-                <div class="acc-sub">Od jacije do pojave zore</div>
-              </div>
-              <div class="acc-right">
-                <span class="r-badge b-witr">1, 3+</span>
-                <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-              </div>
-            </div>
-            <div class="acc-body"><div class="acc-text">
-              Poslanik ﷺ je rekao: <strong>„Učinite zadnji namaz noći neparnim (vitr).“</strong> (Buhari i Muslim). Vrijeme vitra traje <strong>sve do pojave zore (sabaha)</strong> — ko se nada da će ustati krajem noći, bolje je da ga ostavi za kraj noći (Muslim 755).
-            </div></div>
-          </div>
-
-          <div class="glass acc-card extra-prayer-card card-extra-prayer">
-            <div class="acc-top">
-              <div>
-                <div class="acc-title">Tehedžud (Noćni namaz)</div>
-                <div class="acc-sub" id="guideNightSub">Najbolje u zadnjoj trećini noći</div>
-              </div>
-              <div class="acc-right">
-                <span class="r-badge b-tahajjud">2+2...</span>
-                <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-              </div>
-            </div>
-            <div class="acc-body"><div class="acc-text">
-              Najvredniji namaz nakon propisanih farzova. Klanja se <strong>dva po dva rekata</strong> (Buhari i Muslim), a zatim se završava vitrom. Najbolje vrijeme je <strong>zadnja trećina noći</strong>.
-            </div></div>
-          </div>
-
-          <div class="glass acc-card extra-prayer-card card-extra-prayer">
-            <div class="acc-top">
-              <div>
-                <div class="acc-title">Duha namaz</div>
-                <div class="acc-sub">Jutarnji namaz (nakon izlaska sunca)</div>
-              </div>
-              <div class="acc-right">
-                <span class="r-badge b-extra">2 do 8</span>
-                <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-              </div>
-            </div>
-            <div class="acc-body"><div class="acc-text">
-              Klanja se od momenta kada sunce odskoči (cca 15 min nakon izlaska) pa do pred zeval (10 min pred podne). <strong>2 rekata Duha namaza zamjenjuju sadaku za svaki od 360 zglobova</strong> (Muslim).
-            </div></div>
-          </div>
-
-          <div class="glass acc-card">
-            <div class="acc-top">
-              <div>
-                <div class="acc-title">Vremena zabrane nafile</div>
-                <div class="acc-sub" id="forbiddenTodaySub">Današnji termini</div>
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <div><div class="acc-title">Uslovi namaza (9)</div><div class="acc-sub">Šurutus-salah • Prije početka</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
-            <div class="acc-body"><div class="acc-text" id="forbiddenDetails">
-              Po hadisu u Muslimu, zabranjeno je klanjati dobrovoljne namaze u 3 kratka termina: pri izlasku sunca (~15 min), kada je sunce u zenitu (~10 min pred podne) i pri zalasku sunca (~15 min pred akšam).
-            </div></div>
           </div>
 
-          <div class="glass acc-card">
+          <div class="glass acc-card salah-card" data-salah="wudu">
             <div class="acc-top">
-              <div><div class="acc-title">Vrijeme jacije (po Sunnetu)</div><div class="acc-sub">Traje do polovine noći</div></div>
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+                <div><div class="acc-title">Abdest po Sunnetu</div><div class="acc-sub">1× obavezno • 3× sunnet • Dova</div></div>
+              </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
-            <div class="acc-body"><div class="acc-text">
-              Po vjerodostojnom hadisu u Sahih Muslimu (612), <strong>vrijeme jacije traje do polovine noći</strong> (sredina između akšama i zore). Ne treba je bez opravdanog razloga odgađati poslije polovine noći.
-            </div></div>
           </div>
 
-          <div class="glass acc-card" id="fridayGuideCard">
+          <div class="glass acc-card salah-card" data-salah="istinja">
             <div class="acc-top">
-              <div><div class="acc-title">Adabi Petka (Džuma)</div><div class="acc-sub">Sunneti najodabranijeg dana u sedmici</div></div>
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9z"/></svg></span>
+                <div><div class="acc-title">Istindža i čistoća</div><div class="acc-sub">Voda, papir, adabi i vesvesa</div></div>
+              </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
-            <div class="acc-body"><div class="acc-text">
-              • <strong>Gusul (kupanje)</strong>, čista odjeća i miris (Buhari)<br>
-              • <strong>Učenje sure El-Kehf</strong> (svjetlo između dva petka)<br>
-              • <strong>Puno salavata</strong> na Poslanika ﷺ<br>
-              • <strong>Rani dolazak</strong> na džumu i slušanje hutbe<br>
-              • <strong>Zadnji sahat pred akšam:</strong> vrijeme kada se dova posebno prima (Buhari i Muslim)
-            </div></div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="prayer">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11c0-4 3.5-7 8-9 4.5 2 8 5 8 9v9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg></span>
+                <div><div class="acc-title">Kako se klanja namaz</div><div class="acc-sub">Korak po korak • 2, 3 ili 4 rekata</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="pillars">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                <div><div class="acc-title">Ruknovi i vadžibi (14 + 8)</div><div class="acc-sub">Pregledno numerisana lista</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="recitation">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                <div><div class="acc-title">Šta se uči u namazu</div><div class="acc-sub">Arapski, transkripcija i izvori</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="masbuq">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+                <div><div class="acc-title">Kašnjenje na namaz (Mesbuk)</div><div class="acc-sub">Kad se rekat računa i kako dopuniti</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="sahw">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+                <div><div class="acc-title">Sehvi-sedžda i kvaritelji</div><div class="acc-sub">Prije / poslije selama • Šta kvari</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="sec-head">Sunnet post</div>
+      <!-- SUB-TAB 3: SUNNET POST -->
+      <div id="gsubPost" class="gsub hidden">
+        <div class="sec-head" style="margin-top:2px;">Raspored dobrovoljnog posta</div>
         <div class="acc-list">
           <div class="glass acc-card">
             <div class="acc-top">
-              <div><div class="acc-title">Ponedjeljak i Četvrtak</div><div class="acc-sub">Sedmični sunnet post</div></div>
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                <div><div class="acc-title">Ponedjeljak i Četvrtak</div><div class="acc-sub">Sedmični sunnet post</div></div>
+              </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
             <div class="acc-body"><div class="acc-text">
@@ -1219,7 +1455,10 @@
 
           <div class="glass acc-card">
             <div class="acc-top">
-              <div><div class="acc-title">Bijeli dani (13., 14. i 15.)</div><div class="acc-sub">Svakog hidžretskog mjeseca</div></div>
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/></svg></span>
+                <div><div class="acc-title">Bijeli dani (13., 14. i 15.)</div><div class="acc-sub">Svakog hidžretskog mjeseca</div></div>
+              </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
             <div class="acc-body"><div class="acc-text">
@@ -1229,7 +1468,10 @@
 
           <div class="glass acc-card">
             <div class="acc-top">
-              <div><div class="acc-title">Prvih 9 dana Zul-hidždžeta i Arefat</div><div class="acc-sub">Najodabraniji dani u godini</div></div>
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+                <div><div class="acc-title">Prvih 9 dana Zul-hidždžeta i Arefat</div><div class="acc-sub">Najodabraniji dani u godini</div></div>
+              </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
             <div class="acc-body"><div class="acc-text">
@@ -1239,7 +1481,10 @@
 
           <div class="glass acc-card">
             <div class="acc-top">
-              <div><div class="acc-title">Tašu'a i Ašura (9. i 10. Muharrem)</div><div class="acc-sub">Početak hidžretske godine</div></div>
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+                <div><div class="acc-title">Tašu'a i Ašura (9. i 10. Muharrem)</div><div class="acc-sub">Početak hidžretske godine</div></div>
+              </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
             <div class="acc-body"><div class="acc-text">
@@ -1249,7 +1494,10 @@
 
           <div class="glass acc-card">
             <div class="acc-top">
-              <div><div class="acc-title">6 dana Ševvala &amp; Mjesec Ša'ban</div><div class="acc-sub">Prije i poslije Ramazana</div></div>
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></span>
+                <div><div class="acc-title">6 dana Ševvala &amp; Mjesec Ša'ban</div><div class="acc-sub">Prije i poslije Ramazana</div></div>
+              </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
             <div class="acc-body"><div class="acc-text">
@@ -2092,10 +2340,8 @@
 
     function updateClockAndCountdown() {
       const now = new Date();
-      clockEl.textContent =
-        String(now.getHours()).padStart(2, "0") + ":" +
-        String(now.getMinutes()).padStart(2, "0") + ":" +
-        String(now.getSeconds()).padStart(2, "0");
+      clockEl.innerHTML =
+        `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}<span class="clock-sec">:${String(now.getSeconds()).padStart(2, "0")}</span>`;
 
       const todayTimes = (dayOffset === 0 && lastRenderedTimes) ? lastRenderedTimes : computeTimesSync(now).list;
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
@@ -2318,6 +2564,339 @@
       });
     });
 
+    // Sub-tabovi unutar Vodica (Rekati | Namaz | Post)
+    document.querySelectorAll(".sub-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.gsub;
+        document.querySelectorAll(".sub-tab").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("gsubRekati").classList.toggle("hidden", t !== "rekati");
+        document.getElementById("gsubNamaz").classList.toggle("hidden", t !== "namaz");
+        document.getElementById("gsubPost").classList.toggle("hidden", t !== "post");
+      });
+    });
+
+    // Provjereni podaci po Kur'anu, Sunnetu i ulemi selefa
+    const stepHtml = (title, tagCls, tagTxt, body, src) => `
+      <div class="s-step">
+        <div class="s-step-head">
+          <div class="s-step-title">${title}</div>
+          ${tagTxt ? `<span class="s-tag ${tagCls}">${tagTxt}</span>` : ""}
+        </div>
+        <div class="s-step-body">${body}${src ? `<span class="s-src">${src}</span>` : ""}</div>
+      </div>`;
+
+    const buildNumList = (items, cls) => `<div class="num-list">` + items.map(([t, s], i) => `
+      <div class="num-row">
+        <span class="num-idx ${cls}">${i + 1}</span>
+        <div><div class="num-txt">${t}</div>${s ? `<div class="num-sub">${s}</div>` : ""}</div>
+      </div>`).join("") + `</div>`;
+
+    const buildPillarsView = (mode) => {
+      const sw = `<div class="rk-switch">
+        <button type="button" class="rk-btn ${mode==="rukn"?"active":""}" data-tabv="rukn">14 Ruknova</button>
+        <button type="button" class="rk-btn ${mode==="wajib"?"active":""}" data-tabv="wajib">8 Vadžiba</button>
+      </div>`;
+      if (mode === "rukn") {
+        return sw + `<div class="sheet-note">Namjerno izostavljanje kvari namaz. Iz zaborava se <strong>mora nadoknaditi</strong> (+ sehvi-sedžda). <em>(Po Ibn Bazu; neki učenjaci broj ruknova/vadžiba svrstavaju malo drugačije u detaljima.)</em></div>` +
+          buildNumList([
+            ["Stajanje kod farza", "Za onoga ko je u mogućnosti"],
+            ["Početni tekbir", "Tekbiratul-ihram (Allahu Ekber)"],
+            ["Učenje sure El-Fatiha", "Na svakom rekatu (Buhari 756, Muslim 394)"],
+            ["Ruku'", "Pregibanje ravnih leđa"],
+            ["Dizanje sa ruku'a", "Napuštanje ruku'a"],
+            ["Potpuno ispravljanje", "Stajanje uspravno poslije ruku'a"],
+            ["Sedžda na 7 kostiju", "Čelo s nosom, dlanovi, koljena, prsti stopala (Buhari 812)"],
+            ["Dizanje sa sedžde", "Podizanje glave sa tla"],
+            ["Sjedenje između dvije sedžde", "Kratko smirivanje"],
+            ["Smirenost (Tuma'nina)", "U svakom pokretu (Buhari 6667)"],
+            ["Zadnji tešehhud", "Et-Tehijjatu na kraju namaza"],
+            ["Sjedenje za zadnji tešehhud", "Položaj iftiraš ili teverruk"],
+            ["Salavat na Poslanika ﷺ", "U zadnjem sjedenju (hanbelijski / Ibn Baz stav)"],
+            ["Dva selama (Teslim)", "Desno pa lijevo (dio uleme smatra prvi selam ruknom)"]
+          ], "rukn");
+      }
+      return sw + `<div class="sheet-note">Namjerno izostavljanje kvari namaz. Iz zaborava se <strong>ne vraćaš</strong> ako si prešao na sljedeći rukn, nego činiš <strong>sehvi-sedždu</strong>.</div>` +
+        buildNumList([
+          ["Svi prelazni tekbiri", "Osim početnog tekbira"],
+          ["Semi'allahu limen hamideh", "Za imama i onoga ko klanja sam"],
+          ["Rabbena ve lekel-hamd", "Za sve: imam, muktedija i sam"],
+          ["Subhane Rabbijel-Azim", "1× vadžib na ruku'u (3× sunnet)"],
+          ["Subhane Rabbijel-E'ala", "1× vadžib na sedždi (3× sunnet)"],
+          ["Rabbighfir li", "1× vadžib po Ibn Bazu/hanbelijama (većina: sunnet)"],
+          ["Prvi tešehhud", "Kod 3- i 4-rekatnih namaza"],
+          ["Sjedenje za prvi tešehhud", "Kratko sjedenje poslije 2. rekata"]
+        ], "wajib");
+    };
+
+    const buildSahwView = (mode) => {
+      const sw = `<div class="rk-switch">
+        <button type="button" class="rk-btn ${mode==="sahw"?"active":""}" data-tabv="sahw">Sehvi-sedžda</button>
+        <button type="button" class="rk-btn ${mode==="breaks"?"active":""}" data-tabv="breaks">Šta kvari namaz</button>
+      </div>`;
+      if (mode === "sahw") {
+        return sw + `<div class="sheet-note"><strong>2 dodatne sedžde</strong> zbog zaborava — propisane iz 3 razloga: <strong>višak, manjak ili sumnja</strong> (šejh Ibn Usejmin).</div>` +
+          stepHtml("Manjak (izostavljen vadžib)", "t-wajib", "Prije selama",
+            "Zaboravio si npr. prvo sjedenje i već si ustao na 3. rekat — ne vraćaš se, nego učiniš 2 sedžde <strong>prije selama</strong>.",
+            "Buhari 1224 • Muslim 570") +
+          stepHtml("Sumnja (ne znaš šta preteže)", "t-wajib", "Prije selama",
+            "Uzmi <strong>manji broj</strong> (između 3 i 4 uzmi 3), dovrši namaz i učini 2 sedžde <strong>prije selama</strong>.",
+            "Sahih Muslim 571") +
+          stepHtml("Višak greškom", "t-sunnah", "Poslije selama",
+            "Dodao si rekat, ruku' ili sedždu nenamjerno — predaj selam, pa učini 2 sedžde i ponovo predaj selam.",
+            "Buhari 401 • Muslim 572") +
+          stepHtml("Prerani selam", "t-sunnah", "Poslije selama",
+            "Ako se ubrzo sjetiš, ustani i dopuni što fali, predaj selam, pa 2 sedžde i selam.",
+            "Buhari 482 • Muslim 573") +
+          stepHtml("Sumnja (jedno mišljenje preteže)", "t-sunnah", "Poslije selama",
+            "Dovrši namaz po onome što ti je vjerovatnije, predaj selam, pa 2 sedžde i selam.",
+            "Buhari 401 • Muslim 572");
+      }
+      return sw + buildNumList([
+        ["Namjerno izostavljanje uslova, rukna ili vadžiba", "Bez opravdanog razloga"],
+        ["Namjeran govor mimo zikra", "Čak i jedna riječ svjesno"],
+        ["Glasno smijanje", "Prekida namaz"],
+        ["Jelo i piće", "Namjerno konzumiranje tokom namaza"],
+        ["Gubitak abdesta", "Potreban je novi abdest"],
+        ["Puno nepotrebnih pokreta", "Uzastopno i bez potrebe"],
+        ["Svjesno okretanje od Kible", "Čitavim tijelom bez opravdanja"]
+      ], "rukn");
+    };
+
+    const buildPrayerSteps = (rakahs) => {
+      let html = `<div class="rk-switch">
+        <button type="button" class="rk-btn ${rakahs===2?"active":""}" data-rk="2">2 rekata</button>
+        <button type="button" class="rk-btn ${rakahs===3?"active":""}" data-rk="3">3 rekata</button>
+        <button type="button" class="rk-btn ${rakahs===4?"active":""}" data-rk="4">4 rekata</button>
+      </div>`;
+      html += stepHtml("1. Nijet i početni tekbir", "t-rukn", "Rukn",
+        "Nijet u srcu (<em>uslov</em>, bez izgovaranja naglas). Podigni ruke (<em>sunnet</em>) u visini ramena ili ušiju i reci <strong>Allahu Ekber</strong> (<em>rukn</em>). Pogled na mjesto sedžde.",
+        "Buhari 735 • Muslim 390");
+      html += stepHtml("2. Stajanje i učenje Fatihe", "t-rukn", "Fatiha: Rukn",
+        "• <strong>Sunnet:</strong> Desna ruka preko lijeve na prsa, <em>istiftah</em> dova, tiho <em>E'uzu</em> i <em>Bismillah</em>, te dodatna sura (na 1. i 2. rekatu).<br>• <strong>Rukn:</strong> Sura <strong>El-Fatiha</strong> na svakom rekatu.",
+        "Buhari 740, 756 • Muslim 394, 401 • Ibn Huzejme 479");
+      html += stepHtml("3. Ruku' (pregibanje)", "t-rukn", "Rukn + Vadžib",
+        "• <strong>Sunnet:</strong> Podizanje ruku + 3× zikr.<br>• <strong>Vadžib:</strong> Prelazni <em>Allahu Ekber</em> i 1× <strong>Subhane Rabbijel-Azim</strong>.<br>• <strong>Rukn:</strong> Ravna leđa, ruke na koljenima i smirenost.",
+        "Buhari 735, 6667 • Muslim 390 • Ebu Davud 870");
+      html += stepHtml("4. Ispravljanje (I'tidal)", "t-rukn", "Rukn + Vadžib",
+        "• <strong>Rukn:</strong> Potpuno ispravljanje i smirenost.<br>• <strong>Vadžib:</strong> <em>Semi'allahu limen hamideh</em> (imam/sam), pa <strong>Rabbena ve lekel-hamd</strong> (svi).<br>• <strong>Sunnet:</strong> Podizanje ruku.",
+        "Buhari 735 • Muslim 390");
+      html += stepHtml("5. Sedžda (7 tačaka)", "t-rukn", "Rukn + Vadžib",
+        "• <strong>Rukn:</strong> Spuštanje na <strong>7 tačaka</strong> (čelo s nosom, dlanovi, koljena, prsti stopala ka Kibli) + smirenost.<br>• <strong>Vadžib:</strong> <em>Allahu Ekber</em> i 1× <strong>Subhane Rabbijel-E'ala</strong> (3× sunnet).",
+        "Buhari 812 • Muslim 490");
+      html += stepHtml("6. Sjedenje između dvije sedžde", "t-rukn", "Rukn + Vadžib",
+        "• <strong>Rukn:</strong> Sjedenje i smirenost (<em>iftiraš</em> je sunnet).<br>• <strong>Vadžib (hanbelije/Ibn Baz):</strong> 1× <strong>Rabbighfir li</strong> (2×+ sunnet; većina mezheba: sunnet). Potom druga sedžda.",
+        "Ebu Davud 874 • Ibn Madže 897 • Nesai 1145");
+      html += stepHtml("7. Drugi rekat", "t-rukn", "Rukn",
+        "Ustani uz <em>Allahu Ekber</em> (vadžib) i ponovi učenje, ruku', i'tidal i obje sedžde.",
+        "Buhari 6667");
+      if (rakahs >= 3) {
+        html += stepHtml("8. Prvo sjedenje (Tešehhud)", "t-wajib", "Vadžib",
+          "Poslije 2. rekata sjedi (<em>iftiraš</em>), uspravi kažiprst (<em>sunnet</em>) i prouči <strong>Et-Tehijjatu</strong>, pa ustani na 3. rekat (dizanje ruku je sunnet).",
+          "Buhari 831 • Muslim 402");
+        html += stepHtml(rakahs === 3 ? "9. Treći rekat (farz)" : "9. Treći i četvrti rekat (farz)", "t-rukn", "Rukn",
+          "Na preostalim rekatima farz-namaza uči se <strong>samo Fatiha</strong>, pa ruku', i'tidal i obje sedžde.",
+          "Buhari 756 • Muslim 394");
+      }
+      html += stepHtml(rakahs === 2 ? "8. Zadnje sjedenje i Selam" : "10. Zadnje sjedenje i Selam", "t-rukn", "Rukn",
+        (rakahs === 2 ? "Položaj <em>iftiraš</em> (sunnet). " : "Položaj <strong>teverruk</strong> (sunnet). ") +
+        "Prouči <strong>Et-Tehijjatu</strong> i <strong>Salavate</strong>, pa <em>zaštitu od 4 stvari</em> (sunnet), i predaj selam desno pa lijevo: <em>Es-selamu alejkum ve rahmetullah</em>.",
+        "Buhari 831, 3370 • Muslim 402, 406, 588");
+      return html;
+    };
+
+    const getNightTimesSafe = () => computeNightMarkers(new Date(), lastRenderedTimes || computeTimesSync(new Date()).list);
+    const getTodayArrSafe = () => lastRenderedTimes || computeTimesSync(new Date()).list;
+
+    const SALAH_DATA = {
+      conditions: {
+        title: "Uslovi namaza (9)",
+        sub: "Šurutus-salah • Preduslovi prije namaza",
+        render: () =>
+          `<div class="sheet-note">Uslovi nisu ruknovi unutar namaza, nego <strong>preduslovi</strong> koji moraju biti ispunjeni <strong>prije</strong> početnog tekbira i trajati do kraja namaza.</div>` +
+          buildNumList([
+            ["Islam", "Da je osoba musliman"],
+            ["Razum", "Svjesnost i uračunljivost"],
+            ["Razlučivanje (Temjiz)", "Dijete od 7 godina pa naviše"],
+            ["Čistoća od hadesa", "Abdest ili gusul nakon džunupluka / hajza"],
+            ["Uklanjanje nečistoće (Nedžaset)", "Sa tijela, odjeće i mjesta klanjanja"],
+            ["Pokrivanje avreta", "Muškarac: pupak–koljena (+ ramena). Žena: cijelo tijelo osim lica i šaka (osim pred strancima)"],
+            ["Nastupanje vakta", "Ne klanjati prije vremena"],
+            ["Okretanje prema Kibli", "U pravcu Kabe u Mekki"],
+            ["Nijet u srcu", "Bez izgovaranja naglas"]
+          ], "cond")
+      },
+      wudu: {
+        title: "Abdest po Sunnetu",
+        sub: "1× obavezno • 2× ili 3× sunnet",
+        render: () =>
+          `<div class="sheet-note"><strong>Konsenzus (idžma'):</strong> <strong>1×</strong> pranje svakog obaveznog dijela je farz (Buhari 157), a <strong>2× ili 3×</strong> je sunnet (Buhari 159, Muslim 226). Više od 3× je pokuđeno.</div>` +
+          stepHtml("1. Nijet i Bismilla", "t-cond", "Nijet: Farz", "• <strong>Nijet u srcu:</strong> obavezno (Buhari 1).<br>• <strong>Bismillah:</strong> vadžib ako se sjetiš (Ahmed) / sunnet (većina).", "Ebu Davud 101 • Ibn Madže 399") +
+          stepHtml("2. Pranje šaka", "t-sunnah", "Sunnet", "Operi šake do zglobova (1–3×). <em>Obavezno 3× poslije buđenja prije umakanja u posudu.</em>", "Buhari 162 • Muslim 278") +
+          stepHtml("3. Usta i nos", "t-rukn", "1× obavezno", "<strong>1× obavezno</strong> (3× sunnet) po selefijskom/hanbelijskom stavu — desnom rukom, izbaci lijevom. <em>(Ostali mezhebi: sunnet.)</em>", "Buhari 191 • Muslim 235") +
+          stepHtml("4. Lice", "t-rukn", "1× obavezno", "<strong>1× obavezno</strong> (3× sunnet) od kose do brade i od uha do uha; provuci prste kroz gustu bradu.", "El-Ma'ide, 6 • Buhari 157") +
+          stepHtml("5. Ruke do iza laktova", "t-rukn", "1× obavezno", "<strong>1× obavezno</strong> (3× sunnet), desna pa lijeva, uključujući šake i laktove.", "El-Ma'ide, 6 • Buhari 157") +
+          stepHtml("6. Mesh glave i ušiju", "t-rukn", "Samo 1×", "Od čela do potiljka pa nazad — <strong>samo 1×</strong>. Unutrašnjost ušiju kažiprstima, vanjski dio palčevima (uši: obavezno po hanbelijama; sunnet po većini).", "Buhari 185 • Muslim 235") +
+          stepHtml("7. Noge do iza članaka", "t-rukn", "1× obavezno", "<strong>1× obavezno</strong> (3× sunnet), desna pa lijeva, uključujući članke i između prstiju.", "El-Ma'ide, 6 • Buhari 157") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Dova poslije abdesta</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+          `<div class="ar-line">أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>` +
+          `<div class="tr-line">Ešhedu en la ilahe illallahu vahdehu la šerike leh, ve ešhedu enne Muhammeden abduhu ve resuluh.</div>` +
+          `<div class="s-step-body">Dodatak kod Tirmizija (55): <em>Allahummedž'alni minet-tevvabine vedž'alni minel-mutetahhirin</em> (prvi dio u Muslimu 234).</div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Šta kvari abdest</div><span class="s-tag t-rukn">4 stvari</span></div>` +
+          `<div class="s-step-body">• Sve što izađe na dva otvora<br>• Dubok san ili gubljenje razuma<br>• Direktno dodirivanje stidnog mjesta dlanom (Ebu Davud 181)<br>• Jedenje devinog mesa (<strong>Muslim 360</strong> — hanbelije i učenjaci hadisa)</div></div>`
+      },
+      istinja: {
+        title: "Istindža i čistoća",
+        sub: "Čišćenje poslije nužde po Sunnetu",
+        render: () =>
+          `<div class="sheet-note">Obavezna je nakon urina ili izmeta, ali <strong>nije potrebna</strong> poslije vjetra niti je dio abdesta.</div>` +
+          stepHtml("1. Papir pa voda", "t-sunnah", "Najbolje", "Najpotpuniji i najčistiji način.", "Buhari 149 • Ibn Usejmin") +
+          stepHtml("2. Samo voda (istindža)", "t-cond", "Dozvoljeno", "Potpuno čisti mjesto bez potrebe za papirom.", "Muslim 271") +
+          stepHtml("3. Samo papir (istidžmar)", "t-cond", "Dozvoljeno", "Najmanje <strong>3 brisanja</strong> dok ne bude čisto (ako nečistoća nije prešla otvor).", "Muslim 262") +
+          stepHtml("Lijeva ruka i zabrane", "t-wajib", "Adab", "Čisti se isključivo <strong>lijevom rukom</strong>. Zabranjeno: kosti, balega, hrana ili papir s Allahovim imenom.", "Muslim 262, 267, 392") +
+          stepHtml("Zaštita od vesvese", "t-sunnah", "Savjet", "Jednom očisti i ignoriši sumnju u kapi osim ako si 100% siguran. Čuvaj se prskanja urina.", "Buhari 216 • Muslim 292") +
+          stepHtml("Ulazak i izlazak iz toaleta", "t-sunnah", "Sunnet", "Ulaz <strong>lijevom nogom</strong>: <em>Allahumme inni e'uzu bike minel-hubusi vel-habais.</em> Izlaz <strong>desnom</strong>: <em>Gufraneke.</em>", "Buhari 142 • Muslim 375 • Ebu Davud 30")
+      },
+      prayer: {
+        title: "Kako se klanja namaz",
+        sub: "Po opisu Poslanika ﷺ (Sifetus-salah)",
+        render: () => buildPrayerSteps(4)
+      },
+      pillars: {
+        title: "Ruknovi i vadžibi",
+        sub: "14 ruknova • 8 vadžiba (Ibn Baz / Ibn Usejmin)",
+        render: () => buildPillarsView("rukn")
+      },
+      recitation: {
+        title: "Šta se uči u namazu",
+        sub: "Vjerodostojni zikrovi sa izvorima",
+        render: () =>
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Početna dova (Istiftah)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+          `<div class="ar-line">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ</div>` +
+          `<div class="tr-line">Subhanekellahumme ve bihamdike, ve tebarekesmuke, ve te'ala džedduke, ve la ilahe gajruk.</div>` +
+          `<div class="s-step-body"><span class="s-src">Ebu Davud 776 • Tirmizi 242</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Na ruku'u (1× vadžib • 3× sunnet)</div><span class="s-tag t-wajib">Vadžib</span></div>` +
+          `<div class="ar-line">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div>` +
+          `<div class="tr-line">Subhane Rabbijel-Azim</div>` +
+          `<div class="s-step-body">Slavljen neka je moj Gospodar Veličanstveni.<span class="s-src">Muslim 772 • Ebu Davud 870</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Na sedždi (1× vadžib • 3× sunnet)</div><span class="s-tag t-wajib">Vadžib</span></div>` +
+          `<div class="ar-line">سُبْحَانَ رَبِّيَ الْأَعْلَى</div>` +
+          `<div class="tr-line">Subhane Rabbijel-E'ala</div>` +
+          `<div class="s-step-body">Slavljen neka je moj Gospodar Uzvišeni.<span class="s-src">Muslim 772 • Ebu Davud 870</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Između dvije sedžde</div><span class="s-tag t-wajib">Vadžib*</span></div>` +
+          `<div class="ar-line">رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي</div>` +
+          `<div class="tr-line">Rabbighfir li, Rabbighfir li.</div>` +
+          `<div class="s-step-body">*Vadžib po hanbelijama/Ibn Bazu; sunnet po većini.<span class="s-src">Ebu Davud 874 • Ibn Madže 897 • Nesai 1145</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Tešehhud (Et-Tehijjatu)</div><span class="s-tag t-rukn">Zadnje: Rukn</span></div>` +
+          `<div class="ar-line">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>` +
+          `<div class="tr-line">Et-tehijjatu lillahi ves-salevatu vet-tajjibat. Es-selamu 'alejke ejjuhen-nebijju ve rahmetullahi ve berekatuh. Es-selamu 'alejna ve 'ala 'ibadillahis-salihin. Ešhedu en la ilahe illallah ve ešhedu enne Muhammeden 'abduhu ve resuluh.</div>` +
+          `<div class="s-step-body"><span class="s-src">Buhari 831 • Muslim 402</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Zaštita od 4 stvari (prije selama)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+          `<div class="ar-line">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ</div>` +
+          `<div class="tr-line">Allahumme inni e'uzu bike min 'azabi džehennem, ve min 'azabil-kabr, ve min fitnetil-mahja vel-memat, ve min šerri fitnetil-mesihid-dedždžal.</div>` +
+          `<div class="s-step-body">Allahu, utječem Ti se od kazne Džehennema, kaburske kazne, iskušenja života i smrti, i zla fitne Dedždžala.<span class="s-src">Sahih Muslim 588</span></div></div>`
+      },
+      masbuq: {
+        title: "Kašnjenje na namaz (Mesbuk)",
+        sub: "Kako se priključiti i dopuniti rekate",
+        render: () =>
+          `<div class="sheet-note">„Šta stignete — klanjajte, a što vam prođe — upotpunite.“ (<strong>Buhari 635 • Muslim 602</strong>)</div>` +
+          stepHtml("Kad se rekat računa?", "t-rukn", "Pravilo",
+            "Tekbir izgovori <strong>stojeći</strong>. Ako stigneš imama na <strong>ruku'u</strong> prije nego digne glavu — taj rekat ti se računa.",
+            "Buhari 750 • Ibn Baz") +
+          stepHtml("Kad ustaješ?", "t-wajib", "Pravilo",
+            "Ne predaješ selam s imamom — čim imam preda <strong>drugi selam</strong>, ustaješ i dopunjavaš.",
+            "Muslim 602") +
+          buildNumList([
+            ["Propušten 1 rekat", "1 rekat (Fatiha + sura) → zadnje sjedenje i selam."],
+            ["Propuštena 2 rekata (Akšam)", "1. rekat (Fatiha + sura) → prvo sjedenje → 2. rekat (Fatiha + sura) → selam."],
+            ["Propuštena 3 rekata (4-rek. namaz)", "1. (Fatiha + sura) → prvo sjedenje → 2. (Fatiha + sura) → 3. (samo Fatiha) → selam."]
+          ], "wajib")
+      },
+      sahw: {
+        title: "Sehvi-sedžda i kvaritelji",
+        sub: "Sažetak po šejhu Ibn Usejminu",
+        render: () => buildSahwView("sahw")
+      },
+      // Uredjene kartice za sub-tab Rekati
+      witr: {
+        title: "Vitr namaz",
+        sub: "Od jacije do pojave zore",
+        render: () =>
+          `<div class="sheet-note">„Učinite zadnji namaz noći neparnim (vitr).“ (<strong>Buhari 998 • Muslim 751</strong>)</div>` +
+          stepHtml("Vrijeme klanjanja", "t-sunnah", "Sunnet mu'ekkeda",
+            "Klanja se <strong>od jacije do pojave prave zore (sabaha)</strong>. Ko se nada da će ustati krajem noći, bolje je ostaviti ga za kraj noći.",
+            "Sahih Muslim 755") +
+          stepHtml("Broj i način", "t-cond", "1, 3, 5, 7, 9",
+            "Može <strong>1 rekat</strong> sam, ili <strong>3 rekata</strong> (2+1 sa dva selama, ili 3 spojena bez prvog sjedenja kako ne bi ličio akšamu), ili više neparnih rekata.",
+            "Buhari 990 • Muslim 749 • Nesai 1697")
+      },
+      tahajjud: {
+        title: "Tehedžud (Noćni namaz)",
+        sub: "Najbolji namaz poslije farza",
+        render: () => {
+          const n = getNightTimesSafe();
+          return `<div class="sheet-note">Večeras je <strong>zadnja trećina noći od ${formatHM(n.lastThird)}</strong> (polovina noći: ${formatHM(n.midNight)}).</div>` +
+            stepHtml("Način klanjanja", "t-sunnah", "2+2...",
+              "Noćni namaz se klanja <strong>dva po dva rekata</strong>, a kada se bojiš nastupa zore, zaključi sa 1 rekatom vitra.",
+              "Buhari 990 • Muslim 749") +
+            stepHtml("Najbolje vrijeme", "t-cond", "Zadnja 1/3",
+              "U zadnjoj trećini noći Gospodar silazi na dunjalučko nebo i pita: <em>„Ko Me doziva pa da mu se odazovem?“</em>",
+              "Buhari 1145 • Muslim 758");
+        }
+      },
+      duha: {
+        title: "Duha namaz",
+        sub: "Jutarnji dobrovoljni namaz",
+        render: () => {
+          const t = getTodayArrSafe();
+          return `<div class="sheet-note">Danas je Duha vrijeme približno od <strong>${formatHM(t[1].h + 0.25)}</strong> do <strong>${formatHM(t[2].h - 10/60)}</strong>.</div>` +
+            stepHtml("Vrijednost", "t-sunnah", "2 do 8 rekata",
+              "Svakog jutra za svaki od 360 zglobova duguje se sadaka — <strong>2 rekata Duha namaza zamjenjuju sve to</strong>.",
+              "Sahih Muslim 720") +
+            stepHtml("Najbolji trenutak", "t-cond", "Kad sunce upekne",
+              "Kad sunce dobro odskoči i dan se ugrije, klanja se 2, 4, 6 ili 8 rekata (dva po dva).",
+              "Sahih Muslim 748");
+        }
+      },
+      forbidden: {
+        title: "Vremena zabrane nafile",
+        sub: "Odnosi se na nafile bez posebnog povoda",
+        render: () => {
+          const t = getTodayArrSafe();
+          return `<div class="sheet-note">Zabrana se odnosi na <strong>dobrovoljne namaze bez povoda</strong>. Farz i kaza namazi se klanjaju čim se sjetiš.</div>` +
+            buildNumList([
+              [`Izlazak sunca: ${formatHM(t[1].h)} – ${formatHM(t[1].h + 0.25)}`, "Dok sunce ne odskoči (~15 min)"],
+              [`Zeval (zenit): ${formatHM(t[2].h - 10/60)} – ${formatHM(t[2].h)}`, "Neposredno pred podne (~10 min)"],
+              [`Zalazak sunca: ${formatHM(t[4].h - 0.25)} – ${formatHM(t[4].h)}`, "Dok sunce potpuno ne zađe (~15 min)"]
+            ], "rukn") +
+            `<div class="s-src" style="margin-top:8px;">Sahih Muslim 831</div>`;
+        }
+      },
+      isha_time: {
+        title: "Vrijeme jacije (po Sunnetu)",
+        sub: "Osnovno vrijeme traje do polovine noći",
+        render: () => {
+          const n = getNightTimesSafe();
+          return `<div class="sheet-note">Večeras je <strong>polovina noći u ${formatHM(n.midNight)}</strong> (sredina između akšama i zore).</div>` +
+            stepHtml("Hadis o kraju jacije", "t-wajib", "Do ponoći",
+              "Poslanik ﷺ je rekao: <strong>„Vrijeme jacije traje do polovine noći.“</strong> Bez opravdanog razloga ne treba je odgađati poslije polovine noći.",
+              "Sahih Muslim 612");
+        }
+      },
+      friday: {
+        title: "Adabi Petka (Džuma)",
+        sub: "Sunneti najodabranijeg dana u sedmici",
+        render: () =>
+          buildNumList([
+            ["Gusul (kupanje), čista odjeća i miris", "Buhari 880 • Muslim 846"],
+            ["Učenje sure El-Kehf", "El-Hakim 2/399 (mevkuf/sahih po Albaniju)"],
+            ["Puno salavata na Poslanika ﷺ", "Ebu Davud 1047 (sahih)"],
+            ["Rani dolazak i slušanje hutbe", "Buhari 881 • Muslim 850"],
+            ["Zadnji sahat pred akšam", "Vrijeme kad se dova prima (Buhari 935 • Muslim 852)"]
+          ], "cond")
+      }
+    };
+
     // Toast helper
     let toastTimer = null;
     function showToast(msg) {
@@ -2344,13 +2923,48 @@
 
     // Vodič kartice -> Samsung Bottom Sheet (0% laga na 120Hz)
     const guideModal = document.getElementById("guideModal");
+    function attachSheetTabs(sKey) {
+      document.querySelectorAll("#guideModalText .rk-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (sKey === "prayer") {
+            document.getElementById("guideModalText").innerHTML = buildPrayerSteps(Number(btn.dataset.rk));
+          } else if (sKey === "pillars") {
+            document.getElementById("guideModalText").innerHTML = buildPillarsView(btn.dataset.tabv);
+          } else if (sKey === "sahw") {
+            document.getElementById("guideModalText").innerHTML = buildSahwView(btn.dataset.tabv);
+          }
+          attachSheetTabs(sKey);
+        });
+      });
+    }
+
     document.querySelectorAll(".acc-card").forEach(card => {
       card.addEventListener("click", () => {
-        document.getElementById("guideModalTitle").textContent = card.querySelector(".acc-title").textContent;
-        document.getElementById("guideModalSub").textContent = card.querySelector(".acc-sub").textContent;
-        const badge = card.querySelector(".r-badge");
-        document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
-        document.getElementById("guideModalText").innerHTML = card.querySelector(".acc-text").innerHTML;
+        const titleMap = {
+          "Vitr namaz": "witr",
+          "Tehedžud (Noćni namaz)": "tahajjud",
+          "Duha namaz": "duha",
+          "Vremena zabrane nafile": "forbidden",
+          "Vrijeme jacije (po Sunnetu)": "isha_time",
+          "Adabi Petka (Džuma)": "friday"
+        };
+        const tText = card.querySelector(".acc-title")?.textContent || "";
+        const sKey = card.dataset.salah || titleMap[tText];
+        if (sKey && SALAH_DATA[sKey]) {
+          const item = SALAH_DATA[sKey];
+          document.getElementById("guideModalTitle").textContent = item.title;
+          document.getElementById("guideModalSub").textContent = item.sub;
+          const badge = card.querySelector(".r-badge");
+          document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
+          document.getElementById("guideModalText").innerHTML = item.render();
+          if (sKey === "prayer" || sKey === "pillars" || sKey === "sahw") attachSheetTabs(sKey);
+        } else {
+          document.getElementById("guideModalTitle").textContent = tText;
+          document.getElementById("guideModalSub").textContent = card.querySelector(".acc-sub").textContent;
+          const badge = card.querySelector(".r-badge");
+          document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
+          document.getElementById("guideModalText").innerHTML = card.querySelector(".acc-text").innerHTML;
+        }
         guideModal.classList.add("open");
       });
     });

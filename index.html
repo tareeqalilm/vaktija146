@@ -197,16 +197,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Glass Kartica - cist sat bez guzve */
+    /* Hero Glass Kartica - sat + U toku | Sljedeci u jednoj cistoj kartici */
     .hero {
       border-radius: 22px;
-      padding: 14px 18px 13px;
+      padding: 12px 16px 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       background: linear-gradient(180deg, var(--accent-soft) 0%, var(--glass) 84%);
       cursor: pointer;
       transition: transform 0.14s var(--ease);
@@ -221,12 +221,12 @@
       font-weight: 600;
       color: var(--muted);
       letter-spacing: 0.3px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .clock {
       display: block;
       font-family: "Barlow Condensed", system-ui, sans-serif;
-      font-size: 62px;
+      font-size: 56px;
       font-weight: 600;
       letter-spacing: 1.5px;
       font-variant-numeric: tabular-nums;
@@ -241,14 +241,15 @@
       letter-spacing: 0.5px;
     }
 
-    /* Posebna kartica ispod sata: U toku | Sljedeci */
-    .status-strip {
-      border-radius: 18px;
-      padding: 11px 10px;
-      margin-bottom: 8px;
+    .hero-split {
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
+      cursor: default;
     }
     .st-col {
       display: flex;
@@ -394,7 +395,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 15px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }
@@ -403,7 +404,7 @@
     .row.ongoing {
       opacity: 1;
       padding-left: 26px;
-      padding-bottom: 14px;
+      padding-bottom: 13px;
     }
     .row.ongoing::before {
       content: "";
@@ -426,10 +427,10 @@
       position: absolute;
       left: 14px;
       right: 14px;
-      bottom: 5px;
-      height: 2.5px;
+      bottom: 4px;
+      height: 2px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       overflow: hidden;
       pointer-events: none;
     }
@@ -438,14 +439,13 @@
       width: 0%;
       border-radius: 99px;
       background: var(--accent);
-      opacity: 0.78;
+      opacity: 0.72;
       transition: width 0.6s var(--ease);
     }
-    .row.ongoing.warn .row-prog-fill { background: var(--warn); opacity: 0.95; }
+    .row.ongoing.warn .row-prog-fill { background: var(--warn); opacity: 0.9; }
     .row.active {
-      background: var(--accent-soft);
+      background: rgba(255, 255, 255, 0.045);
       border-bottom-color: transparent;
-      box-shadow: inset 0 0 0 1px var(--accent-border);
       opacity: 1;
     }
     .cur-chip {
@@ -1380,16 +1380,15 @@
           <div>Iftar: <strong id="ramIftar">--:--</strong></div>
           <div>Post: <strong id="ramDur">--h --m</strong></div>
         </div>
-      </div>
-
-      <div class="glass status-strip">
-        <div class="st-col">
-          <div class="st-lbl" id="curLabel">U toku</div>
-          <div class="st-val" id="curVal">--</div>
-        </div>
-        <div class="st-col right">
-          <div class="st-lbl" id="nextLabel">Sljedeći</div>
-          <div class="st-val gold" id="countdown">--:--:--</div>
+        <div class="hero-split">
+          <div class="st-col">
+            <div class="st-lbl" id="curLabel">U toku</div>
+            <div class="st-val" id="curVal">--</div>
+          </div>
+          <div class="st-col right">
+            <div class="st-lbl" id="nextLabel">Sljedeći</div>
+            <div class="st-val gold" id="countdown">--:--:--</div>
+          </div>
         </div>
       </div>
 
@@ -4209,7 +4208,8 @@
     }
 
     // Prečica na klik sata: Astronomska (14.6°) <-> Takvim IZBiH
-    document.getElementById("heroCard").addEventListener("click", () => {
+    document.getElementById("heroCard").addEventListener("click", (e) => {
+      if (e.target.closest(".hero-split")) return;
       if (CITIES[cfg.cityIndex]?.custom) {
         showToast(`Za GPS lokaciju koristi se ${cfg.fajrAngle}°`);
         return;

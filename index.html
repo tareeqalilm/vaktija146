@@ -361,6 +361,32 @@
       text-overflow: ellipsis;
     }
     .date-text.not-today { color: var(--text); }
+    .month-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .m-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .m-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .return-pill {
       display: inline-flex;
       align-items: center;
@@ -1453,7 +1479,7 @@
     <!-- 2. MJESEČNI PRIKAZ -->
     <div id="monthlyView" class="view hidden">
       <div class="date-nav">
-        <div class="date-text" id="monthTitle">Mjesec</div>
+        <div class="month-stack" id="monthTitle">Mjesec</div>
         <div class="nav-stepper">
           <button type="button" class="nav-arrow" id="prevMonth" aria-label="Prethodni mjesec">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -2689,10 +2715,9 @@
         hb.innerHTML = `${getMoonSvg(hDay)}<span>${hb.dataset.hijri}</span>`;
       }
       const srcLabel = sourceTag === "izbih" ? "IZBiH" : `${cfg.fajrAngle}°`;
-      const hYr = hb.dataset.hyear ? `${hb.dataset.hyear} • ` : "";
       const q = getQiblaInfo(cfg.lat, cfg.lng);
       document.getElementById("coordInfo").textContent =
-        `${hYr}${srcLabel} • Kibla: ${Math.round(q.deg)}° ${q.dirLabel} • ${cfg.lat.toFixed(2)}, ${cfg.lng.toFixed(2)}`;
+        `${srcLabel} • Kibla: ${Math.round(q.deg)}° ${q.dirLabel} • ${cfg.lat.toFixed(2)}, ${cfg.lng.toFixed(2)}`;
 
       if (cfg.colorDynMode !== "manual") applyTheme();
       updateClockAndCountdown();
@@ -2704,13 +2729,26 @@
       const year = ref.getFullYear(), month = ref.getMonth();
       const monthNames = ["Januar","Februar","Mart","April","Maj","Juni","Juli","August","Septembar","Oktobar","Novembar","Decembar"];
       const shortDays = ["Ne","Po","Ut","Sr","Če","Pe","Su"];
-      const mtEl = document.getElementById("monthTitle");
-      mtEl.innerHTML = monthOffset === 0
-        ? `${monthNames[month]} ${year}.`
-        : `<span>${monthNames[month]} ${year}.</span><span class="return-pill">&#8634; Ovaj mjesec</span>`;
-      mtEl.classList.toggle("not-today", monthOffset !== 0);
-
       const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const hStart = getHijriInfo(new Date(year, month, 1), cfg.hijriAdj);
+      const hEnd = getHijriInfo(new Date(year, month, daysInMonth), cfg.hijriAdj);
+      let hRangeStr = "";
+      if (hStart.month === hEnd.month && hStart.year === hEnd.year) {
+        hRangeStr = `${HIJRI_MONTHS[hStart.month - 1]} ${hStart.year}. h.g.`;
+      } else if (hStart.year === hEnd.year) {
+        hRangeStr = `${HIJRI_MONTHS[hStart.month - 1]} – ${HIJRI_MONTHS[hEnd.month - 1]} ${hStart.year}. h.g.`;
+      } else {
+        hRangeStr = `${HIJRI_MONTHS[hStart.month - 1]} ${hStart.year}. – ${HIJRI_MONTHS[hEnd.month - 1]} ${hEnd.year}. h.g.`;
+      }
+      const moonDay = monthOffset === 0 ? getHijriInfo(now, cfg.hijriAdj).day : hStart.day;
+      const mtEl = document.getElementById("monthTitle");
+      mtEl.innerHTML = `
+        <div class="m-main">
+          <span>${monthNames[month]} ${year}.</span>
+          ${monthOffset !== 0 ? '<span class="return-pill">&#8634; Ovaj mjesec</span>' : ""}
+        </div>
+        <div class="m-sub">${getMoonSvg(moonDay)}<span>${hRangeStr}</span></div>
+      `;
       const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
 
       function paintMonthRows(dayHoursMatrix) {

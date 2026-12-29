@@ -293,8 +293,15 @@
       letter-spacing: 0;
     }
 
+    #statusPills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
     .status-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       margin-top: 7px;
       font-size: 11px;
       font-weight: 600;
@@ -309,6 +316,11 @@
       background: rgba(251, 191, 36, 0.12);
       border-color: rgba(251, 191, 36, 0.30);
     }
+    .status-pill.accent {
+      color: var(--accent-light);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
 
     /* Moderni header datuma i mjeseca poravnat sa karticom */
     .date-nav {
@@ -320,6 +332,9 @@
       gap: 10px;
     }
     .date-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 13px;
       font-weight: 600;
       color: var(--muted);
@@ -328,7 +343,19 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .date-text.not-today { color: var(--accent-light); }
+    .date-text.not-today { color: var(--text); }
+    .return-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-light);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+    }
     .nav-stepper {
       display: inline-flex;
       align-items: center;
@@ -375,12 +402,13 @@
     .row.past { opacity: 0.42; }
     .row.ongoing {
       opacity: 1;
+      padding-bottom: 14px;
     }
     .row.ongoing::before {
       content: "";
       position: absolute;
       left: 5px;
-      top: 50%;
+      top: calc(50% - 2px);
       transform: translateY(-50%);
       width: 3px;
       height: 16px;
@@ -389,6 +417,26 @@
     }
     .row.ongoing.warn::before { background: var(--warn); }
     .row.ongoing .row-name { font-weight: 600; color: #ffffff; }
+    .row-prog-track {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 5px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .row-prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: var(--accent);
+      opacity: 0.78;
+      transition: width 0.6s var(--ease);
+    }
+    .row.ongoing.warn .row-prog-fill { background: var(--warn); opacity: 0.95; }
     .row.active {
       background: var(--accent-soft);
       border-bottom-color: transparent;
@@ -418,11 +466,11 @@
     }
     .row.active .row-time { color: var(--accent-light); }
 
-    /* Nocne trecine kao uredna 2-kolonska glass kartica */
+    /* Nocne trecine + trajanje dana/noci */
     .night-strip {
       margin-top: 8px;
       border-radius: 18px;
-      padding: 9px 10px;
+      padding: 9px 10px 8px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
@@ -431,6 +479,18 @@
       color: var(--text);
       font-size: 20px;
     }
+    .night-dur-row {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .night-dur-row strong { color: var(--text); font-weight: 600; }
 
     /* Mjesecna tabela */
     .month-card {
@@ -765,11 +825,37 @@
       flex-wrap: nowrap;
       gap: 6px;
       margin-bottom: 10px;
+      padding-right: 26px;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
     }
     .k-cats::-webkit-scrollbar { display: none; }
+    .adhkar-card { cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+    .adhkar-card:active { transform: scale(0.99); }
+    .adhkar-card.done {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .adhkar-count-btn {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-light);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .adhkar-count-btn.done {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: #6ee7b7;
+    }
     .k-cat {
       flex-shrink: 0;
       white-space: nowrap;
@@ -1328,6 +1414,7 @@
           <div class="st-lbl">Zadnja trećina</div>
           <div class="st-val" id="lastThird">--:--</div>
         </div>
+        <div class="night-dur-row" id="dayNightDur">Obdanica: --h --m • Noć: --h --m</div>
       </div>
 
       <div class="glass daily-teaser" id="dailyTeaser" title="Otvori današnju pouku">
@@ -1595,6 +1682,16 @@
 
         <div class="sec-head">Dopuna i praksa</div>
         <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="adhkar_daily">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M16 17a4 4 0 1 0-8 0"/><line x1="4" y1="20" x2="20" y2="20"/></svg></span>
+                <div><div class="acc-title">Jutarnji i večernji zikr</div><div class="acc-sub">El-Ezkār es-Sabāh vel-Mesā' • Sahih</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
           <div class="glass acc-card salah-card" data-salah="adhkar">
             <div class="acc-top">
               <div class="acc-left">
@@ -2371,7 +2468,9 @@
       const days = ["Nedjelja", "Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota"];
       const dateStr = `${days[target.getDay()]}, ${String(target.getDate()).padStart(2,"0")}.${String(target.getMonth()+1).padStart(2,"0")}.${target.getFullYear()}.`;
       const dtEl = document.getElementById("dateText");
-      dtEl.textContent = dayOffset === 0 ? `Danas • ${dateStr}` : `${dateStr} • vrati`;
+      dtEl.innerHTML = dayOffset === 0
+        ? `Danas • ${dateStr}`
+        : `<span>${dateStr}</span><span class="return-pill">&#8634; Danas</span>`;
       dtEl.classList.toggle("not-today", dayOffset !== 0);
 
       const hijri = getHijriInfo(target, cfg.hijriAdj);
@@ -2440,6 +2539,7 @@
           <div class="row ${isNext ? "active" : ""} ${isOngoing ? "ongoing" : ""} ${isPast ? "past" : ""}">
             <div class="row-name">${t.name}${isOngoing ? '<span class="cur-chip" id="curRowRem"></span>' : ''}</div>
             <div class="row-time">${formatHM(t.h)}</div>
+            ${isOngoing ? '<div class="row-prog-track"><div class="row-prog-fill" id="curProgFill"></div></div>' : ''}
           </div>
         `;
       }).join("");
@@ -2448,6 +2548,23 @@
       document.getElementById("midNight").textContent = formatHM(night.midNight);
       document.getElementById("lastThird").textContent = formatHM(night.lastThird);
       document.getElementById("guideNightSub").textContent = `Večeras zadnja trećina od ${formatHM(night.lastThird)}`;
+
+      // Trajanje obdanice (izlazak -> akšam) i noći (akšam -> sutrašnja zora)
+      const dayMins = Math.max(0, Math.round((times[4].h - times[1].h) * 60));
+      let tomFajrH;
+      if (dayOffset === 0 && nowH < times[0].h) {
+        tomFajrH = times[0].h;
+        const yest = new Date(target); yest.setDate(yest.getDate() - 1);
+        var refMagH = computeTimesSync(yest).list[4].h;
+      } else {
+        const tom = new Date(target); tom.setDate(tom.getDate() + 1);
+        tomFajrH = computeTimesSync(tom).list[0].h;
+        var refMagH = times[4].h;
+      }
+      const nightMins = Math.max(0, Math.round(((24 - refMagH) + tomFajrH) * 60));
+      const fmtDurHM = m => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
+      document.getElementById("dayNightDur").innerHTML =
+        `Obdanica: <strong>${fmtDurHM(dayMins)}</strong> • Noć: <strong>${fmtDurHM(nightMins)}</strong>`;
 
       // Današnji termini zabrane nafile u Vodiču
       const sunH = times[1].h, dhuhrH = times[2].h, magH = times[4].h;
@@ -2489,7 +2606,9 @@
       const monthNames = ["Januar","Februar","Mart","April","Maj","Juni","Juli","August","Septembar","Oktobar","Novembar","Decembar"];
       const shortDays = ["Ne","Po","Ut","Sr","Če","Pe","Su"];
       const mtEl = document.getElementById("monthTitle");
-      mtEl.textContent = monthOffset === 0 ? `${monthNames[month]} ${year}.` : `${monthNames[month]} ${year}. • vrati`;
+      mtEl.innerHTML = monthOffset === 0
+        ? `${monthNames[month]} ${year}.`
+        : `<span>${monthNames[month]} ${year}.</span><span class="return-pill">&#8634; Ovaj mjesec</span>`;
       mtEl.classList.toggle("not-today", monthOffset !== 0);
 
       const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -2561,6 +2680,32 @@
     const cdEl = document.getElementById("countdown");
     const pillsEl = document.getElementById("statusPills");
 
+    function getSunnahFastPill(now, nowH, magH) {
+      const afterMaghrib = nowH >= magH;
+      const checkDate = new Date(now);
+      if (afterMaghrib) checkDate.setDate(checkDate.getDate() + 1);
+      const hInfo = getHijriInfo(checkDate, cfg.hijriAdj);
+      const dow = checkDate.getDay();
+      const m = hInfo.month, d = hInfo.day;
+
+      // Ne preporucuje se post na Bajrame, dane Tesrika (11-13 Zul-hidzdze) niti u Ramazanu
+      if (m === 9) return "";
+      if (m === 10 && d === 1) return "";
+      if (m === 12 && d >= 10 && d <= 13) return "";
+
+      const prefix = afterMaghrib ? "Sutra post" : "Sunnet post";
+      let label = "";
+      if (m === 12 && d === 9) label = `${afterMaghrib ? "Sutra" : "Danas"} • Dan Arefata (post)`;
+      else if (m === 1 && d === 10) label = `${afterMaghrib ? "Sutra" : "Danas"} • Dan Ašure (10. Muharrem)`;
+      else if (m === 1 && d === 9) label = `${afterMaghrib ? "Sutra" : "Danas"} • Tašu'a (9. Muharrem)`;
+      else if (m === 12 && d >= 1 && d <= 8) label = `${afterMaghrib ? "Sutra" : "Danas"} • Zul-hidždže (${d}/9)`;
+      else if (d >= 13 && d <= 15) label = `${afterMaghrib ? "Sutra" : "Danas"} • Bijeli dan (${d}.)`;
+      else if (dow === 1) label = `${prefix} • Ponedjeljak`;
+      else if (dow === 4) label = `${prefix} • Četvrtak`;
+
+      return label ? `<button type="button" class="status-pill accent" id="sunnahFastBtn" style="cursor:pointer;">${label} &#8250;</button>` : "";
+    }
+
     function updateClockAndCountdown() {
       const now = new Date();
       clockEl.innerHTML =
@@ -2570,7 +2715,6 @@
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       const nowH = nowSec / 3600;
 
-      // Automatska promjena boje kad se promijeni faza neba
       if (cfg.colorDynMode !== "manual") {
         const skyKey = `${cfg.colorDynMode}_${getSkyPhase(nowH, todayTimes)}`;
         if (skyKey !== lastSkyKey) {
@@ -2604,11 +2748,6 @@
       cdEl.textContent =
         `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 
-      const fmtDur = hrs => {
-        const tm = Math.max(0, Math.round(hrs * 60));
-        return `${Math.floor(tm / 60)}h ${String(tm % 60).padStart(2, "0")}m`;
-      };
-	  // Ako je upravo presao vakat dok gledate ekran, osvjezi tabelu automatski
       const curNextIdx = todayTimes.findIndex(t => t.h > nowH);
       const ongoingWin = getOngoingWindow(nowH, todayTimes);
       if (dayOffset === 0 && (curNextIdx !== lastRenderedNextIdx || ongoingWin.idx !== lastRenderedOngoingIdx)) {
@@ -2619,8 +2758,13 @@
         ongoingWin.rem <= (ongoingWin.idx === 0 ? 25 / 60 : 15 / 60);
 
       const curRowRem = document.getElementById("curRowRem");
+      const curProgFill = document.getElementById("curProgFill");
       const ongoingRow = document.querySelector(".row.ongoing");
       if (ongoingRow) ongoingRow.classList.toggle("warn", isEndingSoon);
+      if (curProgFill && ongoingWin.idx !== -1 && ongoingWin.total > 0) {
+        const pct = Math.min(100, Math.max(2, (ongoingWin.elapsed / ongoingWin.total) * 100));
+        curProgFill.style.width = `${pct.toFixed(1)}%`;
+      }
       if (curRowRem && ongoingWin.idx !== -1 && ongoingWin.rem > 0) {
         const remMin = Math.max(1, Math.round(ongoingWin.rem * 60));
         curRowRem.textContent = remMin >= 60 ? `${Math.floor(remMin/60)}h ${String(remMin%60).padStart(2,"0")}m` : `${remMin}m`;
@@ -2662,19 +2806,23 @@
         }
       }
 
-      // Diskretni statusi (zabrana nafile, petak adabi & ramazan)
-      let pillsHtml = "";
+      // Pametni statusi (zabrana nafile, petak adabi / sahat dove, sunnet post, ramazan)
+      let pills = [];
       if (dayOffset === 0) {
         const sunH = todayTimes[1].h, dhuhrH = todayTimes[2].h, magH = todayTimes[4].h;
         let forbLabel = "";
         if (nowH >= sunH && nowH < sunH + 0.25) forbLabel = "Zabrana nafile • Izlazak sunca";
         else if (nowH >= dhuhrH - 10/60 && nowH < dhuhrH) forbLabel = "Zabrana nafile • Zeval";
         else if (nowH >= magH - 0.25 && nowH < magH) forbLabel = "Zabrana nafile • Zalazak sunca";
-        if (forbLabel) pillsHtml += `<div class="status-pill">${forbLabel}</div>`;
+        if (forbLabel) pills.push(`<div class="status-pill">${forbLabel}</div>`);
 
         if (now.getDay() === 5 && nowH >= fH && nowH < mH) {
-          pillsHtml += ` <button type="button" class="status-pill gold" id="fridayAdabBtn" style="cursor:pointer;">Džuma • Adabi petka &#8250;</button>`;
+          const isLastHour = nowH >= mH - 1;
+          pills.push(`<button type="button" class="status-pill gold" id="fridayAdabBtn" style="cursor:pointer;">${isLastHour ? "Petak • Sahat primanja dove" : "Džuma • Adabi petka"} &#8250;</button>`);
         }
+
+        const fastPill = getSunnahFastPill(now, nowH, mH);
+        if (fastPill) pills.push(fastPill);
       }
 
       const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
@@ -2691,8 +2839,10 @@
         const rh = String(Math.floor(rDiff / 3600)).padStart(2, "0");
         const rm = String(Math.floor((rDiff % 3600) / 60)).padStart(2, "0");
         const rs = String(rDiff % 60).padStart(2, "0");
-        pillsHtml += ` <div class="status-pill gold">${rLabel}: ${rh}:${rm}:${rs}</div>`;
+        pills.push(`<div class="status-pill gold">${rLabel}: ${rh}:${rm}:${rs}</div>`);
       }
+
+      const pillsHtml = pills.join("");
       if (pillsEl.dataset.last !== pillsHtml) {
         pillsEl.dataset.last = pillsHtml;
         pillsEl.innerHTML = pillsHtml;
@@ -2703,11 +2853,16 @@
       if (e.target.closest("#fridayAdabBtn")) {
         e.stopPropagation();
         document.getElementById("fridayGuideCard")?.click();
+      } else if (e.target.closest("#sunnahFastBtn")) {
+        e.stopPropagation();
+        switchTab("guide");
+        document.querySelector('.sub-tab[data-gsub="post"]')?.click();
       }
     });
 
     function switchTab(tab) {
       activeTab = tab;
+      if (navigator.vibrate) navigator.vibrate(7);
       document.getElementById("segWrap").setAttribute("data-active", tab);
       document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("dailyView").classList.toggle("hidden", tab !== "daily");
@@ -3081,6 +3236,14 @@
         sub: "Sažetak po šejhu Ibn Usejminu",
         render: () => buildSahwView("sahw")
       },
+      adhkar_daily: {
+        title: "Jutarnji i večernji zikr",
+        sub: "Vjerodostojni zikrovi (Sabah / Ikindija–Akšam)",
+        render: () => {
+          const h = new Date().getHours();
+          return buildDailyAdhkarView(h >= 15 || h < 3 ? "evening" : "morning");
+        }
+      },
       adhkar: {
         title: "Zikrovi poslije namaza",
         sub: "Tačan redoslijed poslije selama",
@@ -3208,6 +3371,160 @@
           ], "cond")
       }
     };
+	
+	function buildDailyAdhkarView(period) {
+      const isM = period === "morning";
+      const sw = `<div class="rk-switch">
+        <button type="button" class="rk-btn ${isM?"active":""}" data-tabv="morning">Jutro (Sabah)</button>
+        <button type="button" class="rk-btn ${!isM?"active":""}" data-tabv="evening">Veče (Akšam)</button>
+      </div>`;
+      const note = `<div class="sheet-note">${isM
+        ? "<strong>Vrijeme jutarnjeg zikra:</strong> od sabaha do izlaska sunca (ili kasnije ujutro ako se propusti). Dodirni karticu da odbrojiš."
+        : "<strong>Vrijeme večernjeg zikra:</strong> od ikindije do akšama (ili naveče ako se propusti). Dodirni karticu da odbrojiš."
+      }</div>`;
+
+      const items = [
+        {
+          title: "1. Ajetul-Kursija (El-Bekare, 255)",
+          count: 1,
+          ar: "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+          tr: "Allahu la ilahe illa huvel-Hajjul-Kajjum...",
+          mean: "Ko je prouči ujutro zaštićen je od džinna do večeri, a ko uveče do jutra.",
+          src: "Nesai el-Kubra • Hakim (sahih po Albaniju u Sahihut-Tergibu 662)"
+        },
+        {
+          title: "2. El-Ihlas, El-Felek i En-Nas",
+          count: 3,
+          ar: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+          tr: "Proučiti sve tri sure u cijelosti po 3 puta.",
+          mean: "Dovoljne su ti zaštita od svega.",
+          src: "Ebu Davud 5082 • Tirmizi 3575 (hasen-sahih)"
+        },
+        {
+          title: "3. Sejjidul-istigfar (Prvak istigfara)",
+          count: 1,
+          ar: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          tr: "Allahumme ente Rabbi la ilahe illa ente, halakteni ve ene 'abduke, ve ene 'ala 'ahdike ve va'dike mesteta'tu, e'uzu bike min šerri ma sana'tu, ebu'u leke bi ni'metike 'alejje, ve ebu'u bi zenbi fagfir li, fe innehu la jagfiruz-zunube illa ente.",
+          mean: "Ko ga izgovori čvrsto ubijeđen pa umre tog dana/noći, ući će u Džennet.",
+          src: "Sahih Buhari 6306"
+        },
+        {
+          title: isM ? "4. Asbahna ve asbahal-mulku lillah" : "4. Emsejna ve emsel-mulku lillah",
+          count: 1,
+          ar: isM
+            ? "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ"
+            : "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+          tr: isM
+            ? "Asbahna ve asbahal-mulku lillah, vel-hamdulillah, la ilahe illallahu vahdehu la šerike leh... Rabbi es'eluke hajre ma fi hazel-jevmi ve hajre ma ba'deh..."
+            : "Emsejna ve emsel-mulku lillah, vel-hamdulillah, la ilahe illallahu vahdehu la šerike leh... Rabbi es'eluke hajre ma fi hazihil-lejleti ve hajre ma ba'deha...",
+          mean: "Predavanje vlasti Allahu i traženje dobra ovog dana/noći te utjecanje od lijenosti, teške starosti i kaburske i džehennemske kazne.",
+          src: "Sahih Muslim 2723"
+        },
+        {
+          title: isM ? "5. Allahumme bike asbahna" : "5. Allahumme bike emsejna",
+          count: 1,
+          ar: isM
+            ? "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ"
+            : "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+          tr: isM
+            ? "Allahumme bike asbahna, ve bike emsejna, ve bike nahja, ve bike nemutu, ve ilejken-nušur."
+            : "Allahumme bike emsejna, ve bike asbahna, ve bike nahja, ve bike nemutu, ve ilejkel-mesir.",
+          mean: "Allahu, s Tobom osvićemo i omrkavamo, s Tobom živimo i umiremo, i Tebi je proživljenje / povratak.",
+          src: "Ebu Davud 5068 • Tirmizi 3391 (sahih)"
+        },
+        {
+          title: "6. Na fitri islama i vjeri Ibrahima",
+          count: 1,
+          ar: `${isM ? "أَصْبَحْنَا" : "أَمْسَيْنَا"} عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ`,
+          tr: `${isM ? "Asbahna" : "Emsejna"} 'ala fitretil-islam, ve 'ala kelimetil-ihlas, ve 'ala dini nebijjina Muhammedin ﷺ, ve 'ala milleti ebina Ibrahime hanifen muslimen ve ma kane minel-mušrikin.`,
+          mean: "Potvrda tevhida i čiste vjere islama svakog jutra i večeri.",
+          src: "Ahmed 15360 • Nesai el-Kubra 9829 (sahih)"
+        },
+        {
+          title: "7. Zaštita od zla duše i šejtana",
+          count: 1,
+          ar: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+          tr: "Allahumme 'alimel-gajbi veš-šehadeti fatires-semavati vel-erd, rabbe kulli šej'in ve melikeh, ešhedu en la ilahe illa ente, e'uzu bike min šerri nefsi, ve min šerriš-šejtani ve širkih...",
+          mean: "Dova kojoj je Poslanik ﷺ podučio Ebu Bekra es-Siddika da je uči ujutro, uveče i pred spavanje.",
+          src: "Ebu Davud 5067 • Tirmizi 3392 (sahih)"
+        },
+        {
+          title: "8. Dova za oprost i potpuno zdravlje (El-'Afije)",
+          count: 1,
+          ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+          tr: "Allahumme inni es'elukel-'afve vel-'afijete fid-dunja vel-ahire, Allahumme inni es'elukel-'afve vel-'afijete fi dini ve dunjaje ve ehli ve mali, Allahummestur 'avrati ve amin rev'ati...",
+          mean: "Poslanik ﷺ ovu dovu nije izostavljao ni ujutro ni uveče.",
+          src: "Ebu Davud 5074 • Ibn Madže 3871 (sahih)"
+        },
+        {
+          title: "9. Zaštita tijela, od kufra i siromaštva",
+          count: 3,
+          ar: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",
+          tr: "Allahumme 'afini fi bedeni, Allahumme 'afini fi sem'i, Allahumme 'afini fi besari, la ilahe illa ente. Allahumme inni e'uzu bike minel-kufri vel-fakr, ve e'uzu bike min 'azabil-kabr, la ilahe illa ente.",
+          mean: "Traženje zdravlja tijela, sluha i vida, te zaštite od nevjerstva, siromaštva i kaburske kazne.",
+          src: "Ebu Davud 5090 (hasen)"
+        },
+        {
+          title: "10. Oporuka Fatimi r.a. (Ja Hajju ja Kajjum)",
+          count: 1,
+          ar: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+          tr: "Ja Hajju ja Kajjumu bi rahmetike estegis, aslih li še'ni kullehu, ve la tekilni ila nefsi tarfete 'ajn.",
+          mean: "O Živi i Vječni, Tvojom milošću pomoć tražim — popravi mi sve moje stanje i ne prepuštaj me meni samom ni treptaj oka.",
+          src: "Nesai el-Kubra 10405 • Hakim (hasen, Sahiha 227)"
+        },
+        {
+          title: "11. Zaštita od iznenadnog zla",
+          count: 3,
+          ar: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+          tr: "Bismillahillezi la jedurru me'asmihi šej'un fil-erdi ve la fis-sema'i ve huves-Semi'ul-'Alim.",
+          mean: "Ko ovo prouči 3× ujutro i uveče, ništa mu neće nauditi.",
+          src: "Ebu Davud 5088 • Tirmizi 3388 (sahih)"
+        },
+        isM ? {
+          title: "12. Samo ujutro: Najvrjedniji tesbih",
+          count: 3,
+          ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
+          tr: "SubhanAllahi ve bihamdihi: 'adede halkihi, ve rida nefsihi, ve zinete 'aršihi, ve midade kelimatih.",
+          mean: "Ove četiri riječi izgovorene 3× ujutro pretežu višesatni jutarnji zikr.",
+          src: "Sahih Muslim 2726"
+        } : {
+          title: "12. Samo uveče: Zaštita od zla stvorenja",
+          count: 3,
+          ar: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+          tr: "E'uzu bi kelimatillahit-tammati min šerri ma halek.",
+          mean: "Zaštita od svakog zla i otrova u toku noći.",
+          src: "Sahih Muslim 2709 • Tirmizi 3604 (sahih)"
+        },
+        {
+          title: "13. Brisanje grijeha (SubhanAllahi ve bihamdihi)",
+          count: 100,
+          ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+          tr: "SubhanAllahi ve bihamdihi",
+          mean: "Ko kaže 100× ujutro i uveče, na Sudnjem danu niko neće doći s nečim boljim osim ko je rekao isto ili više.",
+          src: "Sahih Muslim 2692"
+        },
+        {
+          title: "14. Štit od šejtana (Tehlil)",
+          count: 10,
+          ar: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          tr: "La ilahe illallahu vahdehu la šerike leh, lehul-mulku ve lehul-hamdu ve huve 'ala kulli šej'in kadir.",
+          mean: "10× ujutro i uveče (Ebu Davud 5077, sahih), ili 100× u danu kao cjelodnevni štit (Buhari 3293 • Muslim 2691).",
+          src: "Buhari 3293 • Muslim 2691 • Ebu Davud 5077"
+        }
+      ];
+
+      return sw + note + items.map(it => `
+        <div class="s-step adhkar-card">
+          <div class="s-step-head">
+            <div class="s-step-title">${it.title}</div>
+            <button type="button" class="adhkar-count-btn" data-target="${it.count}" data-cur="0">0 / ${it.count}</button>
+          </div>
+          <div class="ar-line">${it.ar}</div>
+          <div class="tr-line">${it.tr}</div>
+          <div class="s-step-body">${it.mean}<span class="s-src">${it.src}</span></div>
+        </div>
+      `).join("");
+    }
 	
 	// === ZNANJE MODUL: HadeethEnc.com (bs) + Odabrani odlomci uleme selefa ===
     const SCHOLARS_DATA = [
@@ -3504,6 +3821,30 @@
       if (kState.list.length > 1) showKnowledgeAt(Math.floor(Math.random() * kState.list.length));
     });
 
+    function openModal(el) {
+      if (!el || el.classList.contains("open")) return;
+      el.classList.add("open");
+      try { history.pushState({ modalId: el.id }, ""); } catch (e) {}
+    }
+    function closeModal(el, fromPopState) {
+      if (!el || !el.classList.contains("open")) return;
+      if (el.id === "qiblaModal") stopCompass();
+      el.classList.remove("open");
+      if (!fromPopState && history.state && history.state.modalId === el.id) {
+        try { history.back(); } catch (e) {}
+      }
+    }
+    window.addEventListener("popstate", () => {
+      const openEl = [...document.querySelectorAll(".modal-backdrop.open")].pop();
+      if (openEl) closeModal(openEl, true);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const openEl = [...document.querySelectorAll(".modal-backdrop.open")].pop();
+        if (openEl) closeModal(openEl);
+      }
+    });
+
     document.getElementById("dailyTeaser").addEventListener("click", () => {
       const item = dailyItemCache || SCHOLARS_DATA[getDaySeed() % SCHOLARS_DATA.length];
       document.getElementById("guideModalTitle").textContent = "Dnevna pouka";
@@ -3511,7 +3852,7 @@
       document.getElementById("guideModalBadge").innerHTML = item.grade ? `<span class="s-tag t-sunnah">${escapeHtml(fmtGrade(item.grade))}</span>` : "";
       document.getElementById("guideModalText").innerHTML = renderKnowledgeMarkup(item);
       guideModal.querySelector(".sheet").scrollTop = 0;
-      guideModal.classList.add("open");
+      openModal(guideModal);
     });
 
     // Toast helper
@@ -3551,10 +3892,44 @@
             document.getElementById("guideModalText").innerHTML = buildSahwView(btn.dataset.tabv);
           } else if (sKey === "purif") {
             document.getElementById("guideModalText").innerHTML = buildPurifView(btn.dataset.tabv);
+          } else if (sKey === "adhkar_daily") {
+            document.getElementById("guideModalText").innerHTML = buildDailyAdhkarView(btn.dataset.tabv);
           }
           attachSheetTabs(sKey);
         });
       });
+
+      if (sKey === "adhkar_daily") {
+        document.querySelectorAll("#guideModalText .adhkar-card").forEach(card => {
+          card.addEventListener("click", (e) => {
+            const btn = card.querySelector(".adhkar-count-btn");
+            if (!btn) return;
+            const target = Number(btn.dataset.target);
+            let cur = Number(btn.dataset.cur);
+            if (cur >= target) {
+              if (e.target.closest(".adhkar-count-btn")) {
+                cur = 0;
+                btn.dataset.cur = 0;
+                btn.textContent = `0 / ${target}`;
+                btn.classList.remove("done");
+                card.classList.remove("done");
+              }
+              return;
+            }
+            cur++;
+            btn.dataset.cur = cur;
+            if (cur >= target) {
+              btn.textContent = `✓ ${target}/${target}`;
+              btn.classList.add("done");
+              card.classList.add("done");
+              if (navigator.vibrate) navigator.vibrate([18, 35, 18]);
+            } else {
+              btn.textContent = `${cur} / ${target}`;
+              if (navigator.vibrate) navigator.vibrate(10);
+            }
+          });
+        });
+      }
     }
 
     document.querySelectorAll(".acc-card").forEach(card => {
@@ -3576,7 +3951,7 @@
           const badge = card.querySelector(".r-badge");
           document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
           document.getElementById("guideModalText").innerHTML = item.render();
-          if (sKey === "prayer" || sKey === "pillars" || sKey === "sahw" || sKey === "purif") attachSheetTabs(sKey);
+          if (["prayer", "pillars", "sahw", "purif", "adhkar_daily"].includes(sKey)) attachSheetTabs(sKey);
         } else {
           document.getElementById("guideModalTitle").textContent = tText;
           document.getElementById("guideModalSub").textContent = card.querySelector(".acc-sub").textContent;
@@ -3584,18 +3959,18 @@
           document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
           document.getElementById("guideModalText").innerHTML = card.querySelector(".acc-text").innerHTML;
         }
-		guideModal.querySelector(".sheet").scrollTop = 0;
-        guideModal.classList.add("open");
+        guideModal.querySelector(".sheet").scrollTop = 0;
+        openModal(guideModal);
       });
     });
-    document.getElementById("closeGuideBtn").addEventListener("click", () => guideModal.classList.remove("open"));
-    guideModal.addEventListener("click", e => { if (e.target === guideModal) guideModal.classList.remove("open"); });
+    document.getElementById("closeGuideBtn").addEventListener("click", () => closeModal(guideModal));
+    guideModal.addEventListener("click", e => { if (e.target === guideModal) closeModal(guideModal); });
 
     // Modal Postavke
     const modal = document.getElementById("settingsModal");
-    document.getElementById("openSettingsBtn").addEventListener("click", () => modal.classList.add("open"));
-    document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+    document.getElementById("openSettingsBtn").addEventListener("click", () => openModal(modal));
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => closeModal(modal));
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(modal); });
 
     // Modal Kibla + Sunce
     const qiblaModal = document.getElementById("qiblaModal");
@@ -3690,7 +4065,7 @@
 
     document.getElementById("openQiblaBtn").addEventListener("click", async () => {
       updateQiblaStatic();
-      qiblaModal.classList.add("open");
+      openModal(qiblaModal);
       if (navigator.permissions && navigator.permissions.query) {
         try {
           const st = await navigator.permissions.query({ name: "magnetometer" });
@@ -3702,8 +4077,8 @@
         } catch (e) {}
       }
     });
-    document.getElementById("closeQiblaBtn").addEventListener("click", () => { stopCompass(); qiblaModal.classList.remove("open"); });
-    qiblaModal.addEventListener("click", e => { if (e.target === qiblaModal) { stopCompass(); qiblaModal.classList.remove("open"); } });
+    document.getElementById("closeQiblaBtn").addEventListener("click", () => closeModal(qiblaModal));
+    qiblaModal.addEventListener("click", e => { if (e.target === qiblaModal) closeModal(qiblaModal); });
 
     document.getElementById("startCompassBtn").addEventListener("click", async () => {
       if (compassActive) { stopCompass(); return; }
@@ -3760,10 +4135,10 @@
 
     document.getElementById("openTasbihBtn").addEventListener("click", () => {
       renderTasbih();
-      tasbihModal.classList.add("open");
+      openModal(tasbihModal);
     });
-    document.getElementById("closeTasbihBtn").addEventListener("click", () => tasbihModal.classList.remove("open"));
-    tasbihModal.addEventListener("click", e => { if (e.target === tasbihModal) tasbihModal.classList.remove("open"); });
+    document.getElementById("closeTasbihBtn").addEventListener("click", () => closeModal(tasbihModal));
+    tasbihModal.addEventListener("click", e => { if (e.target === tasbihModal) closeModal(tasbihModal); });
 
     document.querySelectorAll(".t-mode").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -3857,13 +4232,14 @@
       });
     });
 
-    document.getElementById("prevDay").addEventListener("click", () => { dayOffset--; renderDaily(); });
-    document.getElementById("nextDay").addEventListener("click", () => { dayOffset++; renderDaily(); });
-    document.getElementById("dateText").addEventListener("click", () => { dayOffset = 0; renderDaily(); });
+    const tapVib = () => { if (navigator.vibrate) navigator.vibrate(7); };
+    document.getElementById("prevDay").addEventListener("click", () => { tapVib(); dayOffset--; renderDaily(); });
+    document.getElementById("nextDay").addEventListener("click", () => { tapVib(); dayOffset++; renderDaily(); });
+    document.getElementById("dateText").addEventListener("click", () => { tapVib(); dayOffset = 0; renderDaily(); });
 
-    document.getElementById("prevMonth").addEventListener("click", () => { monthOffset--; renderMonthly(); });
-    document.getElementById("nextMonth").addEventListener("click", () => { monthOffset++; renderMonthly(); });
-    document.getElementById("monthTitle").addEventListener("click", () => { monthOffset = 0; renderMonthly(); });
+    document.getElementById("prevMonth").addEventListener("click", () => { tapVib(); monthOffset--; renderMonthly(); });
+    document.getElementById("nextMonth").addEventListener("click", () => { tapVib(); monthOffset++; renderMonthly(); });
+    document.getElementById("monthTitle").addEventListener("click", () => { tapVib(); monthOffset = 0; renderMonthly(); });
 
     document.getElementById("gpsBtn").addEventListener("click", () => {
       if (!navigator.geolocation) return alert("GPS nije podržan.");
@@ -3954,10 +4330,7 @@
         backdrop.style.background = "";
         void sheet.offsetHeight;
 
-        if (shouldClose) {
-          if (backdrop.id === "qiblaModal") stopCompass();
-          backdrop.classList.remove("open");
-        }
+        if (shouldClose) closeModal(backdrop);
         sheet.style.transform = "";
         mode = null;
         lastDy = 0;

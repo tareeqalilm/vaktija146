@@ -2933,9 +2933,15 @@
         const reqOffset = dayOffset, reqCity = cfg.cityIndex;
         const cityId = await resolveIzbihCityId();
         if (cityId !== null) {
-          const fresh = await fetchIzbihDay(cityId, target);
           const tom = new Date(target); tom.setDate(tom.getDate() + 1);
-          await fetchIzbihDay(cityId, tom);
+          const yest = new Date(target); yest.setDate(yest.getDate() - 1);
+          const now = new Date();
+          const needYest = dayOffset === 0 && (now.getHours() + now.getMinutes() / 60) < computed.list[0].h;
+          const [fresh] = await Promise.all([
+            fetchIzbihDay(cityId, target),
+            fetchIzbihDay(cityId, tom),
+            needYest ? fetchIzbihDay(cityId, yest) : Promise.resolve(null)
+          ]);
           if (fresh && reqOffset === dayOffset && reqCity === cfg.cityIndex) {
             paintDailyList(target, buildPrayerArray(target, fresh), "izbih");
           }

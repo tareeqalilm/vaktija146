@@ -1861,6 +1861,16 @@
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
+
+          <div class="glass acc-card salah-card" data-salah="ram_excuses">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                <div><div class="acc-title">Olakšice, fidja i kefaret</div><div class="acc-sub">Putnik, bolest, trudnica, hajz i teški prijestup</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3584,9 +3594,9 @@
       },
       ram_before: {
         title: "Prije Ramazana i priprema",
-        sub: "Ša'ban, Dan sumnje, kaza i pojašnjenje zabluda",
+        sub: "Praksa selefa, Ša'ban, Dan sumnje i zablude",
         render: () =>
-          `<div class="sheet-note">Prava priprema za Ramazan po Sunnetu jeste iskrena <strong>tevba</strong>, rješavanje starih dugova posta, pojačan post u Ša'banu i učenje Kur'ana — bez izmišljenih obreda.</div>` +
+          `<div class="sheet-note">Imam Ibn Redžeb prenosi da su <strong>selefi 6 mjeseci dovili Allahu da dožive Ramazan</strong>, a zatim 6 mjeseci da im primi djela (<em>Leta'iful-me'arif</em>). Prava priprema je iskrena tevba, učenje Kur'ana i rješavanje duga posta.</div>` +
           stepHtml("1. Mjesec Ša'ban (priprema postom)", "t-sunnah", "Sunnet",
             "Poslanik ﷺ je u <strong>Ša'banu</strong> postio više nego u bilo kojem drugom mjesecu mimo Ramazana, jer se tada djela podižu Gospodaru svjetova.",
             "Buhari 1969 • Muslim 1156 • Nesai 2357 (hasen-sahih)") +
@@ -3626,11 +3636,11 @@
       },
       ram_after: {
         title: "Poslije Ramazana: Bajram i Ševval",
-        sub: "Adabi Bajrama i čuvanje stečenog imana",
+        sub: "Adabi Bajrama, čestitanje i 6 dana Ševvala",
         render: () =>
           stepHtml("1. Sunneti Ramazanskog bajrama", "t-sunnah", "Sunnet",
-            "• <strong>Tekbiri:</strong> od zalaska sunca zadnje noći do dolaska imama na bajram-namaz (<em>El-Bekare, 185</em>).<br>• <strong>Neparan broj hurmi:</strong> pojesti 1, 3 ili 5 hurmi prije izlaska na bajram-namaz (<em>Buhari 953</em>).<br>• <strong>Gusul, najljepša odjeća i drugi put:</strong> otići jednim, a vratiti se drugim putem (<em>Buhari 986</em>).",
-            "Buhari 953, 986 • Ibn Baz") +
+            "• <strong>Tekbiri:</strong> od zalaska sunca zadnje noći do dolaska imama na bajram-namaz (<em>El-Bekare, 185</em>).<br>• <strong>Neparan broj hurmi:</strong> pojesti 1, 3 ili 5 hurmi prije izlaska na bajram-namaz (<em>Buhari 953</em>).<br>• <strong>Gusul, najljepša odjeća i drugi put:</strong> otići jednim, a vratiti se drugim putem (<em>Buhari 986</em>).<br>• <strong>Čestitanje po praksi ashaba:</strong> <em>Tekabbelallahu minna ve minkum</em> (Da Allah primi od nas i od vas — hasen po Ibn Hadžeru).",
+            "Buhari 953, 986 • Fethul-Bari 2/446") +
           stepHtml("2. Zabrana posta 1. dana Bajrama", "t-rukn", "Haram",
             "Strogo je zabranjeno postiti na <strong>1. Ševval (Ramazanski bajram)</strong> i na Kurban-bajram.",
             "Buhari 1990 • Muslim 1137") +
@@ -3640,13 +3650,33 @@
           stepHtml("4. Ustrajnost poslije Ramazana", "t-sunnah", "Poruka",
             "Gospodar Ramazana je Gospodar i svih ostalih mjeseci. „Allahu su najdraža djela na kojima se ustraje, makar bila i mala.“",
             "Buhari 6464 • Muslim 783")
+      },
+      ram_excuses: {
+        title: "Olakšice, fidja i kefaret",
+        sub: "Ko ne posti, kada se napašta i kada se hrani siromah",
+        render: () =>
+          stepHtml("1. Putnik (Musafir) i privremeni bolesnik", "t-cond", "Kaza",
+            "Dozvoljeno im je da ne poste (posebno ako je teško) i obavezni su samo <strong>napostiti propuštene dane (kazu)</strong> nakon Ramazana, bez ikakve fidje.",
+            "El-Bekare, 184–185 • Buhari 1943 • Muslim 1115") +
+          stepHtml("2. Žena u hajzu ili nifasu", "t-rukn", "Zabrana + Kaza",
+            "<strong>Zabranjeno joj je</strong> postiti dok traje mjesečnica ili postporođajno krvarenje (post nije ispravan). Nakon Ramazana napašta samo dane posta (ne i namaze).",
+            "Buhari 304 • Muslim 335") +
+          stepHtml("3. Hronični bolesnik i nemoćni starac", "t-wajib", "Samo Fidja",
+            "Onaj za koga nema nade u ozdravljenje ili je izrazito star ne posti, nego za svaki propušteni dan daje <strong>fidju</strong>: nahrani jednog siromaha (~1.5 kg osnovne hrane, bez napaštanja).",
+            "El-Bekare, 184 • Enes r.a. kod Darekutnija / Buharija") +
+          stepHtml("4. Trudnica i dojilja", "t-cond", "Kaza",
+            "Ako se boje štete po sebe ili dijete, prekidaju post i po najjačem stavu (Ibn Baz, Ibn Usejmin) <strong>napaštaju dane (kazu)</strong> poput bolesnika (dio selefa je dodavao i fidju kad je strah samo za dijete).",
+            "Nesai 2274 (sahih) • Ibn Baz • Ibn Usejmin") +
+          stepHtml("5. Spolni odnos u toku dana (Kefaret)", "t-rukn", "Težak prijestup",
+            "Ko namjerno ima spolni odnos danju u Ramazanu (dok je dužan postiti), obavezan je uz tevbu i napaštanje dati <strong>kefaret</strong> redom: osloboditi roba → ako nema, <strong>postiti 2 mjeseca uzastopno</strong> → ako ne može, <strong>nahraniti 60 siromaha</strong>.",
+            "Buhari 1936 • Muslim 1111")
       }
     };
 
     function buildRamDuringView(mode) {
       const isS = mode === "sunnah";
       const sw = `<div class="rk-switch">
-        <button type="button" class="rk-btn ${isS?"active":""}" data-tabv="sunnah">Sunneti i dove</button>
+        <button type="button" class="rk-btn ${isS?"active":""}" data-tabv="sunnah">Sunneti i ibadeti</button>
         <button type="button" class="rk-btn ${!isS?"active":""}" data-tabv="rules">Šta (ne) kvari</button>
       </div>`;
       if (isS) {
@@ -3655,9 +3685,9 @@
           `<div class="ar-line">اللَّهُ أَكْبَرُ، اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ وَتَرْضَى، رَبُّنَا وَرَبُّكَ اللَّهُ</div>` +
           `<div class="tr-line">Allahu ekber, Allahumme ehillehu 'alejna bil-emni vel-imani, ves-selameti vel-islami, vet-tevfiki lima tuhibbu ve terda, Rabbuna ve Rabbukellah.</div>` +
           `<div class="s-step-body"><span class="s-src">Tirmizi 3451 • Darimi 1697 (sahih po Albaniju)</span></div></div>` +
-          stepHtml("2. Nijet u noći (za farz post)", "t-wajib", "Uslov",
-            "Nijet se donosi <strong>srcem u noći prije zore</strong> (bez izgovaranja naglas). Za dobrovoljni post može se zanijetiti i danju ako ništa nisi jeo ni pio.",
-            "Ebu Davud 2454 • Nesai 2333 • Muslim 1154") +
+          stepHtml("2. Nijet noću i zabluda o „Imsaku”", "t-wajib", "Uslov",
+            "• <strong>Nijet:</strong> donosi se srcem u noći prije zore (<em>Ebu Davud 2454, sahih</em>).<br>• <strong>Granica je zora, ne „Imsak”:</strong> Prestanak jela je pri pojavi prave zore (<em>El-Bekare, 187</em>); izmišljanje „imsaka” 10–15 min ranije nema osnove u Sunnetu (Ibn Baz). Ako ti je čaša već u ruci kad začuješ ezan, popij je (<em>Ebu Davud 2350, sahih</em>).",
+            "El-Bekare, 187 • Ebu Davud 2350, 2454") +
           stepHtml("3. Sehur – bereket i odgađanje", "t-sunnah", "Zaboravljeno",
             "„Ustajte na sehur, jer je u sehuru bereket!“ (<em>Buhari 1923, Muslim 1095</em>) — makar gutljaj vode. Sunnet je <strong>odgoditi sehur do pred samu zoru</strong> (razmak oko 50 ajeta, <em>Buhari 1921</em>).",
             "Buhari 1921, 1923 • Muslim 1095") +
@@ -3668,14 +3698,17 @@
           `<div class="ar-line">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</div>` +
           `<div class="tr-line">Zehebez-zame'u vebtelletil-'uruku, ve sebetel-edžru in ša Allah.</div>` +
           `<div class="s-step-body">Nestala je žeđ, natopile su se vene i nagrada je potvrđena, ako Allah da. <em>(Napomena: poznata dova „Allahumme leke sumtu...“ je slabe predaje — Da'if Ebi Davud.)</em><span class="s-src">Ebu Davud 2357 (hasen po Albaniju)</span></div></div>` +
-          stepHtml("6. Teravija s imamom do kraja", "t-sunnah", "Zaboravljeno",
-            "„Ko klanja s imamom dok imam ne završi, piše mu se kao da je <strong>klanjao cijelu noć</strong>!“ Klanja se dva po dva rekata sa smirenošću.",
-            "Tirmizi 806 • Ebu Davud 1375 (sahih)");
+          stepHtml("6. Kur'an, hranjenje postača i Umra", "t-sunnah", "Velika nagrada",
+            "• <strong>Kur'an i darežljivost:</strong> Džibril je svake noći s Poslanikom ﷺ ponavljao Kur'an (<em>Buhari 6</em>).<br>• <strong>Hranjenje postača:</strong> ko nahrani postača ima istu nagradu kao i on (<em>Tirmizi 807, sahih</em>).<br>• <strong>Umra u Ramazanu:</strong> vrijedi kao hadž s Poslanikom ﷺ (<em>Buhari 1863, Muslim 1256</em>).",
+            "Buhari 6, 1863 • Muslim 1256 • Tirmizi 807") +
+          stepHtml("7. Teravija i pravilo o Vitru", "t-sunnah", "Zaboravljeno",
+            "„Ko klanja s imamom dok imam ne završi, piše mu se kao da je <strong>klanjao cijelu noć</strong>!“ (<em>Tirmizi 806</em>). Ako poslije ustaješ na zadnju trećinu noći, klanjaš 2 po 2 rekata <strong>bez ponavljanja vitra</strong> — „nema dva vitra u jednoj noći“ (<em>Ebu Davud 1439, sahih</em>).",
+            "Tirmizi 806 • Ebu Davud 1375, 1439");
       }
       return sw +
-        `<div class="sheet-note"><strong>Suština posta:</strong> „Ko ne ostavi lažan govor i postupanje po njemu, Allahu nije potrebno da ostavlja svoju hranu i piće.“ (<strong>Buhari 1903</strong>)</div>` +
+        `<div class="sheet-note"><strong>Suština posta:</strong> „Ko ne ostavi lažan govor i postupanje po njemu, Allahu nije potrebno da ostavlja svoju hranu i piće.“ Ako te neko vrijeđa, reci: <em>„Ja postim!“</em> (<strong>Buhari 1903, 1904</strong>)</div>` +
         stepHtml("Šta KVARI post", "t-rukn", "Kvari",
-          "• Namjerno jelo, piće ili pušenje (od zore do zalaska)<br>• Spolni odnos tokom dana<br>• Namjerno izazvano povraćanje (<em>Tirmizi 720, sahih</em>)<br>• Pojava hajza ili nifasa<br>• Hranljive infuzije (zamjena za hranu)",
+          "• Namjerno jelo, piće ili pušenje (od zore do zalaska)<br>• Spolni odnos tokom dana (povlači kefaret)<br>• Namjerno izazvano povraćanje (<em>Tirmizi 720, sahih</em>)<br>• Pojava hajza ili nifasa<br>• Hranljive infuzije (zamjena za hranu)",
           "El-Bekare, 187 • Buhari • Tirmizi") +
         stepHtml("Šta NE KVARI post (česte dileme)", "t-sunnah", "Ne kvari",
           "• <strong>Jelo/piće iz zaborava:</strong> Allah te je nahranio — nastavi postiti (<em>Buhari 1933, Muslim 1155</em>)<br>• <strong>Buđenje džunup / polucije u snu:</strong> okupaš se i nastaviš post (<em>Buhari 1926, Muslim 1109</em>)<br>• <strong>Misvak i pranje zuba</strong> (pazeći da se pasta ne proguta)<br>• <strong>Kupanje / tuširanje</strong> radi rashlađivanja (<em>Buhari 1931</em>)<br>• <strong>Vađenje manje količine krvi</strong> za analizu, kapi za oči i uši, miris, nenamjerno povraćanje",

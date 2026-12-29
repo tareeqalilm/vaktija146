@@ -273,12 +273,13 @@
       max-width: 100%;
     }
     .st-val {
-      font-size: 16px;
-      font-weight: 700;
+      font-family: "Barlow Condensed", system-ui, sans-serif;
+      font-size: 21px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.3px;
-      margin-top: 4px;
-      line-height: 1.1;
+      letter-spacing: 0.6px;
+      margin-top: 3px;
+      line-height: 1.05;
       color: var(--accent-light);
     }
     .st-val.gold { color: var(--gold); }
@@ -400,10 +401,12 @@
     .row-name { font-size: 15px; font-weight: 500; }
     .row.active .row-name { font-weight: 700; color: var(--text); }
     .row-time {
-      font-size: 17px;
-      font-weight: 700;
+      font-family: "Barlow Condensed", system-ui, sans-serif;
+      font-size: 22px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
-	  font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 21px; letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+      line-height: 1;
     }
     .row.active .row-time { color: var(--accent-light); }
 
@@ -418,7 +421,7 @@
     }
     .night-strip .st-val {
       color: var(--text);
-      font-size: 15px;
+      font-size: 20px;
     }
 
     /* Mjesecna tabela */
@@ -777,10 +780,10 @@
     .ar-line {
       direction: rtl;
       text-align: right;
-      font-size: 17px;
-      line-height: 1.75;
+      font-size: 19px;
+      line-height: 1.9;
       color: #ffffff;
-      margin: 6px 0 4px;
+      margin: 6px 0 5px;
       font-family: "Amiri", "Traditional Arabic", serif;
     }
     .tr-line { font-size: 12px; color: var(--accent-light); font-style: italic; margin-bottom: 3px; }
@@ -946,6 +949,7 @@
     /* Ramazan traka */
     .ramadan-bar {
       display: none;
+      width: 100%;
       margin-top: 10px;
       padding-top: 9px;
       border-top: 1px dashed rgba(255,255,255,0.12);
@@ -1020,7 +1024,7 @@
       background: var(--gold);
       box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
     }
-    .qibla-deg { font-size: 26px; font-weight: 700; color: var(--accent-light); font-variant-numeric: tabular-nums; }
+    .qibla-deg { font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 36px; font-weight: 600; color: var(--accent-light); font-variant-numeric: tabular-nums; letter-spacing: 0.6px; }
     .qibla-sub { font-size: 12px; color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
     .sun-guide-box {
       width: 100%;
@@ -1094,7 +1098,7 @@
       padding: 0 20px;
       pointer-events: none;
     }
-    .t-count { font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+    .t-count { font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 58px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 0.95; }
     .t-word { font-size: 13px; font-weight: 700; color: var(--accent-light); margin-top: 6px; }
     .t-meaning { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .t-foot {
@@ -3113,6 +3117,7 @@
           document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
           document.getElementById("guideModalText").innerHTML = card.querySelector(".acc-text").innerHTML;
         }
+		guideModal.querySelector(".sheet").scrollTop = 0;
         guideModal.classList.add("open");
       });
     });

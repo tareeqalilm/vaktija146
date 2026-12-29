@@ -1,7 +1,11 @@
 {
+  "id": "./",
   "name": "Vaktija",
   "short_name": "Vaktija",
+  "description": "Namaska vremena, Kibla, Tesbih i vodič po Kur'anu i Sunnetu.",
+  "lang": "bs",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#050d0b",
   "theme_color": "#050d0b",
@@ -11,7 +15,13 @@
       "src": "vaktija-icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "vaktija-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

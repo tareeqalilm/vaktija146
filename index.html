@@ -402,20 +402,25 @@
     .row.past { opacity: 0.42; }
     .row.ongoing {
       opacity: 1;
+      padding-left: 26px;
       padding-bottom: 14px;
     }
     .row.ongoing::before {
       content: "";
       position: absolute;
-      left: 5px;
+      left: 13px;
       top: calc(50% - 2px);
       transform: translateY(-50%);
-      width: 3px;
-      height: 16px;
-      border-radius: 99px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
-    .row.ongoing.warn::before { background: var(--warn); }
+    .row.ongoing.warn::before {
+      background: var(--warn);
+      box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.18);
+    }
     .row.ongoing .row-name { font-weight: 600; color: #ffffff; }
     .row-prog-track {
       position: absolute;
@@ -1549,6 +1554,16 @@
               </div></div>
             </div>
 
+            <div class="glass acc-card salah-card" data-salah="sunnah_rules">
+              <div class="acc-top">
+                <div class="acc-left">
+                  <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><path d="M4 6v12"/><path d="M20 6v12"/></svg></span>
+                  <div><div class="acc-title">Propisi sunneta (prije / poslije farza)</div><div class="acc-sub">Ikamet, nadoknađivanje, klanjanje 2+2 i kod kuće</div></div>
+                </div>
+                <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              </div>
+            </div>
+
             <div class="glass acc-card">
               <div class="acc-top">
                 <div class="acc-left">
@@ -2286,7 +2301,7 @@
     function buildPrayerArray(dateObj, hoursArr) {
       const isFriday = dateObj.getDay() === 5;
       return [
-        { key: "fajr", name: "Zora (Sabah)", h: hoursArr[0] },
+        { key: "fajr", name: "Sabah", h: hoursArr[0] },
         { key: "sunrise", name: "Izlazak sunca", h: hoursArr[1] },
         { key: "dhuhr", name: isFriday ? "Džuma (Podne)" : "Podne", h: hoursArr[2] },
         { key: "asr", name: "Ikindija", h: hoursArr[3] },
@@ -3333,18 +3348,37 @@
               "Sahih Muslim 748");
         }
       },
+      sunnah_rules: {
+        title: "Propisi sunneta (prije / poslije farza)",
+        sub: "Praktični fikh redovnih sunneta po Sunnetu",
+        render: () =>
+          `<div class="sheet-note">Redovni sunneti (<em>revatib</em>) dijele se na one <strong>prije farza</strong> (2 prije sabaha, 4 prije podneva) i <strong>poslije farza</strong> (2 poslije podneva, akšama i jacije), uz preporučene nafile prije ikindije, akšama i jacije.</div>` +
+          stepHtml("1. Kada se uči ikamet za farz", "t-rukn", "Zabrana",
+            "Čim mujezin prouči <strong>ikamet</strong> i farz počne, <strong>nije dozvoljeno</strong> započinjati sunnet. Odmah se priključi imamu na farzu.",
+            "Sahih Muslim 710") +
+          stepHtml("2. Nadoknađivanje propuštenih sunneta", "t-cond", "Dozvoljeno",
+            "• <strong>Sabahski sunnet (2 rekata):</strong> može se klanjati odmah nakon sabahskog farza (stav Ibn Baza) ili kad sunce odskoči ~15 min (stav Ibn Usejmina).<br>• <strong>Podnevski sunnet (4 prije farza):</strong> ako ih propustiš, klanjaju se poslije podnevskog farza.",
+            "Ebu Davud 1267, 1268 • Tirmizi 422, 426 (sahih)") +
+          stepHtml("3. Kako se klanjaju 4 rekata sunneta?", "t-sunnah", "2 + 2",
+            "Dnevni i noćni dobrovoljni namazi klanjaju se <strong>dva po dva rekata sa selamom</strong> (npr. 2+2 prije podneva ili ikindije).",
+            "Ebu Davud 1295 • Tirmizi 597 (sahih)") +
+          stepHtml("4. Najbolje mjesto za sunnet", "t-sunnah", "Kod kuće",
+            "Najvrednije je klanjati sunnete i nafile <strong>kod kuće</strong>. Ako ih klanjaš u džamiji, razdvoji ih od farza govorom ili pomjeranjem za korak.",
+            "Buhari 731 • Muslim 781, 883")
+      },
       forbidden: {
         title: "Vremena zabrane nafile",
-        sub: "Odnosi se na nafile bez posebnog povoda",
+        sub: "5 termina za opću nafilu • Izuzeci po Selefu",
         render: () => {
           const t = getTodayArrSafe();
-          return `<div class="sheet-note">Zabrana se odnosi na <strong>dobrovoljne namaze bez povoda</strong>. Farz i kaza namazi se klanjaju čim se sjetiš.</div>` +
+          return `<div class="sheet-note"><strong>Zabrana važi za opću nafilu bez povoda (mutlak).</strong><br>Po najispravnijem stavu (Ibn Tejmijje, Ibn Baz, Ibn Usejmin), <strong>dozvoljeni su</strong> kaza farzovi (Buhari 597) i namazi s povodom (<em>zevatul-esbab</em>): Tehijjetul-mesdžid, 2 rekata poslije abdesta, Dženaza i Tavaf.</div>` +
             buildNumList([
-              [`Izlazak sunca: ${formatHM(t[1].h)} – ${formatHM(t[1].h + 0.25)}`, "Dok sunce ne odskoči (~15 min)"],
-              [`Zeval (zenit): ${formatHM(t[2].h - 10/60)} – ${formatHM(t[2].h)}`, "Neposredno pred podne (~10 min)"],
-              [`Zalazak sunca: ${formatHM(t[4].h - 0.25)} – ${formatHM(t[4].h)}`, "Dok sunce potpuno ne zađe (~15 min)"]
-            ], "rukn") +
-            `<div class="s-src" style="margin-top:8px;">Sahih Muslim 831</div>`;
+              [`Poslije sabahskog farza do ${formatHM(t[1].h + 0.25)}`, "Širi period zabrane nakon klanjanja sabaha (Buhari 586, Muslim 827)"],
+              [`Izlazak sunca: ${formatHM(t[1].h)} – ${formatHM(t[1].h + 0.25)}`, "Najstroži termin dok sunce ne odskoči (Muslim 831)"],
+              [`Zeval (zenit): ${formatHM(t[2].h - 10/60)} – ${formatHM(t[2].h)}`, "Najstroži termin neposredno pred podne (Muslim 831)"],
+              [`Poslije ikindije do ${formatHM(t[4].h)}`, "Širi period zabrane nakon klanjanja ikindije (Buhari 586, Muslim 827)"],
+              [`Zalazak sunca: ${formatHM(t[4].h - 0.25)} – ${formatHM(t[4].h)}`, "Najstroži termin kad sunce požuti pred akšam (Muslim 831)"]
+            ], "rukn");
         }
       },
       isha_time: {

@@ -58,80 +58,19 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
       contain: strict;
       pointer-events: none;
       background-color: var(--bg-base);
       background-image: var(--bg-grad);
     }
-    .bg-orb {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      will-change: transform;
-    }
-    .bg-orb-1 {
-      top: -6%;
-      left: -12%;
-      width: 92vw;
-      height: 92vw;
-      max-width: 520px;
-      max-height: 520px;
-      background: radial-gradient(circle, var(--orb-1, hsla(158, 75%, 36%, 0.52)) 0%, transparent 70%);
-      translate: calc(var(--px, 0) * 1.1px) calc(var(--sy, 0) * -0.22px + var(--py, 0) * 1.1px);
-      animation: orbDrift1 15s ease-in-out infinite alternate;
-    }
-    .bg-orb-2 {
-      bottom: -8%;
-      right: -12%;
-      width: 96vw;
-      height: 96vw;
-      max-width: 540px;
-      max-height: 540px;
-      background: radial-gradient(circle, var(--orb-2, hsla(188, 70%, 30%, 0.44)) 0%, transparent 70%);
-      translate: calc(var(--px, 0) * -1.4px) calc(var(--sy, 0) * -0.36px + var(--py, 0) * -1.2px);
-      animation: orbDrift2 19s ease-in-out infinite alternate;
-    }
-    .bg-stars {
-      position: absolute;
-      inset: -32px;
-      opacity: calc(var(--star-op, 0.45) * 0.8);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='32' r='1.1' opacity='0.75'/%3E%3Ccircle cx='88' cy='18' r='0.8' opacity='0.45'/%3E%3Ccircle cx='146' cy='48' r='1.3' opacity='0.8'/%3E%3Ccircle cx='52' cy='94' r='0.9' opacity='0.55'/%3E%3Ccircle cx='118' cy='108' r='1.1' opacity='0.65'/%3E%3Ccircle cx='164' cy='142' r='0.8' opacity='0.45'/%3E%3Ccircle cx='34' cy='154' r='1.2' opacity='0.65'/%3E%3Ccircle cx='96' cy='166' r='0.8' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
-      translate: calc(var(--px, 0) * 0.35px) calc(var(--sy, 0) * -0.07px + var(--py, 0) * 0.35px);
-      animation: starBreathe 7s ease-in-out infinite alternate;
-      will-change: transform;
-    }
     .bg-layer::after {
       content: "";
       position: absolute;
-      inset: -40px;
-      opacity: 0.034;
+      inset: 0;
+      opacity: 0.033;
       background-image: var(--bg-pattern, none);
-      translate: calc(var(--px, 0) * 0.65px) calc(var(--sy, 0) * -0.13px + var(--py, 0) * 0.65px);
-      animation: patDrift 21s ease-in-out infinite alternate;
-      will-change: transform;
     }
-    @keyframes orbDrift1 {
-      0%   { transform: translate3d(-16px, -10px, 0) scale(0.96); }
-      50%  { transform: translate3d(52px, 34px, 0) scale(1.10); }
-      100% { transform: translate3d(-24px, 56px, 0) scale(1.0); }
-    }
-    @keyframes orbDrift2 {
-      0%   { transform: translate3d(14px, 12px, 0) scale(0.98); }
-      50%  { transform: translate3d(-56px, -38px, 0) scale(1.09); }
-      100% { transform: translate3d(28px, -58px, 0) scale(0.95); }
-    }
-    @keyframes patDrift {
-      0%   { transform: translate3d(-22px, -16px, 0); }
-      100% { transform: translate3d(22px, 18px, 0); }
-    }
-    @keyframes starBreathe {
-      0%   { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-14px, 12px, 0); opacity: calc(var(--star-op, 0.45) * 0.50); }
-    }
-    html.amoled .bg-layer::after,
-    html.amoled .bg-orb,
-    html.amoled .bg-stars { display: none; }
+    html.amoled .bg-layer::after { display: none; }
 
     html.amoled .bg-layer {
       background-color: #000000 !important;
@@ -1440,7 +1379,7 @@
       right: 10px;
       bottom: calc(12px + env(safe-area-inset-bottom));
       z-index: 160;
-      background: rgba(8, 12, 11, 0.86);
+      background: rgba(8, 12, 11, 0.96);
       border: 1px solid var(--accent-border);
       border-radius: 14px;
       padding: 6px 10px;
@@ -1448,10 +1387,10 @@
       font-size: 10.5px;
       line-height: 1.45;
       color: var(--text);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
       cursor: pointer;
       user-select: none;
-      max-width: 245px;
+      max-width: 248px;
     }
     .dev-hud.hidden { display: none; }
     .dev-hud-line { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -1484,11 +1423,7 @@
   </style>
 </head>
 <body>
-  <div class="bg-layer">
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-    <div class="bg-stars"></div>
-  </div>
+  <div class="bg-layer"></div>
 
   <div class="app">
     <div class="topbar">
@@ -2380,25 +2315,25 @@
 
       if (cfg.colorDynMode === "sky") {
         if (phase === "dawn") {
-          h = 248; sat = 78; baseL = 7;
-          orb1 = "hsla(252, 82%, 44%, 0.56)";
-          orb2 = "hsla(330, 80%, 46%, 0.42)";
+          h = 248; sat = 75; baseL = 7;
+          orb1 = "hsla(252, 75%, 36%, 0.40)";
+          orb2 = "hsla(330, 75%, 38%, 0.28)";
         } else if (phase === "sunrise") {
-          h = 28; sat = 90; baseL = 7;
-          orb1 = "hsla(24, 92%, 50%, 0.56)";
-          orb2 = "hsla(342, 85%, 48%, 0.44)";
+          h = 28; sat = 88; baseL = 7;
+          orb1 = "hsla(24, 90%, 46%, 0.40)";
+          orb2 = "hsla(342, 82%, 44%, 0.30)";
         } else if (phase === "day") {
-          h = 202; sat = 84; baseL = 8;
-          orb1 = "hsla(198, 90%, 46%, 0.52)";
-          orb2 = "hsla(218, 80%, 40%, 0.42)";
+          h = 202; sat = 82; baseL = 8;
+          orb1 = "hsla(198, 86%, 40%, 0.38)";
+          orb2 = "hsla(218, 75%, 34%, 0.28)";
         } else if (phase === "sunset") {
-          h = 14; sat = 88; baseL = 7;
-          orb1 = "hsla(16, 92%, 48%, 0.56)";
-          orb2 = "hsla(282, 72%, 40%, 0.48)";
+          h = 14; sat = 85; baseL = 7;
+          orb1 = "hsla(16, 88%, 44%, 0.40)";
+          orb2 = "hsla(282, 65%, 34%, 0.34)";
         } else {
-          h = 222; sat = 72; baseL = 5;
-          orb1 = "hsla(222, 78%, 36%, 0.54)";
-          orb2 = "hsla(175, 68%, 28%, 0.40)";
+          h = 222; sat = 65; baseL = 5;
+          orb1 = "hsla(222, 70%, 28%, 0.36)";
+          orb2 = "hsla(175, 60%, 22%, 0.26)";
         }
       } else {
         const parsed = hexToHsl(cfg.themeColor || "#34d399");
@@ -2408,11 +2343,11 @@
           const isDay = nowH >= refTimes[0].h && nowH < refTimes[4].h;
           h = (h + (isDay ? 12 : -10) + 360) % 360;
           baseL = isDay ? 8 : 5;
-          orb1 = `hsla(${h}, ${sat}%, ${isDay ? 42 : 30}%, ${isDay ? 0.54 : 0.48})`;
-          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, ${isDay ? 36 : 26}%, 0.42)`;
+          orb1 = `hsla(${h}, ${sat}%, ${isDay ? 35 : 24}%, ${isDay ? 0.40 : 0.32})`;
+          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, ${isDay ? 30 : 20}%, 0.28)`;
         } else {
-          orb1 = `hsla(${h}, ${sat}%, 36%, 0.52)`;
-          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, 30%, 0.42)`;
+          orb1 = `hsla(${h}, ${sat}%, 30%, 0.36)`;
+          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, 24%, 0.30)`;
         }
       }
 
@@ -2440,13 +2375,9 @@
       root.setProperty("--bg-base", edgeHex);
       root.setProperty("--glass-solid", `hsl(${h}, ${Math.min(35, sat)}%, 9%)`);
       root.setProperty("--bg-pattern", patterns[cfg.bgPattern] || patterns.diamond);
-      root.setProperty("--orb-1", orb1);
-      root.setProperty("--orb-2", orb2);
-      root.setProperty("--star-op",
-        cfg.colorDynMode === "sky" && phase === "day" ? "0.14" : (phase === "night" || phase === "dawn" ? "0.60" : "0.30")
-      );
       root.setProperty("--bg-grad",
-        `linear-gradient(180deg, hsla(${h}, ${Math.min(55, sat)}%, ${baseL + 5}%, 0.42) 0%, transparent 56%)`
+        `radial-gradient(circle at 20% 28%, ${orb1}, transparent 52%),` +
+        `radial-gradient(circle at 86% 92%, ${orb2}, transparent 52%)`
       );
 
       document.documentElement.classList.toggle("amoled", !!cfg.amoled);
@@ -3174,12 +3105,16 @@
       const ongoingRow = document.querySelector(".row.ongoing");
       if (ongoingRow) ongoingRow.classList.toggle("warn", isEndingSoon);
       if (curProgFill && ongoingWin.idx !== -1 && ongoingWin.total > 0) {
-        const pct = Math.min(100, Math.max(2, (ongoingWin.elapsed / ongoingWin.total) * 100));
-        curProgFill.style.width = `${pct.toFixed(1)}%`;
+        const wStr = `${Math.min(100, Math.max(2, (ongoingWin.elapsed / ongoingWin.total) * 100)).toFixed(1)}%`;
+        if (curProgFill.dataset.w !== wStr) {
+          curProgFill.dataset.w = wStr;
+          curProgFill.style.width = wStr;
+        }
       }
       if (curRowRem && ongoingWin.idx !== -1 && ongoingWin.rem > 0) {
         const remMin = Math.max(1, Math.round(ongoingWin.rem * 60));
-        curRowRem.textContent = remMin >= 60 ? `${Math.floor(remMin/60)}h ${String(remMin%60).padStart(2,"0")}m` : `${remMin}m`;
+        const remTxt = remMin >= 60 ? `${Math.floor(remMin/60)}h ${String(remMin%60).padStart(2,"0")}m` : `${remMin}m`;
+        if (curRowRem.textContent !== remTxt) curRowRem.textContent = remTxt;
         curRowRem.classList.toggle("warn", isEndingSoon);
       }
 
@@ -3188,34 +3123,46 @@
       const fH = todayTimes[0].h, sH = todayTimes[1].h, dH = todayTimes[2].h,
             aH = todayTimes[3].h, mH = todayTimes[4].h, iH = todayTimes[5].h;
 
-      curValEl.className = isEndingSoon ? "st-val warn" : "st-val";
+      const curValCls = isEndingSoon ? "st-val warn" : "st-val";
+      if (curValEl.className !== curValCls) curValEl.className = curValCls;
+
+      let newLbl = "", newVal = "";
       if (nowH >= fH && nowH < sH) {
-        curLblEl.textContent = "U toku • Sabah";
-        curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(sH)}`;
+        newLbl = "U toku • Sabah";
+        newVal = `<span class="st-pre">do</span>${formatHM(sH)}`;
       } else if (nowH >= sH && nowH < dH) {
-        curLblEl.textContent = nowH < sH + 0.25 ? "Izlazak sunca" : "Vakat • Duha";
-        curValEl.innerHTML = nowH < sH + 0.25 ? "Pauza" : `<span class="st-pre">do</span>${formatHM(dH - 10/60)}`;
+        newLbl = nowH < sH + 0.25 ? "Izlazak sunca" : "Vakat • Duha";
+        newVal = nowH < sH + 0.25 ? "Pauza" : `<span class="st-pre">do</span>${formatHM(dH - 10/60)}`;
       } else if (nowH >= dH && nowH < aH) {
-        curLblEl.textContent = `U toku • ${todayTimes[2].name}`;
-        curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(aH)}`;
+        newLbl = `U toku • ${todayTimes[2].name}`;
+        newVal = `<span class="st-pre">do</span>${formatHM(aH)}`;
       } else if (nowH >= aH && nowH < mH) {
-        curLblEl.textContent = "U toku • Ikindija";
-        curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(mH)}`;
+        newLbl = "U toku • Ikindija";
+        newVal = `<span class="st-pre">do</span>${formatHM(mH)}`;
       } else if (nowH >= mH && nowH < iH) {
-        curLblEl.textContent = "U toku • Akšam";
-        curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(iH)}`;
+        newLbl = "U toku • Akšam";
+        newVal = `<span class="st-pre">do</span>${formatHM(iH)}`;
       } else {
-        const midH = computeNightMarkers(now, todayTimes).midNight;
+        const midKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${mH}-${cfg.cityIndex}-${cfg.fajrAngle}`;
+        if (!window._midCache || window._midCache.key !== midKey) {
+          window._midCache = { key: midKey, mid: computeNightMarkers(now, todayTimes).midNight };
+        }
+        const midH = window._midCache.mid;
         const diffMid = nowH >= iH
           ? (midH > iH ? (midH - nowH) : ((24 - nowH) + midH))
           : ((midH < fH && nowH < midH) ? (midH - nowH) : 0);
         if (diffMid > 0) {
-          curLblEl.textContent = "U toku • Jacija";
-          curValEl.innerHTML = `<span class="st-pre">do</span>${formatHM(midH)}`;
+          newLbl = "U toku • Jacija";
+          newVal = `<span class="st-pre">do</span>${formatHM(midH)}`;
         } else {
-          curLblEl.textContent = "Zadnji dio noći";
-          curValEl.textContent = "Tehedžud";
+          newLbl = "Zadnji dio noći";
+          newVal = "Tehedžud";
         }
+      }
+      if (curLblEl.textContent !== newLbl) curLblEl.textContent = newLbl;
+      if (curValEl.dataset.last !== newVal) {
+        curValEl.dataset.last = newVal;
+        curValEl.innerHTML = newVal;
       }
 
       // Pametni statusi (zabrana nafile, petak adabi / sahat dove, sunnet post, ramazan)
@@ -3274,7 +3221,6 @@
 
     function switchTab(tab) {
       activeTab = tab;
-      document.querySelector(".bg-layer")?.style.setProperty("--sy", "0");
       if (navigator.vibrate) navigator.vibrate(7);
       document.getElementById("segWrap").setAttribute("data-active", tab);
       document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -3319,8 +3265,8 @@
       amoledIn.checked = !!cfg.amoled;
       colorIn.value = cfg.themeColor;
       colorDynIn.value = cfg.colorDynMode;
-	  bgPatIn.value = cfg.bgPattern || "diamond";
-	  screenIn.value = cfg.screenMode || "standalone";
+      bgPatIn.value = cfg.bgPattern || "diamond";
+      screenIn.value = cfg.screenMode || "standalone";
       sourceIn.value = cfg.calcSource;
       ramIn.value = cfg.ramadanMode;
       devHudIn.checked = !!cfg.devHud;
@@ -4898,70 +4844,6 @@
       sheet.addEventListener("touchcancel", endDrag, { passive: true });
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); stopDevHud(true); }
-      else { renderDaily(); startClock(); if (cfg.devHud) startDevHud(); }
-    });
-
-    const rootStyle = document.querySelector(".bg-layer")?.style;
-    let scrollTick = false;
-    const updateParallaxScroll = (val) => {
-      if (scrollTick || !rootStyle) return;
-      scrollTick = true;
-      requestAnimationFrame(() => {
-        rootStyle.setProperty("--sy", Math.min(280, val));
-        scrollTick = false;
-      });
-    };
-    window.addEventListener("scroll", () => updateParallaxScroll(window.scrollY || 0), { passive: true });
-    document.querySelector(".month-table-wrap")?.addEventListener("scroll", (e) => {
-      updateParallaxScroll(e.target.scrollTop || 0);
-    }, { passive: true });
-
-    // Zero-delay 120Hz parallax na dodir (izolovan samo na .bg-layer)
-    let pTouchX = 0, pTouchY = 0, pActive = false;
-    let pCurX = 0, pCurY = 0, pTargetX = 0, pTargetY = 0, pRaf = null;
-
-    function tickParallax() {
-      if (!rootStyle) { pRaf = null; return; }
-      const k = pActive ? 0.48 : 0.16;
-      pCurX += (pTargetX - pCurX) * k;
-      pCurY += (pTargetY - pCurY) * k;
-      if (!pActive && Math.abs(pCurX) < 0.08 && Math.abs(pCurY) < 0.08) {
-        pCurX = 0; pCurY = 0;
-        rootStyle.setProperty("--px", "0");
-        rootStyle.setProperty("--py", "0");
-        pRaf = null;
-        return;
-      }
-      rootStyle.setProperty("--px", pCurX.toFixed(2));
-      rootStyle.setProperty("--py", pCurY.toFixed(2));
-      pRaf = requestAnimationFrame(tickParallax);
-    }
-
-    const appEl = document.querySelector(".app");
-    appEl?.addEventListener("touchstart", (e) => {
-      if (cfg.amoled || e.touches.length !== 1 || document.querySelector(".modal-backdrop.open")) return;
-      pTouchX = e.touches[0].clientX;
-      pTouchY = e.touches[0].clientY;
-      pActive = true;
-    }, { passive: true });
-    appEl?.addEventListener("touchmove", (e) => {
-      if (!pActive || e.touches.length !== 1) return;
-      pTargetX = Math.max(-22, Math.min(22, (e.touches[0].clientX - pTouchX) * 0.24));
-      pTargetY = Math.max(-22, Math.min(22, (e.touches[0].clientY - pTouchY) * 0.24));
-      if (!pRaf) pRaf = requestAnimationFrame(tickParallax);
-    }, { passive: true });
-    const resetTouchParallax = () => {
-      if (!pActive) return;
-      pActive = false;
-      pTargetX = 0;
-      pTargetY = 0;
-      if (!pRaf) pRaf = requestAnimationFrame(tickParallax);
-    };
-    appEl?.addEventListener("touchend", resetTouchParallax, { passive: true });
-    appEl?.addEventListener("touchcancel", resetTouchParallax, { passive: true });
-
     // === DEV PERFORMANCE HUD (FPS, GPU, Memorija, Baterija) ===
     const devHudEl = document.getElementById("devHud");
     let devState = {
@@ -5105,6 +4987,11 @@
       safeSaveCfg();
       if (cfg.devHud) startDevHud();
       else stopDevHud(false);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); stopDevHud(true); }
+      else { renderDaily(); startClock(); if (cfg.devHud) startDevHud(); }
     });
 
     renderDaily();

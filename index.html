@@ -679,12 +679,32 @@
     }
 
     .sec-head {
-      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: var(--accent-light);
-      margin: 14px 2px 8px;
+      margin: 16px 2px 9px;
+      line-height: 1.25;
+    }
+    .sec-head::before {
+      content: "";
+      width: 3px;
+      height: 11px;
+      border-radius: 99px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .sec-head::after {
+      content: "";
+      flex: 1;
+      min-width: 16px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-border), transparent 92%);
+      opacity: 0.65;
     }
 
     .acc-list { display: flex; flex-direction: column; gap: 8px; }
@@ -933,6 +953,9 @@
     .k-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 8px; }
     .k-body { font-size: 13px; line-height: 1.62; color: var(--text); opacity: 0.94; }
     .k-sec-lbl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
@@ -941,6 +964,14 @@
       margin: 13px 0 6px;
       padding-top: 10px;
       border-top: 1px dashed rgba(255,255,255,0.10);
+    }
+    .k-sec-lbl::before {
+      content: "";
+      width: 3px;
+      height: 10px;
+      border-radius: 99px;
+      background: var(--accent);
+      flex-shrink: 0;
     }
     .k-expl { font-size: 12.5px; line-height: 1.68; color: var(--muted); }
     .k-expl p { margin-bottom: 9px; }
@@ -1051,22 +1082,53 @@
       color: var(--accent-light);
     }
     .s-step {
-      padding: 11px 12px;
+      padding: 12px 13px;
       background: rgba(255,255,255,0.035);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 14px;
-      margin-bottom: 8px;
+      border: 1px solid rgba(255,255,255,0.075);
+      border-radius: 15px;
+      margin-bottom: 10px;
     }
     .s-step-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 7px;
     }
-    .s-step-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
-    .s-step-body { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .s-step-title { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .s-step-body { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
     .s-step-body strong { color: var(--text); }
+    .s-pts { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+    .s-pt {
+      padding: 7px 10px;
+      border-left: 2px solid var(--accent-border);
+      background: rgba(255,255,255,0.025);
+      border-radius: 0 10px 10px 0;
+    }
+    .s-pt-h { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .s-pt-b { font-size: 12px; color: var(--muted); line-height: 1.48; margin-top: 2px; }
+    .s-li {
+      position: relative;
+      padding-left: 13px;
+      font-size: 12.3px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+    .s-li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.75;
+    }
+    .s-li.num { display: flex; gap: 7px; padding-left: 0; }
+    .s-li.num::before { display: none; }
+    .s-li-n { color: var(--accent-light); font-weight: 700; flex-shrink: 0; }
+    .s-pt-note { margin-top: 7px; font-size: 12px; color: var(--muted); line-height: 1.45; }
     .s-tag {
       font-size: 9.5px;
       font-weight: 800;
@@ -1083,10 +1145,12 @@
     .num-idx.cond { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.34); color: #7dd3fc; }
     .s-src {
       display: block;
-      margin-top: 5px;
+      margin-top: 9px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255,255,255,0.065);
       font-size: 10.5px;
       color: var(--accent-light);
-      opacity: 0.85;
+      opacity: 0.86;
     }
     .ar-line {
       direction: rtl;
@@ -1171,12 +1235,31 @@
     }
 
     .sec-title {
-      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: var(--accent-light);
-      margin: 14px 0 8px;
+      margin: 16px 0 9px;
       font-weight: 700;
+    }
+    .sec-title::before {
+      content: "";
+      width: 3px;
+      height: 11px;
+      border-radius: 99px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .sec-title::after {
+      content: "";
+      flex: 1;
+      min-width: 16px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-border), transparent 92%);
+      opacity: 0.65;
     }
     .swatches { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .swatch {
@@ -2036,9 +2119,9 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 4: ZNANJE (HADIS + KOMENTAR + ULEMA) -->
+      <!-- SUB-TAB 4: ZNANJE (AKIDA, USUL, MENHEDŽ I ADILLAH) -->
       <div id="gsubZnanje" class="gsub hidden">
-        <div class="sec-head" style="margin-top:2px;">Temelji Akide i Usula (Selef)</div>
+        <div class="sec-head" style="margin-top:2px;">I. Temelji Tevhida i Akide (El-Usul)</div>
         <div class="usul-strip">
           <div class="glass usul-pill acc-card" data-salah="usul_3">
             <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
@@ -2048,22 +2131,33 @@
             <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
             <div class="usul-txt"><div class="usul-lbl">Tevhid i Širk</div><div class="usul-sub">3 vrste • 4 pravila</div></div>
           </div>
+          <div class="glass usul-pill acc-card" data-salah="asma_sifat">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Esma' ves-Sifat</div><div class="usul-sub">Vasitijje • 4 pravila</div></div>
+          </div>
           <div class="glass usul-pill acc-card" data-salah="nullifiers_10">
             <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">10 Poništavača</div><div class="usul-sub">Nevakidul-Islam</div></div>
-          </div>
-          <div class="glass usul-pill acc-card" data-salah="tawbah_ihlas">
-            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">Tevba i Nijet</div><div class="usul-sub">Ihlas • Mutabe'a</div></div>
+            <div class="usul-txt"><div class="usul-lbl">10 Poništavača</div><div class="usul-sub">Nevakid • Pravila</div></div>
           </div>
         </div>
-        <div class="sec-head" style="margin-top:4px;">Dubinsko znanje (Akida, Menhedž i Fikh)</div>
+
+        <div class="sec-head">II. Menhedž Selefa, Usul i Zaštita Vjere</div>
         <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="usul_sunnah">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+                <div><div class="acc-title">Usul: Izvori, Sunnet, Bid'at i Hilaf</div><div class="acc-sub">Kur'an • Sunnet • Idžma' • Razumijevanje selefa</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
           <div class="glass acc-card salah-card" data-salah="iman_deep">
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-9.2C1.2 8.2 3.2 4 7 4c2.1 0 3.7 1.1 5 2.7C13.3 5.1 14.9 4 17 4c3.8 0 5.8 4.2 4 7.8C18.5 16.65 12 21 12 21z"/></svg></span>
-                <div><div class="acc-title">Iman: rast, pad i srednji put</div><div class="acc-sub">Ehli-sunnet akida naspram krajnosti</div></div>
+                <div><div class="acc-title">Iman: rast, pad i srednji put</div><div class="acc-sub">Akida Ehli-sunneta naspram haridžija i murdžija</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -2073,22 +2167,35 @@
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><line x1="3" y1="12" x2="21" y2="12"/></svg></span>
-                <div><div class="acc-title">El-Vela' vel-Bera' i Kader</div><div class="acc-sub">Lojalnost u vjeri • 4 stepena određenja</div></div>
+                <div><div class="acc-title">El-Vela' vel-Bera' i Kader</div><div class="acc-sub">Lojalnost u vjeri • Pravednost • 4 stepena kadera</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
-          <div class="glass acc-card salah-card" data-salah="usul_sunnah">
+          <div class="glass acc-card salah-card" data-salah="sahabah_ummah">
             <div class="acc-top">
               <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-                <div><div class="acc-title">Usul: Izvori, Sunnet i Bid'at</div><div class="acc-sub">Razumijevanje selefa i odnos prema hilafu</div></div>
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <div><div class="acc-title">Ashabi, Ulema i Džemat</div><div class="acc-sub">Usulus-sunne • Prve 3 generacije • Slušanje u dobru</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
+          <div class="glass acc-card salah-card" data-salah="tawbah_ihlas">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+                <div><div class="acc-title">Tevba, Ihlas i Duša (Tezkija)</div><div class="acc-sub">4 uslova tevbe • 2 uslova ibadeta • Strah i nada</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top:12px;">III. Praktični Fikh i Riznica Selefa</div>
+        <div class="acc-list">
           <div class="glass acc-card salah-card" data-salah="zakat_hajj">
             <div class="acc-top">
               <div class="acc-left">
@@ -2103,7 +2210,7 @@
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-                <div><div class="acc-title">Riznica uleme selefa</div><div class="acc-sub">Ibnul-Kajjim, Ibn Tejmijje, Šafi'i, Ibn Redžeb, Malik</div></div>
+                <div><div class="acc-title">Riznica uleme selefa</div><div class="acc-sub">Ahmed, Malik, Šafi'i, Ibn Mes'ud, Ibn Tejmijje, Ibnul-Kajjim</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -2823,12 +2930,13 @@
       paintDailyList(target, computed.list, computed.source);
 
       if (cfg.calcSource === "izbih" && !CITIES[cfg.cityIndex]?.custom) {
+        const reqOffset = dayOffset, reqCity = cfg.cityIndex;
         const cityId = await resolveIzbihCityId();
         if (cityId !== null) {
           const fresh = await fetchIzbihDay(cityId, target);
           const tom = new Date(target); tom.setDate(tom.getDate() + 1);
           await fetchIzbihDay(cityId, tom);
-          if (fresh) {
+          if (fresh && reqOffset === dayOffset && reqCity === cfg.cityIndex) {
             paintDailyList(target, buildPrayerArray(target, fresh), "izbih");
           }
         }
@@ -2889,15 +2997,15 @@
 
       // Trajanje obdanice (izlazak -> akšam) i noći (akšam -> sutrašnja zora)
       const dayMins = Math.max(0, Math.round((times[4].h - times[1].h) * 60));
-      let tomFajrH;
+      let tomFajrH, refMagH;
       if (dayOffset === 0 && nowH < times[0].h) {
         tomFajrH = times[0].h;
         const yest = new Date(target); yest.setDate(yest.getDate() - 1);
-        var refMagH = computeTimesSync(yest).list[4].h;
+        refMagH = computeTimesSync(yest).list[4].h;
       } else {
         const tom = new Date(target); tom.setDate(tom.getDate() + 1);
         tomFajrH = computeTimesSync(tom).list[0].h;
-        var refMagH = times[4].h;
+        refMagH = times[4].h;
       }
       const nightMins = Math.max(0, Math.round(((24 - refMagH) + tomFajrH) * 60));
       const fmtDurHM = m => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
@@ -3234,7 +3342,8 @@
         lastNextName = lbl;
         nextLabelEl.textContent = lbl;
       }
-      cdEl.className = isSabahExpiring ? "st-val warn" : "st-val gold";
+      const nextCdCls = isSabahExpiring ? "st-val warn" : "st-val gold";
+      if (cdEl.className !== nextCdCls) cdEl.className = nextCdCls;
 
       const h = Math.floor(diffSec / 3600);
       const m = Math.floor((diffSec % 3600) / 60);
@@ -3675,10 +3784,10 @@
         sub: "Čišćenje poslije nužde po Sunnetu",
         render: () =>
           `<div class="sheet-note">Obavezna je nakon urina ili izmeta, ali <strong>nije potrebna</strong> poslije vjetra niti je dio abdesta.</div>` +
-          stepHtml("1. Papir pa voda", "t-sunnah", "Najbolje", "Najpotpuniji i najčistiji način.", "Buhari 149 • Ibn Usejmin") +
+          stepHtml("1. Papir pa voda", "t-sunnah", "Najbolje", "Najpotpuniji i najčistiji način.", "Buhari 150 • Muslim 271 • Ibn Usejmin") +
           stepHtml("2. Samo voda (istindža)", "t-cond", "Dozvoljeno", "Potpuno čisti mjesto bez potrebe za papirom.", "Muslim 271") +
           stepHtml("3. Samo papir (istidžmar)", "t-cond", "Dozvoljeno", "Najmanje <strong>3 brisanja</strong> dok ne bude čisto (ako nečistoća nije prešla otvor).", "Muslim 262") +
-          stepHtml("Lijeva ruka i zabrane", "t-wajib", "Adab", "Čisti se isključivo <strong>lijevom rukom</strong>. Zabranjeno: kosti, balega, hrana ili papir s Allahovim imenom.", "Muslim 262, 267, 392") +
+          stepHtml("Lijeva ruka i zabrane", "t-wajib", "Adab", "Čisti se isključivo <strong>lijevom rukom</strong>. Zabranjeno: kosti, balega, hrana ili papir s Allahovim imenom.", "Muslim 262, 263, 267") +
           stepHtml("Zaštita od vesvese", "t-sunnah", "Savjet", "Jednom očisti i ignoriši sumnju u kapi osim ako si 100% siguran. Čuvaj se prskanja urina.", "Buhari 216 • Muslim 292") +
           stepHtml("Ulazak i izlazak iz toaleta", "t-sunnah", "Sunnet", "Ulaz <strong>lijevom nogom</strong>: <em>Allahumme inni e'uzu bike minel-hubusi vel-habais.</em> Izlaz <strong>desnom</strong>: <em>Gufraneke.</em>", "Buhari 142 • Muslim 375 • Ebu Davud 30")
       },
@@ -3729,17 +3838,18 @@
         title: "Kašnjenje na namaz (Mesbuk)",
         sub: "Kako se priključiti i dopuniti rekate",
         render: () =>
-          `<div class="sheet-note">„Šta stignete — klanjajte, a što vam prođe — upotpunite.“ (<strong>Buhari 635 • Muslim 602</strong>)</div>` +
+          `<div class="sheet-note">„Šta stignete — klanjajte, a što vam prođe — upotpunite.“ (<strong>Buhari 636 • Muslim 602</strong>)</div>` +
           stepHtml("Kad se rekat računa?", "t-rukn", "Pravilo",
             "Tekbir izgovori <strong>stojeći</strong>. Ako stigneš imama na <strong>ruku'u</strong> prije nego digne glavu — taj rekat ti se računa.",
-            "Buhari 750 • Ibn Baz") +
+            "Buhari 783 • Ibn Baz") +
           stepHtml("Kad ustaješ?", "t-wajib", "Pravilo",
             "Ne predaješ selam s imamom — čim imam preda <strong>drugi selam</strong>, ustaješ i dopunjavaš.",
             "Muslim 602") +
           buildNumList([
-            ["Propušten 1 rekat", "1 rekat (Fatiha + sura) → zadnje sjedenje i selam."],
-            ["Propuštena 2 rekata (Akšam)", "1. rekat (Fatiha + sura) → prvo sjedenje → 2. rekat (Fatiha + sura) → selam."],
-            ["Propuštena 3 rekata (4-rek. namaz)", "1. (Fatiha + sura) → prvo sjedenje → 2. (Fatiha + sura) → 3. (samo Fatiha) → selam."]
+            ["Propušten 1 rekat (4-rek. ili Akšam)", "Klanjaš zadnji rekat (samo Fatiha; jedino na Sabahu učiš Fatiha + sura) → zadnje sjedenje i selam."],
+            ["Propuštena 2 rekata (4-rek. namaz)", "Tvoj 3. rekat (samo Fatiha) → tvoj 4. rekat (samo Fatiha) → zadnje sjedenje i selam (bez sjedenja između)."],
+            ["Propuštena 2 rekata (Akšam)", "Tvoj 2. rekat (Fatiha + sura) → prvo sjedenje → tvoj 3. rekat (samo Fatiha) → zadnje sjedenje i selam."],
+            ["Propuštena 3 rekata (4-rek. namaz)", "Tvoj 2. rekat (Fatiha + sura) → prvo sjedenje → tvoj 3. rekat (samo Fatiha) → tvoj 4. rekat (samo Fatiha) → selam."]
           ], "wajib")
       },
       sahw: {
@@ -3863,7 +3973,7 @@
           },
           {
             title: "4. Tesbih Fatime r.a. (33 + 33 + 34)",
-            count: 33,
+            count: 100,
             ar: "سُبْحَانَ اللَّهِ (٣٣) • الْحَمْدُ لِلَّهِ (٣٣) • اللَّهُ أَكْبَرُ (٣٤)",
             tr: "SubhanAllah 33× • Elhamdulillah 33× • Allahu Ekber 34×.",
             mean: "Poslanik ﷺ je rekao Aliji i Fatimi r.a. da im je to bolje od sluge.",
@@ -4100,81 +4210,106 @@
       },
       usul_3: {
         title: "Tri temelja i stepeni vjere",
-        sub: "El-Usul es-Selase & Hadis Džibrila",
+        sub: "El-Usul es-Selase • Hadis Džibrila (Muslim 8)",
         render: () =>
-          `<div class="sheet-note">Ovo su <strong>tri pitanja u kaburu</strong> koja svaki musliman mora znati s dokazom (šejh Muhammed ibn Abdul-Vehhab, <em>El-Usul es-Selase</em>).</div>` +
-          stepHtml("1. Spoznaja Gospodara (Allaha)", "t-rukn", "1. Temelj",
-            "Allah je moj Gospodar Koji je stvorio mene i sva stvorenja Svojim blagodatima. Samo On zaslužuje da Mu se robuje — bez ijednog sudruga.",
-            "El-Fatiha, 2 • El-Bekare, 21–22") +
+          `<div class="sheet-note">Ovo su <strong>tri pitanja u kaburu</strong> koja svaki musliman mora spoznati s dokazom (šejh Muhammed ibn Abdul-Vehhab, <em>El-Usul es-Selase</em>, uz dokaz iz Ebu Davuda 4753 — sahih).</div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Spoznaja Gospodara (Allaha)</div><span class="s-tag t-rukn">1. Temelj</span></div>` +
+          `<div class="ar-line">يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمُ الَّذِي خَلَقَكُمْ وَالَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ</div>` +
+          `<div class="s-step-body">„O ljudi, obožavajte Gospodara svoga Koji je stvorio vas i one prije vas, da biste se zaštitili.“ On je Stvoritelj, Opskrbitelj i Jedini dostojan ibadeta — bez ikakvog sudruga.<span class="s-src">El-Fatiha, 2 • El-Bekare, 21–22</span></div></div>` +
           stepHtml("2. Spoznaja vjere islama (3 stepena)", "t-cond", "2. Temelj",
-            "• <strong>Islam (5 ruknova):</strong> šehadet, namaz, zekat, post, hadž.<br>• <strong>Iman (6 ruknova):</strong> vjera u Allaha, meleke, knjige, poslanike, Sudnji dan i kader (dobro i zlo).<br>• <strong>Ihsan:</strong> obožavati Allaha kao da Ga vidiš, jer ako ti Njega ne vidiš, On tebe vidi.",
+            "• <strong>Islam (5 ruknova):</strong> šehadet, namaz, zekat, post Ramazana, hadž (<em>Buhari 8, Muslim 16</em>).<br>" +
+            "• <strong>Iman (6 ruknova):</strong> vjera u Allaha, meleke, knjige, poslanike, Sudnji dan i kader — dobro i zlo.<br>" +
+            "• <strong>Ihsan (1 rukn):</strong> obožavati Allaha kao da Ga vidiš, jer ako ti Njega ne vidiš — On tebe zaista vidi.",
             "Sahih Muslim 8 (Hadis Džibrila)") +
           stepHtml("3. Spoznaja Poslanika Muhammeda ﷺ", "t-sunnah", "3. Temelj",
-            "Muhammed ibn Abdullah ibn Abdul-Muttalib — poslan čitavom čovječanstvu kao milost i pečat poslanika. Obaveza je pokoravati se njegovim naredbama, vjerovati njegovim vijestima, kloniti se zabrana i obožavati Allaha samo onako kako je on propisao.",
+            "Muhammed ibn Abdullah ibn Abdul-Muttalib — poslan čitavom čovječanstvu kao milost i pečat vjerovjesnika. Naš dug prema njemu je <strong>četverostruk</strong>: pokoravati se naredbama, vjerovati vijestima, kloniti se zabrana i obožavati Allaha isključivo po njegovom Sunnetu.",
             "El-Enbija', 107 • El-Hašr, 7 • Buhari 7280")
       },
       tawheed_shirk: {
         title: "Tevhid, 4 Pravila i Širk",
-        sub: "Temelj akide i El-Kava'idul-Erbe'a",
+        sub: "Temelj akide • El-Kava'idul-Erbe'a",
         render: () => buildTawheedView("types")
       },
-      nullifiers_10: {
-        title: "10 Poništavača islama",
-        sub: "Nevakidul-Islam • Najopasnija djela",
+      asma_sifat: {
+        title: "Allahova Imena i Svojstva",
+        sub: "El-Akidetul-Vasitijje & El-Kava'idul-Musla",
         render: () =>
-          `<div class="sheet-note"><strong>Važna napomena uleme selefa</strong> (Ibn Tejmijje, Ibn Baz, Ibn Usejmin, El-Fevzan): ovo su djela koja u osnovi poništavaju islam, ali <strong>spuštanje propisa na konkretnu osobu (tekfirul-mu'ajjen)</strong> nije posao običnih ljudi — zahtijeva uspostavu dokaza (<em>ikametul-hudždže</em>) i nepostojanje zapreka (neznanje, prisila, pogrešno tumačenje).</div>` +
-          buildNumList([
-            ["Širk u ibadetu Allahu", "Upućivanje ibadeta mimo Allaha (klanje, zavjet, dova mrtvima). „Allah neće oprostiti da Mu se širk čini.“ (En-Nisa', 48, 116 • El-Ma'ide, 72)"],
-            ["Uzimanje posrednika mimo Allaha", "Pozivanje posrednika u dovi, traženje šefaata od njih i oslanjanje na njih. (Ez-Zumer, 3 • Junus, 18)"],
-            ["Ne smatrati jasne mušrike nevjernicima", "Sumnjati u kufr onih koji obožavaju druge mimo Allaha ili smatrati njihov put ispravnim. (El-Mumtehine, 4)"],
-            ["Bolja uputa ili sud od Poslanikovog ﷺ", "Vjerovanje da je ljudski zakon ili uputa potpunija i bolja od Šerijata Muhammeda ﷺ. (El-Ma'ide, 44–50)"],
-            ["Mržnja prema nečemu iz vjere", "Mrziti bilo šta s čim je došao Poslanik ﷺ, makar to osoba i izvršavala. (Muhammed, 9)"],
-            ["Ismijavanje Allahove vjere", "Ismijavati Allaha, Poslanika ﷺ, Kur'an, nagradu ili kaznu — makar u šali. (Et-Tevbe, 65–66)"],
-            ["Sihr (magija)", "Bavljenje sihrom, traženje da se učini ili zadovoljstvo njime (sarfa i atf). (El-Bekare, 102)"],
-            ["Pomaganje mušrika protiv muslimana", "Stajanje uz nevjernike i pomaganje im protiv muslimana radi njihove vjere. (El-Ma'ide, 51)"],
-            ["Izlazak iz Šerijata Muhammeda ﷺ", "Vjerovanje da je nekome dozvoljeno da ne slijedi Šerijat, poput Hidra prema Musau a.s. (Ali Imran, 85)"],
-            ["Potpuno okretanje od vjere", "Ne učiti Allahovu vjeru niti raditi po njoj. (Es-Sedžde, 22)"]
-          ], "rukn")
+          `<div class="sheet-note">Temeljno pravilo Ehli-sunneta vel-džemata: potvrđujemo Allahu sve čime je On Sebe opisao u Kur'anu i što je potvrdio Poslanik ﷺ u vjerodostojnom Sunnetu — <strong>onako kako dolikuje Njegovoj Uzvišenosti</strong>.</div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Kur'ansko mjerilo (Potvrda bez poređenja)</div><span class="s-tag t-rukn">Temelj</span></div>` +
+          `<div class="ar-line">لَيْسَ كَمِثْلِهِ شَيْءٌ ۖ وَهُوَ السَّمِيعُ الْبَصِيرُ</div>` +
+          `<div class="s-step-body">„Ničemu On nije sličan, i On sve čuje i sve vidi.“ Drugi dio ajeta potvrđuje svojstva (<em>Sem' i Beser</em>), a prvi negira svaku sličnost sa stvorenjima.<span class="s-src">Eš-Šura, 11 • El-A'raf, 180</span></div></div>` +
+          stepHtml("4 zabranjena odstupanja kod Svojstava", "t-wajib", "Metodologija",
+            "1. <strong>Bez tahrifa:</strong> ne iskrivljavati riječi ni značenje teksta.<br>" +
+            "2. <strong>Bez ta'tila:</strong> ne negirati Allahova svojstva niti ih prazniti od značenja.<br>" +
+            "3. <strong>Bez tekjifa:</strong> ne pitati ni zamišljati <em>„kako“</em> (kakvoću poznaje samo Allah).<br>" +
+            "4. <strong>Bez temsila:</strong> ne porediti Allahova svojstva sa svojstvima stvorenja.",
+            "Ibn Tejmijje (El-Vasitijje) • Ibn Usejmin (El-Kava'idul-Musla)") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Primjer: Uzvišenost iznad Arša (El-Uluv)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+          `<div class="ar-line">الرَّحْمَٰنُ عَلَى الْعَرْشِ اسْتَوَىٰ</div>` +
+          `<div class="s-step-body">„Milostivi se iznad Arša uzvisio.“ Imam Malik je upitan o <em>Istiva'</em> pa je rekao: <em>„Istiva' je poznat (u jeziku), kakvoća je nepoznata, vjerovanje u to je vadžib, a pitanje o kakvoći je bid'at.“</em><span class="s-src">Ta-Ha, 5 • El-Mulk, 16 • Sahih Muslim 537 • Šerhul-Lalika'i</span></div></div>`
+      },
+      nullifiers_10: {
+        title: "10 Poništavača i Pravila Tekfira",
+        sub: "Nevakidul-Islam • Ehli-sunnet bez krajnosti",
+        render: () => buildNullifiersView("list")
       },
       tawbah_ihlas: {
-        title: "Iskrena Tevba i Primljeno Djelo",
+        title: "Tevba, Ihlas i Duša (Tezkija)",
         sub: "4 uslova tevbe • Ihlas i Mutabe'a",
         render: () =>
-          `<div class="sheet-note">„O vjernici, učinite Allahu <strong>iskreno pokajanje (tevbu nesuha)</strong>.“ (<em>Et-Tahrim, 8</em>) — Allah prima pokajanje za svaki grijeh sve dok ne dođe smrtni hropac ili sunce ne izađe sa zapada.</div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Vrata pokajanja su otvorena</div><span class="s-tag t-sunnah">Sahih</span></div>` +
+          `<div class="ar-line">يَا أَيُّهَا الَّذِينَ آمَنُوا تُوبُوا إِلَى اللَّهِ تَوْبَةً نَّصُوحًا</div>` +
+          `<div class="s-step-body">„Allah prima pokajanje roba sve dok duša ne stigne do grkljana (samrtni hropac)“ — i dok sunce ne izađe sa zapada.<span class="s-src">Et-Tahrim, 8 • Ez-Zumer, 53 • Tirmizi 3537 (hasen) • Muslim 2703</span></div></div>` +
           stepHtml("4 uslova iskrene tevbe", "t-wajib", "Uslovi",
-            "1. <strong>Odmah prestati</strong> sa grijehom.<br>2. <strong>Iskreno se pokajati / žaliti</strong> zbog učinjenog.<br>3. <strong>Čvrsto odlučiti</strong> da mu se nećeš vratiti.<br>4. Ako je grijeh bio prema čovjeku (imetak, čast), <strong>vratiti pravo ili zatražiti halala</strong>.",
-            "Rijadus-salihin • Ibn Baz • Ibn Usejmin") +
-          stepHtml("2 uslova primljenog ibadeta", "t-cond", "Pravilo Selefa",
-            "• <strong>Ihlas (iskrenost):</strong> da djelo bude isključivo radi Allaha (bez rijaluka).<br>• <strong>Mutabe'a (slijeđenje Sunneta):</strong> da način bude potvrđen od Poslanika ﷺ (bez novotarija).",
-            "El-Mulk, 2 • El-Kehf, 110 • Buhari 2697") +
-          stepHtml("Znakovi nade i opreza", "t-sunnah", "Uravnoteženost",
-            "Vjernik putuje Allahu između <strong>ljubavi, straha i nade</strong> (kao ptica s dva krila). Ne očajavaj u Allahovu milost (<em>Ez-Zumer, 53</em>), niti budi bezbrižan prema Allahovoj kazni.",
-            "Ez-Zumer, 53 • Ibnul-Kajjim")
+            "1. <strong>Odmah prestati</strong> sa grijehom.<br>2. <strong>Iskreno zažaliti</strong> u srcu zbog učinjenog.<br>3. <strong>Čvrsto odlučiti</strong> da se grijehu nećeš vratiti.<br>4. Ako je grijeh prema čovjeku (imetak, čast), <strong>vratiti pravo ili zatražiti halala</strong>.",
+            "En-Nevevi (Rijadus-salihin) • Ibn Usejmin") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">2 uslova primljenog ibadeta</div><span class="s-tag t-cond">Pravilo Selefa</span></div>` +
+          `<div class="ar-line">فَمَن كَانَ يَرْجُو لِقَاءَ رَبِّهِ فَلْيَعْمَلْ عَمَلًا صَالِحًا وَلَا يُشْرِكْ بِعِبَادَةِ رَبِّهِ أَحَدًا</div>` +
+          `<div class="s-step-body">• <strong>Ihlas (iskrenost):</strong> da djelo bude čisto radi Allaha, bez rijaluka.<br>• <strong>Mutabe'a (slijeđenje Sunneta):</strong> da način, broj i vrijeme budu potvrđeni od Poslanika ﷺ.<span class="s-src">El-Kehf, 110 • El-Mulk, 2 • Buhari 2697 • Muslim 1718</span></div></div>` +
+          stepHtml("Tri krila srca: Ljubav, Strah i Nada", "t-sunnah", "Tezkija",
+            "Vjernik putuje Allahu s <strong>ljubavlju</strong> kao glavom, a <strong>strahom i nadom</strong> kao dva krila (Ibnul-Kajjim). Strah sprečava grijeh, a nada čuva od očaja.",
+            "El-Enbija', 90 • Medaridžus-salikin")
       },
       iman_deep: {
         title: "Iman: rast, pad i srednji put",
         sub: "Definicija Ehli-sunneta vel-džemata",
         render: () =>
           `<div class="sheet-note"><strong>Konsenzus selefa:</strong> Iman je <strong>uvjerenje srca, izgovor jezikom i djela organa</strong> — raste pokornošću, a opada grijehom.</div>` +
-          stepHtml("1. Rast i pad imana", "t-sunnah", "Dokazi",
-            "Svako dobro djelo, zikr, namaz i učenje Kur'ana povećava iman, a svaki grijeh i nemar ga umanjuje.",
-            "El-Enfal, 2 • El-Feth, 4 • El-Muddessir, 31") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Rast i pad imana</div><span class="s-tag t-sunnah">Kur'anski dokaz</span></div>` +
+          `<div class="ar-line">إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ وَإِذَا تُلِيَتْ عَلَيْهِمْ آيَاتُهُ زَادَتْهُمْ إِيمَانًا وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ</div>` +
+          `<div class="s-step-body">Namaz, učenje Kur'ana, zikr i dobročinstvo povećavaju iman, dok ga grijesi, nemar i strasti umanjuju.<span class="s-src">El-Enfal, 2 • El-Feth, 4 • Et-Tevbe, 124</span></div></div>` +
           stepHtml("2. Srednji put Ehli-sunneta", "t-cond", "Ravnoteža",
-            "• <strong>Nasuprot haridžijama:</strong> počinilac velikog grijeha (mimo širka) je griješni vjernik (*fasik*), ne proglašava se nevjernikom.<br>• <strong>Nasuprot murdžijama:</strong> djela JESU dio imana i grijeh šteti i umanjuje iman.",
-            "En-Nisa', 48 • El-Bekare, 143 • Ibn Tejmijje") +
+            "• <strong>Nasuprot haridžijama:</strong> počinilac velikog grijeha (mimo širka i ostavljanja namaza) je griješni vjernik (<em>fasik</em>), ne proglašava se nevjernikom niti vječnim stanovnikom Vatre.<br>" +
+            "• <strong>Nasuprot murdžijama:</strong> djela <strong>jesu</strong> suštinski dio imana i grijeh direktno šteti i umanjuje iman.",
+            "En-Nisa', 48 • El-Bekare, 143 • El-Hudžurat, 9 • Ibn Tejmijje") +
           stepHtml("3. Grane imana", "t-wajib", "Buhari / Muslim",
-            "Iman ima više od 60/70 ogranaka: <strong>najviši</strong> je <em>La ilahe illallah</em>, <strong>najniži</strong> uklanjanje prepreke s puta, a i stid je ogranak imana.",
+            "Iman ima više od 60/70 ogranaka: <strong>najviši</strong> je izgovor <em>La ilahe illallah</em>, <strong>najniži</strong> uklanjanje prepreke s puta, a i <strong>stid</strong> je ogranak imana.",
             "Buhari 9 • Muslim 35")
       },
       wala_qadar: {
         title: "El-Vela' vel-Bera' i Kader",
-        sub: "Lojalnost u vjeri i 4 stepena određenja",
+        sub: "Lojalnost u vjeri • 4 stepena određenja",
         render: () => buildWalaQadarView("wala")
       },
       usul_sunnah: {
-        title: "Usul: Izvori, Sunnet i Bid'at",
+        title: "Usul: Izvori, Sunnet, Bid'at i Hilaf",
         sub: "Kako razumijevati vjeru po Selefu",
         render: () => buildUsulSunnahView("sources")
+      },
+      sahabah_ummah: {
+        title: "Ashabi, Ulema i Džemat",
+        sub: "Usulus-sunne (Imam Ahmed) & El-Vasitijje",
+        render: () =>
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Položaj Ashaba u Kur'anu i Sunnetu</div><span class="s-tag t-sunnah">Obavezno</span></div>` +
+          `<div class="ar-line">وَالسَّابِقُونَ الْأَوَّلُونَ مِنَ الْمُهَاجِرِينَ وَالْأَنصَارِ وَالَّذِينَ اتَّبَعُوهُم بِإِحْسَانٍ رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ</div>` +
+          `<div class="s-step-body">Allah je već potvrdio Svoje zadovoljstvo muhadžirima, ensarijama i onima koji ih slijede u dobru. Prve tri generacije su najbolje generacije ovog ummeta.<span class="s-src">Et-Tevbe, 100 • Buhari 2652 • Muslim 2533</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">2. Zabrana vrijeđanja Ashaba</div><span class="s-tag t-rukn">Haram</span></div>` +
+          `<div class="ar-line">لَا تَسُبُّوا أَصْحَابِي، فَلَوْ أَنَّ أَحَدَكُمْ أَنْفَقَ مِثْلَ أُحُدٍ ذَهَبًا مَا بَلَغَ مُدَّ أَحَدِهِمْ وَلَا نَصِيفَهُ</div>` +
+          `<div class="s-step-body">Ono što se desilo od fitne među pojedinim ashabima prešućujemo s poštovanjem: bili su mudžtehidi — ko je pogodio ima dvije nagrade, a ko pogriješio ima jednu, i dova nam je: <em>„Gospodaru naš, oprosti nama i braći našoj koja su nas u vjeri pretekla!“</em><span class="s-src">Buhari 3673 • Muslim 2540 • El-Hašr, 10</span></div></div>` +
+          stepHtml("3. Odnos prema Ulemi i Vlasti", "t-cond", "Usulus-Sunne",
+            "• <strong>Ulema:</strong> poštujemo učenjake Sunneta i koristimo njihovo znanje, ali nijedan učenjak nije nepogrešiv — istina se mjeri dokazom (Kur'an i Sunnet).<br>" +
+            "• <strong>Džemat i vlast:</strong> poslušnost muslimanskim predvodnicima u svemu što nije grijeh (<em>„Nema pokornosti stvorenju u nepokornosti Stvoritelju“</em>), bez dizanja buna koje donose veće zlo i krvoproliće.",
+            "Buhari 7144, 7257 • Muslim 1840 • Ebu Davud 4607")
       },
       zakat_hajj: {
         title: "Zekat i Hadž (osnovni propisi)",
@@ -4183,7 +4318,7 @@
       },
       scholars_deep: {
         title: "Riznica uleme selefa",
-        sub: "Odabrani tekstovi imama s komentarom",
+        sub: "Odabrani tekstovi selefa i imama s komentarom",
         render: () => SCHOLARS_DATA.map(u => `
           <div class="s-step">
             <div class="s-step-head">
@@ -4209,46 +4344,57 @@
             "Iskrena ljubav, poštovanje i potpomaganje Allaha, Poslanika ﷺ i vjernika zbog njihove vjere, bez obzira na naciju ili porijeklo.",
             "El-Ma'ide, 55 • Et-Tevbe, 71") +
           stepHtml("Šta je El-Bera' (odricanje od širka/kufra)?", "t-rukn", "Od neistine",
-            "Odricanje od širka, kufra i neprijateljstva prema Allahovoj vjeri — ne podržavati grijeh ni nevjerovanje.",
-            "El-Mumtehine, 4") +
-          stepHtml("Važna pravda prema nemuslimanima", "t-cond", "Kur'ansko pravilo",
-            "El-Bera' <strong>ne znači nepravdu!</strong> Prema nemuslimanima koji ne ratuju protiv muslimana naređena je pravda, lijepa riječ i dobročinstvo.",
-            "El-Mumtehine, 8 • El-Ma'ide, 8");
+            "Odricanje od širka, kufra i neprijateljstva prema Allahovoj vjeri — ne podržavati nevjerovanje niti čestitati vjerske praznike kufra.",
+            "El-Mumtehine, 4 • Ibn Tejmijje (Iktida')") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Važna pravda prema nemuslimanima</div><span class="s-tag t-cond">Kur'ansko pravilo</span></div>` +
+          `<div class="ar-line">لَّا يَنْهَاكُمُ اللَّهُ عَنِ الَّذِينَ لَمْ يُقَاتِلُوكُمْ فِي الدِّينِ وَلَمْ يُخْرِجُوكُم مِّن دِيَارِكُمْ أَن تَبَرُّوهُمْ وَتُقْسِطُوا إِلَيْهِمْ ۚ إِنَّ اللَّهَ يُحِبُّ الْمُقْسِطِينَ</div>` +
+          `<div class="s-step-body">El-Bera' <strong>ne znači nepravdu!</strong> Prema nemuslimanima koji ne ratuju protiv muslimana naređena je pravednost, lijep odnos i dobročinstvo.<span class="s-src">El-Mumtehine, 8 • El-Ma'ide, 8</span></div></div>`;
       }
-      return sw + `<div class="sheet-note">Vjerovanje u <strong>kader</strong> podrazumijeva <strong>4 obavezna stepena</strong> (Ibn Tejmijje, Ibn Baz, Ibn Usejmin):</div>` +
+      return sw + `<div class="sheet-note">Vjerovanje u <strong>kader</strong> podrazumijeva <strong>4 obavezna stepena</strong> (Ibn Tejmijje, Ibn Baz, Ibn Usejmin). Odbijanje ijednog kvari iman:</div>` +
         buildNumList([
           ["Allahovo znanje ('Ilm)", "Allah oduvijek zna sve što je bilo, što jeste i što će biti (El-Hadž, 70)."],
           ["Zapisivanje (Kitabe)", "Zapisano u Levhi-mahfuzu 50.000 godina prije stvaranja nebesa i zemlje (Sahih Muslim 2653)."],
           ["Allahova volja (Meši'e)", "Ništa se ne dešava bez Allahove volje i dopuštenja (Et-Tekvir, 29)."],
-          ["Stvaranje (Halk)", "Allah je Stvoritelj i nas i naših djela, uz to da čovjek ima stvarnu slobodu izbora i odgovornost (Es-Saffat, 96 • El-Muddesir, 38)."]
+          ["Stvaranje (Halk)", "Allah je Stvoritelj i nas i naših djela, dok čovjek ima stvarnu volju izbora i odgovornost (Es-Saffat, 96 • El-Muddesir, 38)."]
         ], "cond");
     }
 
     function buildUsulSunnahView(mode) {
-      const isS = mode === "sources";
-      const sw = `<div class="rk-switch">
-        <button type="button" class="rk-btn ${isS?"active":""}" data-tabv="sources">Izvori i Selef</button>
-        <button type="button" class="rk-btn ${!isS?"active":""}" data-tabv="bidah">Bid'at i hilaf</button>
+      const sw = `<div class="rk-switch" style="gap:4px;">
+        <button type="button" class="rk-btn ${mode==="sources"?"active":""}" data-tabv="sources" style="font-size:11px;padding:7px 2px;">Izvori (Adille)</button>
+        <button type="button" class="rk-btn ${mode==="bidah"?"active":""}" data-tabv="bidah" style="font-size:11px;padding:7px 2px;">Sunnet & Bid'at</button>
+        <button type="button" class="rk-btn ${mode==="hilaf"?"active":""}" data-tabv="hilaf" style="font-size:11px;padding:7px 2px;">Adabi hilafa</button>
       </div>`;
-      if (isS) {
+      if (mode === "sources") {
         return sw +
-          stepHtml("1. Kur'an i vjerodostojan Sunnet", "t-rukn", "Dva izvora",
-            "Oba su Allahova objava i međusobno se pojašnjavaju. Slijeđenje Poslanika ﷺ je neodvojivo od pokornosti Allahu.",
-            "En-Nedžm, 3–4 • En-Nisa', 59") +
-          stepHtml("2. Razumijevanje selefa (Idžma')", "t-sunnah", "Mjerilo",
-            "Vjeru razumijevamo kako su je razumjeli ashabi i prve tri odabrane generacije (selefu-salih) — time se čuvamo zablude i sekti.",
-            "Et-Tevbe, 100 • El-Bekare, 137 • Buhari 2652") +
-          stepHtml("3. Traženje dokaza (Delil)", "t-cond", "Princip",
-            "Učenjaci su ljudi i mogu pogriješiti — svačije mišljenje se uzima ili ostavlja osim riječi Poslanika ﷺ (Imam Malik).",
-            "El-Hašr, 7 • Buhari 7280");
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Kur'an, Sunnet i Idžma'</div><span class="s-tag t-rukn">Temeljni izvori</span></div>` +
+          `<div class="ar-line">يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنكُمْ ۖ فَإِن تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ</div>` +
+          `<div class="s-step-body">• <strong>Kur'an i Sunnet:</strong> oba su Allahova objava i Sunnet pojašnjava Kur'an.<br>• <strong>Idžma' (konsenzus):</strong> slijeđenje puta vjernika je obavezno.<br>• <strong>Kijas (analogija):</strong> koristi se kad nema jasnog teksta, uz ispunjenje šerijatskih uslova.<span class="s-src">En-Nisa', 59 • En-Nedžm, 3–4 • En-Nahl, 44</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">2. Razumijevanje Selefa (Mjerilo istine)</div><span class="s-tag t-sunnah">Menhedž</span></div>` +
+          `<div class="ar-line">وَمَن يُشَاقِقِ الرَّسُولَ مِن بَعْدِ مَا تَبَيَّنَ لَهُ الْهُدَىٰ وَيَتَّبِعْ غَيْرَ سَبِيلِ الْمُؤْمِنِينَ نُوَلِّهِ مَا تَوَلَّىٰ</div>` +
+          `<div class="s-step-body">Svaka sekta citira Kur'an, ali zaštita od zablude je razumijevanje Kur'ana i Sunneta onako kako su ih razumjeli <strong>ashabi i prve tri odabrane generacije</strong>.<span class="s-src">En-Nisa', 115 • El-Bekare, 137 • Buhari 2652</span></div></div>` +
+          stepHtml("3. Traženje dokaza (Delil), ne slijepi taklid", "t-cond", "Princip imama",
+            "Sva četiri imama (Ebu Hanife, Malik, Šafi'i, Ahmed) poručili su: <em>„Kada je hadis vjerodostojan, to je moj mezheb!“</em> — obični musliman pita učene i traži dokaz, a ne slijedi strast.",
+            "El-Hašr, 7 • En-Nahl, 43");
+      }
+      if (mode === "bidah") {
+        return sw +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Zabrana novotarija (Bid'at)</div><span class="s-tag t-rukn">Odbija se</span></div>` +
+          `<div class="ar-line">مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ</div>` +
+          `<div class="s-step-body">„Ko uvede u ovu našu stvar (vjeru) ono što nije od nje — to se odbija.“ Držite se mog Sunneta i Sunneta pravednih halifa; svaka novotarija u vjeri je zabluda.<span class="s-src">Buhari 2697 • Muslim 1718 • Ebu Davud 4607 (sahih)</span></div></div>` +
+          stepHtml("Šta jeste, a šta NIJE bid'at?", "t-wajib", "Pojašnjenje",
+            "• <strong>Vjerski bid'at (haram):</strong> uvođenje novog ibadeta, posebnog vremena, broja ili načina zikra/namaza bez dokaza u Sunnetu.<br>" +
+            "• <strong>Nije bid'at:</strong> svjetovni izumi (telefon, auto, aplikacije) niti sredstva za očuvanje vjere (štampanje Mushafa, zvučnici) koja potpadaju pod dozvoljene opće koristi (<em>mesalih mursele</em>).",
+            "Ibn Tejmijje • Eš-Šatibi (El-I'tisam) • Ibn Usejmin");
       }
       return sw +
-        stepHtml("Novotarija u vjeri (Bid'at)", "t-rukn", "Zabranjeno",
-          "Svako uvođenje novog ibadeta, načina, broja ili vremena koje nema dokaza u Kur'anu i Sunnetu odbija se. <em>(Svjetovni izumi poput auta ili telefona nisu vjerski bid'at!)</em>",
-          "Buhari 2697 • Muslim 1718 • Ebu Davud 4607") +
-        stepHtml("Dozvoljeno razilaženje (Hilaf)", "t-cond", "Mudrost",
-          "U sporednim fikhskim pitanjima gdje nema jasnog teksta ili učenjaci različito razumiju dokaz (npr. visina ruku ili neki detalji namaza), drži se jačeg dokaza bez svađe i mržnje među muslimanima.",
-          "Medžmu'ul-fetava (Ref'ul-melam) • Ibn Usejmin");
+        stepHtml("Dvije vrste razilaženja (Hilaf)", "t-cond", "Usul",
+          "• <strong>Neopravdan hilaf:</strong> suprotstavljanje jasnom tekstu Kur'ana, sahih hadisa ili idžma'a — ovdje se jasno brani Sunnet.<br>" +
+          "• <strong>Dozvoljen idžtihadski hilaf:</strong> gdje nema izričitog teksta ili tekst dopušta više razumijevanja (npr. detalji položaja ruku ili neke fikhsko-pravne nijanse) — ovdje slijedimo jači dokaz bez cijepanja džemata i vrijeđanja braće.",
+          "Ibn Tejmijje (Ref'ul-melam 'anil-e'immetil-e'alam)") +
+        stepHtml("Pravilo imama u hilafu", "t-sunnah", "Adab",
+          "Imam Šafi'i i Ahmed isticali su: <em>„Moje mišljenje je ispravno uz mogućnost greške, a mišljenje drugog je greška uz mogućnost da bude tačno.“</em> Greška učenog nakon idžtihada ima 1 nagradu (<em>Buhari 7352</em>).",
+          "Buhari 7352 • Muslim 1716");
     }
 
     function buildZakatHajjView(mode) {
@@ -4260,16 +4406,16 @@
       if (isZ) {
         return sw +
           stepHtml("Kada je obavezan (Nisab & Hawl)", "t-wajib", "2.5%",
-            "Kada novac/ušteđevina, zlato ili trgovačka roba dostignu <strong>nisab</strong> (vrijednost <strong>85 g zlata</strong> ili 595 g srebra) i preko toga pređe <strong>1 hidžretska godina</strong> (354 dana), daje se <strong>2.5%</strong>.",
-            "El-Bekare, 43 • Buhari 1405") +
-          stepHtml("8 kategorija primalaca zekata", "t-cond", "Et-Tevbe, 60",
-            "Siromasi (fukara), bijednici (mesakin), sakupljači zekata, pridobijanje srca, otkup robova, prezaduženi, na Allahovom putu i putnik namjernik.",
-            "Et-Tevbe, 60");
+            "Kada novac/ušteđevina, zlato ili trgovačka roba dostignu <strong>nisab</strong> (vrijednost <strong>85 g zlata</strong> ili <strong>595 g srebra</strong>) i preko toga pređe <strong>1 hidžretska godina</strong> (354 dana), daje se <strong>2.5%</strong>.<br><em>(Za novac i štednju mnogi učenjaci — poput Ibn Baza i Stalne komisije — savjetuju niže mjerilo srebra [595 g] jer je sigurnije za vjeru i korisnije za siromašne.)</em>",
+            "El-Bekare, 43 • Buhari 1405 • Ebu Davud 1573") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">8 kategorija primalaca zekata</div><span class="s-tag t-cond">Et-Tevbe, 60</span></div>` +
+          `<div class="ar-line">إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ</div>` +
+          `<div class="s-step-body">Siromasi (fukara), bijednici (mesakin), sakupljači zekata, pridobijanje srca, otkup robova, prezaduženi, na Allahovom putu i putnik namjernik.<span class="s-src">Et-Tevbe, 60</span></div></div>`;
       }
       return sw +
-        stepHtml("Hadž (4 rukna)", "t-rukn", "Jednom u životu",
-          "Obaveza svakom muslimanu koji je fizički i finansijski u mogućnosti. Ruknovi: <strong>1. Ihram</strong> (nijet), <strong>2. Stajanje na Arefatu</strong> (<em>„Hadž je Arefat“</em>), <strong>3. Tavaful-ifada</strong> i <strong>4. Sa'j</strong> između Safe i Merve.",
-          "Ali Imran, 97 • Tirmizi 889 (sahih)") +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Hadž (4 rukna)</div><span class="s-tag t-rukn">Jednom u životu</span></div>` +
+        `<div class="ar-line">وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا</div>` +
+        `<div class="s-step-body">Obaveza svakom muslimanu koji je fizički i finansijski u mogućnosti. Ruknovi: <strong>1. Ihram</strong> (nijet), <strong>2. Stajanje na Arefatu</strong> (<em>„Hadž je Arefat“</em>), <strong>3. Tavaful-ifada</strong> i <strong>4. Sa'j</strong> između Safe i Merve.<span class="s-src">Ali Imran, 97 • Tirmizi 889 (sahih)</span></div></div>` +
         stepHtml("Umra (3 rukna + vadžib)", "t-sunnah", "Tokom godine",
           "Ruknovi: <strong>Ihram</strong> (s mikata), <strong>Tavaf</strong> (7 krugova) i <strong>Sa'j</strong> (7 puta). Vadžib: <strong>brijanje ili skraćivanje kose</strong>.",
           "El-Bekare, 196 • Buhari 1773");
@@ -4301,30 +4447,30 @@
           stepHtml("1. Tevhidur-Rububijjet", "t-cond", "Djela Allaha",
             "Čvrsto vjerovanje da je <strong>samo Allah</strong> Stvoritelj, Vladar, Opskrbitelj i Onaj Koji upravlja svime.",
             "Ez-Zumer, 62 • Junus, 31") +
-          stepHtml("2. Tevhidul-Uluhijjet", "t-rukn", "Suština poslanstva",
-            "Izdvajanje <strong>samo Allaha</strong> u svakom ibadetu: dova, namaz, zavjet, kurbanski pokolj, strah, nada i oslanjanje. Zbog ovog su slani svi poslanici.",
-            "Ez-Zarijat, 56 • En-Nahl, 36") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">2. Tevhidul-Uluhijjet</div><span class="s-tag t-rukn">Suština poslanstva</span></div>` +
+          `<div class="ar-line">وَلَقَدْ بَعَثْنَا فِي كُلِّ أُمَّةٍ رَّسُولًا أَنِ اعْبُدُوا اللَّهَ وَاجْتَنِبُوا الطَّاغُوتَ</div>` +
+          `<div class="s-step-body">Izdvajanje <strong>samo Allaha</strong> u svakom ibadetu: dova, namaz, zavjet, kurbanski pokolj, strah, nada i oslanjanje. Zbog ovog su slani svi poslanici.<span class="s-src">En-Nahl, 36 • Ez-Zarijat, 56</span></div></div>` +
           stepHtml("3. Tevhidul-Esma' ves-Sifat", "t-sunnah", "Imena i svojstva",
             "Potvrđivanje Allahovih lijepih imena i savršenih svojstava kako ih je On i Poslanik ﷺ opisao — bez iskrivljavanja, negiranja, pitanja „kako“ i poređenja sa stvorenjima.",
             "Eš-Šura, 11 • El-A'raf, 180");
       }
       if (mode === "conds") {
-        return sw + `<div class="sheet-note">Samo izgovaranje <strong>La ilahe illallah</strong> bez znanja i primjene ne koristi — ulema izvodi <strong>7 uslova</strong> iz Kur'ana i Sunneta:</div>` +
+        return sw + `<div class="sheet-note">Samo izgovaranje <strong>La ilahe illallah</strong> bez znanja i primjene ne koristi — ulema izvodi <strong>7 uslova</strong> iz Kur'ana i Sunneta (plus odricanje od taguta, <em>El-Bekare, 256</em>):</div>` +
           buildNumList([
-            ["Znanje ('Ilm)", "Znati značenje: nema istinskog boga dostojnog ibadeta osim Allaha (Muhammed, 19)."],
-            ["Čvrsto ubjeđenje (Jekin)", "Bez sumnje i kolebanja (El-Hudžurat, 15)."],
+            ["Znanje ('Ilm)", "Znati značenje: nema istinskog boga dostojnog ibadeta osim Allaha (Muhammed, 19 • Muslim 26)."],
+            ["Čvrsto ubjeđenje (Jekin)", "Bez sumnje i kolebanja u srcu (El-Hudžurat, 15 • Muslim 27)."],
             ["Prihvatanje (Kabul)", "Prihvatiti srcem i jezikom, bez oholosti (Es-Saffat, 35)."],
-            ["Pokornost (Inkijad)", "Izvršavati propise na koje upućuje (Lukman, 22)."],
-            ["Istinitost (Sidk)", "Da jezik prati ono što je u srcu, suprotno nifaku (El-Ankebut, 2–3)."],
-            ["Iskrenost (Ihlas)", "Čisto samo radi Allaha, bez širka (El-Bejjine, 5)."],
-            ["Ljubav (Mahabbe)", "Voljeti ove riječi, Allaha i ono što On voli (El-Bekare, 165)."]
+            ["Pokornost (Inkijad)", "Izvršavati propise na koje upućuje (Lukman, 22 • En-Nisa', 65)."],
+            ["Istinitost (Sidk)", "Da jezik prati ono što je u srcu, suprotno nifaku (El-Ankebut, 2–3 • Buhari 128)."],
+            ["Iskrenost (Ihlas)", "Čisto samo radi Allaha, bez širka (El-Bejjine, 5 • Buhari 425)."],
+            ["Ljubav (Mahabbe)", "Voljeti ove riječi, Allaha i ono što On voli (El-Bekare, 165 • Buhari 16)."]
           ], "cond");
       }
       if (mode === "qawaid") {
         return sw + `<div class="sheet-note"><strong>El-Kava'idul-Erbe'a</strong> — 4 temeljna pravila za razumijevanje razlike između tevhida i širka (šejh Muhammed ibn Abdul-Vehhab).</div>` +
           stepHtml("1. Priznavanje Rububijjeta nije dovoljno", "t-cond", "1. pravilo",
             "Mušrici Mekke su priznavali da Allah stvara, opskrbljuje i upravlja — ali ih to nije uvelo u islam jer su obožavali i druge pored Njega.",
-            "Junus, 31") +
+            "Junus, 31 • Ez-Zuhruf, 87") +
           stepHtml("2. Izgovor posredništva i šefaata", "t-wajib", "2. pravilo",
             "Govorili su: <em>„Ne dozivamo ih osim da nas približe Allahu i budu nam zagovornici.“</em> Pravi šefaat pripada samo Allahu uz 2 uslova: <strong>Allahova dozvola</strong> i <strong>Njegovo zadovoljstvo</strong>.",
             "Ez-Zumer, 3 • Junus, 18 • El-Bekare, 255 • En-Nedžm, 26") +
@@ -4336,12 +4482,47 @@
             "El-Ankebut, 65");
       }
       return sw +
-        stepHtml("Veliki širk (Eš-Širkul-ekber)", "t-rukn", "Izvodi iz vjere",
-          "Upućivanje bilo kojeg ibadeta mimo Allaha (dova mrtvima/evlijama, zavjet, klanje u ime nekog drugog). <strong>Ne oprašta se bez iskrene tevbe</strong> prije smrti.",
-          "En-Nisa', 48 • El-Ma'ide, 72") +
-        stepHtml("Mali širk (Eš-Širkul-asgar)", "t-wajib", "Veliki grijeh",
-          "Ne izvodi iz islama, ali je teži od običnih velikih grijeha: <strong>rijaluk</strong> (činjenje djela da te ljudi vide), <strong>zaklinjanje mimo Allaha</strong> i nošenje amajlija s vjerovanjem da su povod.",
-          "Ahmed 23630 • Ebu Davud 3251 • Tirmizi 1535 (sahih)");
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Veliki širk (Eš-Širkul-ekber)</div><span class="s-tag t-rukn">Izvodi iz vjere</span></div>` +
+        `<div class="ar-line">إِنَّ اللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَاءُ</div>` +
+        `<div class="s-step-body">Upućivanje bilo kojeg ibadeta mimo Allaha (dova mrtvima/evlijama, zavjet, klanje u ime nekog drugog). <strong>Ne oprašta se bez iskrene tevbe</strong> prije smrti i poništava djela.<span class="s-src">En-Nisa', 48 • El-Ma'ide, 72 • Ez-Zumer, 65</span></div></div>` +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Mali širk (Eš-Širkul-asgar)</div><span class="s-tag t-wajib">Teži od velikih grijeha</span></div>` +
+        `<div class="ar-line">إِنَّ أَخْوَفَ مَا أَخَافُ عَلَيْكُمُ الشِّرْكُ الْأَصْغَرُ... الرِّيَاءُ</div>` +
+        `<div class="s-step-body">Ne izvodi iz islama, ali je teži od običnih velikih grijeha: <strong>rijaluk</strong> (činjenje djela da te ljudi vide), <strong>zaklinjanje mimo Allaha</strong> (<em>Tirmizi 1535, Ebu Davud 3251</em>) i nošenje amajlija (<em>Ebu Davud 3883</em>).<span class="s-src">Ahmed 23630 (hasen) • Tirmizi 1535 • Ebu Davud 3251, 3883 (sahih)</span></div></div>`;
+    }
+
+    function buildNullifiersView(mode) {
+      const isL = mode === "list";
+      const sw = `<div class="rk-switch">
+        <button type="button" class="rk-btn ${isL?"active":""}" data-tabv="list">10 Poništavača</button>
+        <button type="button" class="rk-btn ${!isL?"active":""}" data-tabv="rules">Pravila Tekfira</button>
+      </div>`;
+      if (isL) {
+        return sw +
+          `<div class="sheet-note"><strong>Nevakidul-Islam</strong> — djela koja u osnovi poništavaju islam po Kur'anu, Sunnetu i konsenzusu uleme (pogledaj i drugi tab za pravila primjene!).</div>` +
+          buildNumList([
+            ["Širk u ibadetu Allahu", "Upućivanje ibadeta mimo Allaha (klanje, zavjet, dova mrtvima). (En-Nisa', 48, 116 • El-Ma'ide, 72)"],
+            ["Uzimanje posrednika mimo Allaha", "Pozivanje posrednika u dovi, traženje šefaata od njih i oslanjanje na njih. (Ez-Zumer, 3 • Junus, 18)"],
+            ["Ne smatrati jasne mušrike nevjernicima", "Sumnjati u kufr onih koji obožavaju druge mimo Allaha ili smatrati njihov put ispravnim. (El-Mumtehine, 4)"],
+            ["Bolja uputa ili sud od Poslanikovog ﷺ", "Vjerovanje da je ljudski zakon ili uputa potpunija i bolja od Šerijata Muhammeda ﷺ. (El-Ma'ide, 44–50)"],
+            ["Mržnja prema nečemu iz vjere", "Mrziti bilo šta s čim je došao Poslanik ﷺ, makar to osoba i izvršavala. (Muhammed, 9)"],
+            ["Ismijavanje Allahove vjere", "Ismijavati Allaha, Poslanika ﷺ, Kur'an, nagradu ili kaznu — makar u šali. (Et-Tevbe, 65–66)"],
+            ["Sihr (magija)", "Bavljenje sihrom, traženje da se učini ili zadovoljstvo njime (sarfa i atf). (El-Bekare, 102)"],
+            ["Pomaganje mušrika protiv muslimana", "Stajanje uz nevjernike i pomaganje im protiv muslimana radi njihove vjere. (El-Ma'ide, 51)"],
+            ["Izlazak iz Šerijata Muhammeda ﷺ", "Vjerovanje da je nekome dozvoljeno da ne slijedi Šerijat, poput Hidra prema Musau a.s. (Ali Imran, 85)"],
+            ["Potpuno okretanje od vjere", "Ne učiti Allahovu vjeru niti raditi po njoj. (Es-Sedžde, 22)"]
+          ], "rukn");
+      }
+      return sw +
+        `<div class="sheet-note"><strong>Temeljno pravilo Ehli-sunneta</strong> (Ibn Tejmijje, Ibn Baz, Ibn Usejmin, El-Fevzan): postoji velika razlika između općeg propisa djela (<em>tekfirul-mutlak</em>) i spuštanja propisa na konkretnu osobu (<em>tekfirul-mu'ajjen</em>).</div>` +
+        stepHtml("1. Ko smije donositi sud?", "t-rukn", "Ulema / Kadija",
+          "Proglašavanje konkretnog muslimana nevjernikom <strong>nije posao običnih ljudi niti omladine na mrežama</strong> — pripada isključivo učenim sudijama i afirmisanoj ulemi nakon uspostave dokaza (<em>ikametul-hudždže</em>).",
+          "Medžmu'ul-fetava 12/466 • Buhari 6104 • Muslim 60") +
+        stepHtml("2. Uslovi (Šurut) i Zapreke (Mevani')", "t-wajib", "Zaštita od haridžizma",
+          "Da bi se pojedincu spustio propis, moraju biti ispunjeni <strong>uslovi</strong> (znanje, namjera, sloboda izbora) i otklonjene <strong>zapreke</strong>:<br>" +
+          "• <strong>Neznanje (Džehl)</strong> u pitanjima koja mu nisu došla ili su skrivena.<br>" +
+          "• <strong>Prisila (Ikrah)</strong> kad je srce smireno u imanu (<em>En-Nahl, 106</em>).<br>" +
+          "• <strong>Pogrešno tumačenje (Te'vil)</strong> ili greška (<em>hat'a</em>).",
+          "En-Nahl, 106 • El-Isra', 15 • El-Ahzab, 5");
     }
 
     function buildRamDuringView(mode) {
@@ -4353,12 +4534,12 @@
       if (isS) {
         return sw +
           `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Dova pri viđenju mlađaka (Hilal)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
-          `<div class="ar-line">اللَّهُ أَكْبَرُ، اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ وَتَرْضَى، رَبُّنَا وَرَبُّكَ اللَّهُ</div>` +
-          `<div class="tr-line">Allahu ekber, Allahumme ehillehu 'alejna bil-emni vel-imani, ves-selameti vel-islami, vet-tevfiki lima tuhibbu ve terda, Rabbuna ve Rabbukellah.</div>` +
-          `<div class="s-step-body"><span class="s-src">Tirmizi 3451 • Darimi 1697 (sahih po Albaniju)</span></div></div>` +
+          `<div class="ar-line">اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ</div>` +
+          `<div class="tr-line">Allahumme ehillehu 'alejna bil-jumni vel-imani, ves-selameti vel-islami, Rabbi ve Rabbukellah.</div>` +
+          `<div class="s-step-body">Allahu, učini da nam ovaj mlađak nastupi s bereketom, imanom, sigurnošću i islamom. Moj i tvoj Gospodar je Allah.<span class="s-src">Tirmizi 3451 (hasen po Tirmiziju/Albaniju; dio muhaddisa ga ocjenjuje slabijim)</span></div></div>` +
           stepHtml("2. Nijet noću i zabluda o „Imsaku”", "t-wajib", "Uslov",
-            "• <strong>Nijet:</strong> donosi se srcem u noći prije zore (<em>Ebu Davud 2454, sahih</em>).<br>• <strong>Granica je zora, ne „Imsak”:</strong> Prestanak jela je pri pojavi prave zore (<em>El-Bekare, 187</em>); izmišljanje „imsaka” 10–15 min ranije nema osnove u Sunnetu (Ibn Baz). Ako ti je čaša već u ruci kad začuješ ezan, popij je (<em>Ebu Davud 2350, sahih</em>).",
-            "El-Bekare, 187 • Ebu Davud 2350, 2454") +
+            "• <strong>Nijet:</strong> donosi se srcem u noći prije zore (<em>Ebu Davud 2454, sahih</em>).<br>• <strong>Granica je zora, ne „Imsak”:</strong> Prestanak jela je pri pojavi prave zore (<em>El-Bekare, 187</em>); izmišljanje „imsaka” 10–15 min ranije nema osnove u Sunnetu (Ibn Baz). Ako ti je čaša već u ruci kad začuješ ezan pred zoru (ili nisi siguran da je zora nastupila), popij je (<em>Ebu Davud 2350, hasen-sahih po Albaniju</em>).",
+            "El-Bekare, 187 • Buhari 1919 • Ebu Davud 2350, 2454") +
           stepHtml("3. Sehur – bereket i odgađanje", "t-sunnah", "Zaboravljeno",
             "„Ustajte na sehur, jer je u sehuru bereket!“ (<em>Buhari 1923, Muslim 1095</em>) — makar gutljaj vode. Sunnet je <strong>odgoditi sehur do pred samu zoru</strong> (razmak oko 50 ajeta, <em>Buhari 1921</em>).",
             "Buhari 1921, 1923 • Muslim 1095") +
@@ -4382,8 +4563,8 @@
           "• Namjerno jelo, piće ili pušenje (od zore do zalaska)<br>• Spolni odnos tokom dana (povlači kefaret)<br>• Namjerno izazvano povraćanje (<em>Tirmizi 720, sahih</em>)<br>• Pojava hajza ili nifasa<br>• Hranljive infuzije (zamjena za hranu)",
           "El-Bekare, 187 • Buhari • Tirmizi") +
         stepHtml("Šta NE KVARI post (česte dileme)", "t-sunnah", "Ne kvari",
-          "• <strong>Jelo/piće iz zaborava:</strong> Allah te je nahranio — nastavi postiti (<em>Buhari 1933, Muslim 1155</em>)<br>• <strong>Buđenje džunup / polucije u snu:</strong> okupaš se i nastaviš post (<em>Buhari 1926, Muslim 1109</em>)<br>• <strong>Misvak i pranje zuba</strong> (pazeći da se pasta ne proguta)<br>• <strong>Kupanje / tuširanje</strong> radi rashlađivanja (<em>Buhari 1931</em>)<br>• <strong>Vađenje manje količine krvi</strong> za analizu, kapi za oči i uši, miris, nenamjerno povraćanje",
-          "Buhari 1926, 1931, 1933 • Ibn Tejmijje • Ibn Usejmin");
+          "• <strong>Jelo/piće iz zaborava:</strong> Allah te je nahranio — nastavi postiti (<em>Buhari 1933, Muslim 1155</em>)<br>• <strong>Buđenje džunup / polucije u snu:</strong> okupaš se i nastaviš post (<em>Buhari 1926, Muslim 1109</em>)<br>• <strong>Misvak i pranje zuba</strong> (pazeći da se pasta ne proguta)<br>• <strong>Kupanje / tuširanje</strong> radi rashlađivanja (<em>Ebu Davud 2365, sahih</em>)<br>• <strong>Vađenje manje količine krvi</strong> za analizu, kapi za oči i uši, miris, nenamjerno povraćanje",
+          "Buhari 1926, 1933 • Ebu Davud 2365 • Ibn Tejmijje • Ibn Usejmin");
     }
 	
 	function buildDailyAdhkarView(period) {
@@ -4543,9 +4724,39 @@
 	// === ZNANJE MODUL: HadeethEnc.com (bs) + Odabrani odlomci uleme selefa ===
     const SCHOLARS_DATA = [
       {
+        id: "u0",
+        cat: "ulema",
+        catLabel: "Selef • Usulus-sunne",
+        grade: "Usulus-Sunne",
+        title: "Temelj Sunneta kod Imama Ahmeda",
+        ar: "أُصُولُ السُّنَّةِ عِنْدَنَا التَّمَسُّكُ بِمَا كَانَ عَلَيْهِ أَصْحَابُ رَسُولِ اللَّهِ ﷺ",
+        body: "Imam Ahmed ibn Hanbel je rekao: „Temelji Sunneta kod nas su: čvrsto držanje za ono na čemu su bili ashabi Allahovog Poslanika ﷺ, povoditi se za njima i ostaviti novotarije — jer svaka novotarija je zabluda.“",
+        explanation: "Ovim riječima Imam Ehli-sunneta sažima kompletan menhedž selefa: izvorna vjera nije stvar ličnog ukusa ni novih izuma, nego vjerno slijeđenje puta Poslanika ﷺ i njegovih ashaba.",
+        hints: [
+          "U svakoj dilemi pitaj kako su to razumjeli i radili ashabi.",
+          "Ostavljanje rasprava i svađa oko vjere čuva srce čistim."
+        ],
+        ref: "Imam Ahmed ibn Hanbel — Usulus-Sunne, str. 14"
+      },
+      {
+        id: "u7",
+        cat: "ulema",
+        catLabel: "Ashabi • Menhedž",
+        grade: "Sunen ed-Darimi",
+        title: "Umjerenost u Sunnetu bolja od truda u bid'atu",
+        ar: "اِقْتِصَادٌ فِي سُنَّةٍ خَيْرٌ مِنَ اجْتِهَادٍ فِي بِدْعَةٍ",
+        body: "Abdullah ibn Mes'ud r.a. je rekao: „Umjerenost u Sunnetu bolja je od velikog truda u novotariji.“ Također je rekao: „Slijedite, a ne izmišljajte — jer vam je dovoljno ono što vam je dato!“",
+        explanation: "Kvalitet ibadeta mjeri se slijeđenjem Poslanika ﷺ, a ne pukim umorom ili izmišljanjem nepropisanih obreda. Malo djelo po Sunnetu donosi berićet i nagradu.",
+        hints: [
+          "Dovoljno nam je ono što je Poslanik ﷺ potvrdio svojim riječima i praksom.",
+          "Ustrajnost u malom sunnetu vrijednija je od velikog novotarskog truda."
+        ],
+        ref: "Abdullah ibn Mes'ud r.a. — Sunen ed-Darimi 223 • El-Lalika'i 114 (sahih)"
+      },
+      {
         id: "u1",
         cat: "ulema",
-        catLabel: "Ulema • Akida",
+        catLabel: "Ulema • Tezkija",
         grade: "El-Fevaid",
         title: "Vrijednost vremena",
         ar: "",
@@ -4600,7 +4811,7 @@
           "Dijeli korisno znanje radi Allahovog zadovoljstva, ne radi rasprave.",
           "Skromnost je ukras učenika i učenjaka."
         ],
-        ref: "Imam Eš-Šafi'i — Huljetul-evlija, 9/119"
+        ref: "Imam Eš-Šafi'i — Huljetul-evlija, 9/118"
       },
       {
         id: "u5",
@@ -4925,29 +5136,63 @@
 
     // Vodič kartice -> Samsung Bottom Sheet (0% laga na 120Hz)
     const guideModal = document.getElementById("guideModal");
+    const SHEET_TAB_BUILDERS = {
+      prayer: (v, btn) => buildPrayerSteps(Number(btn.dataset.rk)),
+      pillars: v => buildPillarsView(v),
+      sahw: v => buildSahwView(v),
+      purif: v => buildPurifView(v),
+      adhkar_daily: v => buildDailyAdhkarView(v),
+      ram_during: v => buildRamDuringView(v),
+      tawheed_shirk: v => buildTawheedView(v),
+      nullifiers_10: v => buildNullifiersView(v),
+      wala_qadar: v => buildWalaQadarView(v),
+      usul_sunnah: v => buildUsulSunnahView(v),
+      zakat_hajj: v => buildZakatHajjView(v)
+    };
+    function formatGuideCards(root) {
+      root.querySelectorAll(".s-step-body").forEach(body => {
+        const srcEl = body.querySelector(".s-src");
+        const srcHtml = srcEl ? srcEl.outerHTML : "";
+        if (srcEl) srcEl.remove();
+
+        const raw = body.innerHTML.trim();
+        if (!/(?:^|<br\s*\/?>)\s*(?:•|\d+\.)\s+/i.test(raw)) {
+          if (srcHtml) body.insertAdjacentHTML("beforeend", srcHtml);
+          return;
+        }
+
+        const parts = raw.split(/<br\s*\/?>\s*/i).map(s => s.trim()).filter(Boolean);
+        let out = "", listOpen = false;
+
+        parts.forEach(part => {
+          const kv = part.match(/^(?:•|(\d+\.))\s*<strong>([^<]+?):<\/strong>\s*(.+)$/i);
+          if (kv) {
+            if (!listOpen) { out += `<div class="s-pts">`; listOpen = true; }
+            const num = kv[1] ? `${kv[1]} ` : "";
+            const desc = kv[3].replace(/^([a-zčćžšđ])/, m => m.toUpperCase());
+            out += `<div class="s-pt"><div class="s-pt-h">${num}${kv[2].trim()}</div><div class="s-pt-b">${desc}</div></div>`;
+          } else if (/^(?:•|\d+\.)\s+/.test(part)) {
+            if (!listOpen) { out += `<div class="s-pts">`; listOpen = true; }
+            const m = part.match(/^(•|\d+\.)\s+(.+)$/);
+            const mark = m[1] === "•" ? "" : `<span class="s-li-n">${m[1]}</span>`;
+            out += `<div class="${m[1] === "•" ? "s-li" : "s-li num"}">${mark}<div>${m[2]}</div></div>`;
+          } else {
+            if (listOpen) { out += `</div>`; listOpen = false; }
+            out += `<div class="s-pt-note">${part}</div>`;
+          }
+        });
+        if (listOpen) out += `</div>`;
+        body.innerHTML = out + srcHtml;
+      });
+    }
     function attachSheetTabs(sKey) {
+      formatGuideCards(document.getElementById("guideModalText"));
       document.querySelectorAll("#guideModalText .rk-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          if (sKey === "prayer") {
-            document.getElementById("guideModalText").innerHTML = buildPrayerSteps(Number(btn.dataset.rk));
-          } else if (sKey === "pillars") {
-            document.getElementById("guideModalText").innerHTML = buildPillarsView(btn.dataset.tabv);
-          } else if (sKey === "sahw") {
-            document.getElementById("guideModalText").innerHTML = buildSahwView(btn.dataset.tabv);
-          } else if (sKey === "purif") {
-            document.getElementById("guideModalText").innerHTML = buildPurifView(btn.dataset.tabv);
-          } else if (sKey === "adhkar_daily") {
-            document.getElementById("guideModalText").innerHTML = buildDailyAdhkarView(btn.dataset.tabv);
-          } else if (sKey === "ram_during") {
-            document.getElementById("guideModalText").innerHTML = buildRamDuringView(btn.dataset.tabv);
-          } else if (sKey === "wala_qadar") {
-         document.getElementById("guideModalText").innerHTML = buildWalaQadarView(btn.dataset.tabv);
-		} else if (sKey === "usul_sunnah") {
-         document.getElementById("guideModalText").innerHTML = buildUsulSunnahView(btn.dataset.tabv);
-       } else if (sKey === "zakat_hajj") {
-         document.getElementById("guideModalText").innerHTML = buildZakatHajjView(btn.dataset.tabv);
-       }
-          attachSheetTabs(sKey);
+          if (SHEET_TAB_BUILDERS[sKey]) {
+            document.getElementById("guideModalText").innerHTML = SHEET_TAB_BUILDERS[sKey](btn.dataset.tabv, btn);
+            attachSheetTabs(sKey);
+          }
         });
       });
 
@@ -5003,7 +5248,7 @@
           const badge = card.querySelector(".r-badge");
           document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
           document.getElementById("guideModalText").innerHTML = item.render();
-          if (["prayer", "pillars", "sahw", "purif", "adhkar_daily", "adhkar", "adhkar_sleep", "ram_during", "tawheed_shirk", "wala_qadar", "usul_sunnah", "zakat_hajj"].includes(sKey)) attachSheetTabs(sKey);
+          attachSheetTabs(sKey);
         } else {
           document.getElementById("guideModalTitle").textContent = tText;
           document.getElementById("guideModalSub").textContent = card.querySelector(".acc-sub").textContent;

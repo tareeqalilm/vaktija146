@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050d0b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Vaktija 14.6°</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="vaktija-icon.png" />
+  <style>
+    :root {
+      --h: 158;
+      --s: 72%;
+      --accent: hsl(158, 72%, 56%);
+      --accent-light: hsl(158, 85%, 78%);
+      --accent-soft: hsla(158, 72%, 56%, 0.14);
+      --accent-border: hsla(158, 72%, 62%, 0.36);
+      --bg-base: hsl(158, 42%, 6%);
+      --bg-grad: radial-gradient(circle at 12% 8%, hsla(158, 70%, 28%, 0.36), transparent 48%),
+                 radial-gradient(circle at 88% 92%, hsla(188, 65%, 24%, 0.30), transparent 50%);
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-solid: #0d1714;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-top: rgba(255, 255, 255, 0.21);
+      --text: #f3faf7;
+      --muted: rgba(232, 245, 240, 0.58);
+      --gold: #fbbf24;
+      --warn: #fb923c;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-border) transparent;
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--accent-border); border-radius: 99px; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+    }
+    .bg-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z M32 14L50 32L32 50L14 32Z' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
+      -webkit-mask-image: radial-gradient(circle at 50% 24%, #000 10%, transparent 72%);
+      mask-image: radial-gradient(circle at 50% 24%, #000 10%, transparent 72%);
+    }
+    html.amoled .bg-layer::after { display: none; }
+
+    html.amoled .bg-layer {
+      background-color: #000000 !important;
+      background-image: none !important;
+    }
+    html.amoled body {
+      --glass: rgba(20, 20, 24, 0.88);
+      --glass-solid: #0a0a0c;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-top: rgba(255, 255, 255, 0.19);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Gornja traka */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .city-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .city-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      padding: 10px 32px 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .city-select option { background: #101614; color: #f3faf7; }
+    .city-arrow {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--muted);
+      display: flex;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 15px;
+      color: var(--accent-light);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s var(--ease);
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* 3-tab Segmented Bar */
+    .seg-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 4px;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+    .seg-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      height: calc(100% - 8px);
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      transition: transform 0.26s var(--ease);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .seg-wrap[data-active="monthly"] .seg-pill { transform: translateX(100%); }
+    .seg-wrap[data-active="guide"] .seg-pill { transform: translateX(200%); }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 0;
+      cursor: pointer;
+    }
+    .seg-btn.active { color: var(--text); }
+
+    .view { animation: viewIn 0.2s var(--ease) both; }
+    .view.hidden { display: none; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Glass Kartica - cist sat bez guzve */
+    .hero {
+      border-radius: 22px;
+      padding: 15px 18px 14px;
+      text-align: center;
+      margin-bottom: 8px;
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--glass) 84%);
+      cursor: pointer;
+      transition: transform 0.14s var(--ease);
+    }
+    .hero:active { transform: scale(0.986); }
+    .hijri-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+    .clock {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.06;
+      color: #ffffff;
+    }
+
+    /* Posebna kartica ispod sata: U toku | Sljedeci */
+    .status-strip {
+      border-radius: 18px;
+      padding: 11px 10px;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .st-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 8px;
+      min-width: 0;
+    }
+    .st-col.right {
+      border-left: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .st-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .st-val {
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+      line-height: 1.1;
+      color: var(--accent-light);
+    }
+    .st-val.gold { color: var(--gold); }
+    .st-val.warn { color: var(--warn); }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--warn);
+      background: rgba(251, 146, 60, 0.13);
+      border: 1px solid rgba(251, 146, 60, 0.34);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .status-pill.gold {
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.30);
+    }
+
+    /* Moderni header datuma i mjeseca poravnat sa karticom */
+    .date-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 20px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .date-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .date-text.not-today { color: var(--accent-light); }
+    .nav-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      border-radius: 11px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .nav-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: var(--muted);
+      width: 30px;
+      height: 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, color 0.15s;
+    }
+    .nav-arrow:active { transform: scale(0.86); background: var(--accent-soft); color: var(--accent-light); }
+    .nav-sep { width: 1px; height: 14px; background: var(--border); }
+
+    /* Jedinstvena kartica za sve namaze */
+    .prayer-card {
+      border-radius: 22px;
+      padding: 6px;
+    }
+    .list { display: flex; flex-direction: column; gap: 4px; }
+    .row {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .row:last-child { border-bottom: none; }
+    .row.past { opacity: 0.42; }
+    .row.ongoing {
+      opacity: 1;
+    }
+    .row.ongoing::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 16px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+    .row.ongoing.warn::before { background: var(--warn); }
+    .row.ongoing .row-name { font-weight: 600; color: #ffffff; }
+    .row.active {
+      background: var(--accent-soft);
+      border-bottom-color: transparent;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+      opacity: 1;
+    }
+    .cur-chip {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-light);
+      opacity: 0.88;
+    }
+    .cur-chip::before { content: "• "; opacity: 0.65; }
+    .cur-chip.warn { color: var(--warn); opacity: 1; }
+    .row-name { font-size: 15px; font-weight: 500; }
+    .row.active .row-name { font-weight: 700; color: var(--text); }
+    .row-time {
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .row.active .row-time { color: var(--accent-light); }
+
+    /* Nocne trecine kao uredna 2-kolonska glass kartica */
+    .night-strip {
+      margin-top: 8px;
+      border-radius: 18px;
+      padding: 9px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .night-strip .st-val {
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    /* Mjesecna tabela */
+    .month-card {
+      border-radius: 22px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .month-table-wrap {
+      height: 66vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    table.month-tbl {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    table.month-tbl col.c-day { width: 15.5%; }
+    table.month-tbl col.c-t { width: 14.08%; }
+
+    table.month-tbl thead th {
+      position: sticky;
+      top: 0;
+      background: var(--glass-solid);
+      color: var(--accent-light);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 700;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+    table.month-tbl tbody tr { border-bottom: 1px solid rgba(255,255,255,0.045); cursor: pointer; }
+    table.month-tbl tbody tr:nth-child(even) { background: rgba(255,255,255,0.018); }
+    table.month-tbl tbody tr.fri-row td:first-child { color: var(--accent-light); }
+    table.month-tbl tbody tr.today-row {
+      background: var(--accent-soft) !important;
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+    table.month-tbl td { padding: 9px 1px; white-space: nowrap; overflow: hidden; }
+    table.month-tbl td:first-child {
+      text-align: left;
+      padding-left: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    table.month-tbl tr.today-row td:first-child { color: var(--accent-light); }
+
+    /* VODIC NAMAZA (bez lagovanja na telefonu) */
+    .guide-toggles { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .g-toggle {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--muted);
+    }
+    .g-toggle[data-filter="all"].active { background: var(--accent-soft); color: var(--accent-light); border-color: var(--accent-border); }
+    .g-toggle[data-filter="fard"].active { background: rgba(239, 68, 68, 0.20); color: #fca5a5; border-color: #ef4444; }
+    .g-toggle[data-filter="muakkadah"].active { background: rgba(16, 185, 129, 0.20); color: #6ee7b7; border-color: #10b981; }
+    .g-toggle[data-filter="extra"].active { background: rgba(245, 158, 11, 0.20); color: #fcd34d; border-color: #f59e0b; }
+    .g-toggle[data-filter="witr"].active { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; border-color: #8b5cf6; }
+
+    .guide-card { border-radius: 20px; overflow: hidden; margin-bottom: 10px; }
+    table.guide-tbl { width: 100%; border-collapse: collapse; text-align: center; }
+    table.guide-tbl th {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.025);
+    }
+    table.guide-tbl td {
+      padding: 11px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    table.guide-tbl tr:last-child td { border-bottom: none; }
+    table.guide-tbl td:first-child { text-align: left; padding-left: 14px; color: var(--text); }
+
+    .r-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+      transition: opacity 0.16s ease;
+    }
+    .r-badge.empty { opacity: 0.22; color: var(--muted); }
+    .b-fard { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.32); }
+    .b-muakkadah { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.32); }
+    .b-extra { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.32); }
+    .b-witr { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.34); }
+    .b-tahajjud { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.32); }
+
+    .guide-wrap.is-filtered .r-badge:not(.empty) { opacity: 0.18; }
+    .guide-wrap.is-filtered .extra-prayer-card { opacity: 0.45; }
+    .guide-wrap.is-filtered.show-fard .r-badge.b-fard,
+    .guide-wrap.is-filtered.show-muakkadah .r-badge.b-muakkadah,
+    .guide-wrap.is-filtered.show-extra .r-badge.b-extra,
+    .guide-wrap.is-filtered.show-witr .r-badge.b-witr { opacity: 1; }
+    .guide-wrap.is-filtered.show-witr .card-witr,
+    .guide-wrap.is-filtered.show-extra .card-extra-prayer { opacity: 1; }
+
+    .hadith-note {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .guide-wrap.show-muakkadah .hadith-note {
+      display: block;
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-light);
+      margin: 14px 2px 8px;
+    }
+
+    .acc-list { display: flex; flex-direction: column; gap: 8px; }
+    .acc-card {
+      border-radius: 18px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .acc-card.open { border-color: var(--accent-border); }
+    .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .acc-title { font-size: 14px; font-weight: 700; }
+    .acc-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .acc-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .acc-chev { display: flex; color: var(--muted); transform: rotate(-90deg); }
+    .acc-card:active { transform: scale(0.986); transition: transform 0.12s var(--ease); }
+    .acc-body { display: none; }
+
+    .guide-sheet-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .guide-sheet-sub { font-size: 12.5px; color: var(--muted); }
+    .guide-sheet-text {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text);
+      opacity: 0.92;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+    }
+    .guide-sheet-text strong { color: var(--accent-light); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      background: var(--glass-solid);
+      color: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.24s var(--ease);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .info-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Bottom Sheet Modali (Postavke, Kibla, Tesbih) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.62);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease);
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--glass-solid);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      border-radius: 26px 26px 0 0;
+      padding: 14px 18px 28px;
+      transform: translateY(100%);
+      transition: transform 0.28s var(--ease);
+      will-change: transform;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.55);
+    }
+    .modal-backdrop.open .sheet { transform: translateY(0); }
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 99px;
+      margin: 0 auto 12px;
+    }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .sheet-head h2 { font-size: 17px; font-weight: 700; }
+    .close-btn {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sec-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-light);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+    .swatches { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.22);
+      cursor: pointer;
+      transition: transform 0.16s var(--ease), border-color 0.16s;
+    }
+    .swatch.active { transform: scale(1.14); border-color: #ffffff; box-shadow: 0 0 10px rgba(255,255,255,0.35); }
+    .color-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 4px 10px 4px 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .color-picker-wrap input[type="color"] { width: 24px; height: 24px; border: none; background: none; cursor: pointer; padding: 0; }
+
+    .field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .field input[type="number"], .field select {
+      width: 132px;
+      background: rgba(0,0,0,0.4);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 13px;
+      text-align: right;
+      outline: none;
+    }
+    .switch { position: relative; width: 48px; height: 28px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.16);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.24s var(--ease);
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .gps-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #04120c;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gps-btn:active { transform: scale(0.97); }
+
+    /* Ramazan traka */
+    .ramadan-bar {
+      display: none;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(255,255,255,0.12);
+      justify-content: space-around;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ramadan-bar.show { display: flex; }
+    .ramadan-bar strong { color: var(--accent-light); font-variant-numeric: tabular-nums; }
+
+    /* Kibla kompas + Sunce */
+    .qibla-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4px 0 8px;
+    }
+    .compass-ring {
+      position: relative;
+      width: 204px;
+      height: 204px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft) 0%, rgba(255,255,255,0.02) 70%);
+      border: 2px solid var(--border-top);
+      margin: 14px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .compass-ring.aligned {
+      border-color: #10b981;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+    }
+    .compass-top-mark {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      color: var(--accent-light);
+      z-index: 3;
+    }
+    .compass-ring.aligned .compass-top-mark { color: #10b981; }
+    .compass-dial {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.15s linear;
+      will-change: transform;
+    }
+    .c-dir { position: absolute; font-size: 11px; font-weight: 800; color: var(--muted); }
+    .c-n { top: 8px; left: 50%; transform: translateX(-50%); color: #ef4444; }
+    .c-s { bottom: 8px; left: 50%; transform: translateX(-50%); }
+    .c-e { right: 10px; top: 50%; transform: translateY(-50%); }
+    .c-w { left: 10px; top: 50%; transform: translateY(-50%); }
+    .qibla-needle, .sun-marker {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .sun-dot {
+      position: absolute;
+      top: 10px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+    }
+    .qibla-deg { font-size: 26px; font-weight: 700; color: var(--accent-light); font-variant-numeric: tabular-nums; }
+    .qibla-sub { font-size: 12px; color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
+    .sun-guide-box {
+      width: 100%;
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    /* Tesbih Modal */
+    .tasbih-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4px 0 6px;
+    }
+    .t-modes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .t-mode {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .t-mode.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-light);
+    }
+    .tasbih-ring {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s var(--ease);
+    }
+    .tasbih-ring:active { transform: scale(0.95); }
+    .tasbih-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+    .tasbih-bg { fill: rgba(255,255,255,0.03); stroke: rgba(255,255,255,0.08); stroke-width: 5; }
+    .tasbih-prog {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      transition: stroke-dashoffset 0.15s ease-out;
+    }
+    .tasbih-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .t-count { font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+    .t-word { font-size: 13px; font-weight: 700; color: var(--accent-light); margin-top: 6px; }
+    .t-meaning { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .t-foot {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="city-wrap">
+        <select id="citySelect" class="city-select"></select>
+        <span class="city-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+      <button type="button" id="openQiblaBtn" class="glass icon-btn" title="Kibla" aria-label="Kibla">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+        </svg>
+      </button>
+      <button type="button" id="openTasbihBtn" class="glass icon-btn" title="Tesbih" aria-label="Tesbih">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="10" r="6" />
+          <circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="6.8" cy="13" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="17.2" cy="13" r="1.4" fill="currentColor" stroke="none"/>
+          <path d="M12 16v4.5"/>
+        </svg>
+      </button>
+      <button type="button" id="openSettingsBtn" class="glass icon-btn" title="Postavke" aria-label="Postavke">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="glass seg-wrap" id="segWrap" data-active="daily">
+      <div class="seg-pill"></div>
+      <button type="button" class="seg-btn active" data-tab="daily">Danas</button>
+      <button type="button" class="seg-btn" data-tab="monthly">Mjesečno</button>
+      <button type="button" class="seg-btn" data-tab="guide">Vodič</button>
+    </div>
+
+    <!-- 1. DNEVNI PRIKAZ -->
+    <div id="dailyView" class="view">
+      <div class="glass hero" id="heroCard">
+        <div class="hijri-badge" id="hijriBadge">--. ------ ----. h.g.</div>
+        <div class="clock" id="clock">--:--:--</div>
+        <div id="statusPills"></div>
+        <div class="ramadan-bar" id="ramadanBar">
+          <div>Sehur: <strong id="ramSehur">--:--</strong></div>
+          <div>Iftar: <strong id="ramIftar">--:--</strong></div>
+          <div>Post: <strong id="ramDur">--h --m</strong></div>
+        </div>
+      </div>
+
+      <div class="glass status-strip">
+        <div class="st-col">
+          <div class="st-lbl" id="curLabel">U toku</div>
+          <div class="st-val" id="curVal">--</div>
+        </div>
+        <div class="st-col right">
+          <div class="st-lbl" id="nextLabel">Sljedeći</div>
+          <div class="st-val gold" id="countdown">--:--:--</div>
+        </div>
+      </div>
+
+      <div class="date-nav">
+        <div class="date-text" id="dateText">Danas</div>
+        <div class="nav-stepper">
+          <button type="button" class="nav-arrow" id="prevDay" aria-label="Prethodni dan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="nav-sep"></span>
+          <button type="button" class="nav-arrow" id="nextDay" aria-label="Sljedeći dan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass prayer-card">
+        <div class="list" id="prayerList"></div>
+      </div>
+
+      <div class="glass night-strip">
+        <div class="st-col">
+          <div class="st-lbl">Polovina noći</div>
+          <div class="st-val" id="midNight">--:--</div>
+        </div>
+        <div class="st-col right">
+          <div class="st-lbl">Zadnja trećina</div>
+          <div class="st-val" id="lastThird">--:--</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MJESEČNI PRIKAZ -->
+    <div id="monthlyView" class="view hidden">
+      <div class="date-nav">
+        <div class="date-text" id="monthTitle">Mjesec</div>
+        <div class="nav-stepper">
+          <button type="button" class="nav-arrow" id="prevMonth" aria-label="Prethodni mjesec">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="nav-sep"></span>
+          <button type="button" class="nav-arrow" id="nextMonth" aria-label="Sljedeći mjesec">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass month-card">
+        <div class="month-table-wrap">
+          <table class="month-tbl">
+            <colgroup>
+              <col class="c-day" />
+              <col class="c-t" /><col class="c-t" /><col class="c-t" />
+              <col class="c-t" /><col class="c-t" /><col class="c-t" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Dan</th>
+                <th>Zora</th>
+                <th>Izl.</th>
+                <th>Podne</th>
+                <th>Ikind.</th>
+                <th>Akšam</th>
+                <th>Jacija</th>
+              </tr>
+            </thead>
+            <tbody id="monthBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. VODIČ PO SUNNETU / SELEFU -->
+    <div id="guideView" class="view hidden">
+      <div class="guide-wrap" id="guideWrap">
+        <div class="guide-toggles">
+          <button type="button" class="g-toggle active" data-filter="all">Sve</button>
+          <button type="button" class="g-toggle" data-filter="fard">Farz</button>
+          <button type="button" class="g-toggle" data-filter="muakkadah">12 Mu'ekkede</button>
+          <button type="button" class="g-toggle" data-filter="extra">Nafile</button>
+          <button type="button" class="g-toggle" data-filter="witr">Vitr</button>
+        </div>
+
+        <div class="glass guide-card">
+          <table class="guide-tbl">
+            <thead>
+              <tr>
+                <th>Namaz</th>
+                <th>Prije</th>
+                <th>Farz</th>
+                <th>Poslije</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sabah</td>
+                <td><span class="r-badge b-muakkadah">2</span></td>
+                <td><span class="r-badge b-fard">2</span></td>
+                <td><span class="r-badge empty">—</span></td>
+              </tr>
+              <tr>
+                <td>Podne</td>
+                <td><span class="r-badge b-muakkadah">2+2</span></td>
+                <td><span class="r-badge b-fard">4</span></td>
+                <td><span class="r-badge b-muakkadah">2</span></td>
+              </tr>
+              <tr>
+                <td>Ikindija</td>
+                <td><span class="r-badge b-extra">2+2</span></td>
+                <td><span class="r-badge b-fard">4</span></td>
+                <td><span class="r-badge empty">—</span></td>
+              </tr>
+              <tr>
+                <td>Akšam</td>
+                <td><span class="r-badge b-extra">2</span></td>
+                <td><span class="r-badge b-fard">3</span></td>
+                <td><span class="r-badge b-muakkadah">2</span></td>
+              </tr>
+              <tr>
+                <td>Jacija</td>
+                <td><span class="r-badge b-extra">2</span></td>
+                <td><span class="r-badge b-fard">4</span></td>
+                <td><span class="r-badge b-muakkadah">2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hadith-note">
+          <strong>12 potvrđenih sunneta (Mu'ekkede):</strong> „Ko u toku dana i noći klanja 12 rekata mimo farza, Allah će mu sagraditi kuću u Džennetu.“ (Muslim)
+        </div>
+
+        <div class="sec-head">Dobrovoljni namazi i propisi</div>
+        <div class="acc-list">
+          <div class="glass acc-card extra-prayer-card card-witr">
+            <div class="acc-top">
+              <div>
+                <div class="acc-title">Vitr namaz</div>
+                <div class="acc-sub">Od jacije do pojave zore</div>
+              </div>
+              <div class="acc-right">
+                <span class="r-badge b-witr">1, 3+</span>
+                <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+              </div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Poslanik ﷺ je rekao: <strong>„Učinite zadnji namaz noći neparnim (vitr).“</strong> (Buhari i Muslim). Vrijeme vitra traje <strong>sve do pojave zore (sabaha)</strong> — ko se nada da će ustati krajem noći, bolje je da ga ostavi za kraj noći (Muslim 755).
+            </div></div>
+          </div>
+
+          <div class="glass acc-card extra-prayer-card card-extra-prayer">
+            <div class="acc-top">
+              <div>
+                <div class="acc-title">Tehedžud (Noćni namaz)</div>
+                <div class="acc-sub" id="guideNightSub">Najbolje u zadnjoj trećini noći</div>
+              </div>
+              <div class="acc-right">
+                <span class="r-badge b-tahajjud">2+2...</span>
+                <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+              </div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Najvredniji namaz nakon propisanih farzova. Klanja se <strong>dva po dva rekata</strong> (Buhari i Muslim), a zatim se završava vitrom. Najbolje vrijeme je <strong>zadnja trećina noći</strong>.
+            </div></div>
+          </div>
+
+          <div class="glass acc-card extra-prayer-card card-extra-prayer">
+            <div class="acc-top">
+              <div>
+                <div class="acc-title">Duha namaz</div>
+                <div class="acc-sub">Jutarnji namaz (nakon izlaska sunca)</div>
+              </div>
+              <div class="acc-right">
+                <span class="r-badge b-extra">2 do 8</span>
+                <span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+              </div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Klanja se od momenta kada sunce odskoči (cca 15 min nakon izlaska) pa do pred zeval (10 min pred podne). <strong>2 rekata Duha namaza zamjenjuju sadaku za svaki od 360 zglobova</strong> (Muslim).
+            </div></div>
+          </div>
+
+          <div class="glass acc-card">
+            <div class="acc-top">
+              <div>
+                <div class="acc-title">Vremena zabrane nafile</div>
+                <div class="acc-sub" id="forbiddenTodaySub">Današnji termini</div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="acc-body"><div class="acc-text" id="forbiddenDetails">
+              Po hadisu u Muslimu, zabranjeno je klanjati dobrovoljne namaze u 3 kratka termina: pri izlasku sunca (~15 min), kada je sunce u zenitu (~10 min pred podne) i pri zalasku sunca (~15 min pred akšam).
+            </div></div>
+          </div>
+
+          <div class="glass acc-card">
+            <div class="acc-top">
+              <div><div class="acc-title">Vrijeme jacije (po Sunnetu)</div><div class="acc-sub">Traje do polovine noći</div></div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Po vjerodostojnom hadisu u Sahih Muslimu (612), <strong>vrijeme jacije traje do polovine noći</strong> (sredina između akšama i zore). Ne treba je bez opravdanog razloga odgađati poslije polovine noći.
+            </div></div>
+          </div>
+
+          <div class="glass acc-card" id="fridayGuideCard">
+            <div class="acc-top">
+              <div><div class="acc-title">Adabi Petka (Džuma)</div><div class="acc-sub">Sunneti najodabranijeg dana u sedmici</div></div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              • <strong>Gusul (kupanje)</strong>, čista odjeća i miris (Buhari)<br>
+              • <strong>Učenje sure El-Kehf</strong> (svjetlo između dva petka)<br>
+              • <strong>Puno salavata</strong> na Poslanika ﷺ<br>
+              • <strong>Rani dolazak</strong> na džumu i slušanje hutbe<br>
+              • <strong>Zadnji sahat pred akšam:</strong> vrijeme kada se dova posebno prima (Buhari i Muslim)
+            </div></div>
+          </div>
+        </div>
+
+        <div class="sec-head">Sunnet post</div>
+        <div class="acc-list">
+          <div class="glass acc-card">
+            <div class="acc-top">
+              <div><div class="acc-title">Ponedjeljak i Četvrtak</div><div class="acc-sub">Sedmični sunnet post</div></div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Djela se izlažu Allahu ponedjeljkom i četvrtkom, pa je Poslanik ﷺ volio da njegova djela budu izložena dok posti (Tirmizi).
+            </div></div>
+          </div>
+
+          <div class="glass acc-card">
+            <div class="acc-top">
+              <div><div class="acc-title">Bijeli dani (13., 14. i 15.)</div><div class="acc-sub">Svakog hidžretskog mjeseca</div></div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Post tri dana u svakom mjesecu ima nagradu <strong>posta cijelog života</strong> (Buhari i Muslim).
+            </div></div>
+          </div>
+
+          <div class="glass acc-card">
+            <div class="acc-top">
+              <div><div class="acc-title">Prvih 9 dana Zul-hidždžeta i Arefat</div><div class="acc-sub">Najodabraniji dani u godini</div></div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Post Dana Arefata (9. Zul-hidždže, za one koji nisu na hadžu) <strong>briše grijehe prošle i naredne godine</strong> (Muslim).
+            </div></div>
+          </div>
+
+          <div class="glass acc-card">
+            <div class="acc-top">
+              <div><div class="acc-title">Tašu'a i Ašura (9. i 10. Muharrem)</div><div class="acc-sub">Početak hidžretske godine</div></div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Post Dana Ašure briše grijehe <strong>prošle godine</strong> (Muslim), a sunnet je postiti i 9. dan uz 10.
+            </div></div>
+          </div>
+
+          <div class="glass acc-card">
+            <div class="acc-top">
+              <div><div class="acc-title">6 dana Ševvala &amp; Mjesec Ša'ban</div><div class="acc-sub">Prije i poslije Ramazana</div></div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="acc-body"><div class="acc-text">
+              Ko isposti Ramazan i doda <strong>6 dana Ševvala</strong>, ima nagradu kao da je postio čitav život (Muslim). U Ša'banu se djela podižu Gospodaru svjetova.
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-footer" id="coordInfo"></div>
+  </div>
+
+  <!-- POSTAVKE MODAL -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>Postavke</h2>
+        <button type="button" class="close-btn" id="closeSettingsBtn">Gotovo</button>
+      </div>
+
+      <div class="sec-title">Izgled i Boje</div>
+      <div class="swatches">
+        <button type="button" class="swatch" data-color="#34d399" style="background:#34d399"></button>
+        <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8"></button>
+        <button type="button" class="swatch" data-color="#a78bfa" style="background:#a78bfa"></button>
+        <button type="button" class="swatch" data-color="#fbbf24" style="background:#fbbf24"></button>
+        <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444"></button>
+        <button type="button" class="swatch" data-color="#2dd4bf" style="background:#2dd4bf"></button>
+        <label class="color-picker-wrap">
+          <input type="color" id="customColorInput" value="#34d399" />
+          <span>Po želji</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="colorDynMode">Dinamika boja</label>
+        <select id="colorDynMode">
+          <option value="manual">Ručna boja</option>
+          <option value="adaptive">Prilagođeno temi (Dan/Noć)</option>
+          <option value="sky">Nebeski ciklus (Sunce)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="amoledToggle">Samsung AMOLED (čisto crna)</label>
+        <label class="switch">
+          <input type="checkbox" id="amoledToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="ramadanMode">Ramazanski mod</label>
+        <select id="ramadanMode">
+          <option value="auto">Automatski</option>
+          <option value="on">Uvijek uključen</option>
+          <option value="off">Isključen</option>
+        </select>
+      </div>
+
+      <div class="sec-title">Proračun i Takvim</div>
+      <div class="field">
+        <label for="calcSource">Izvor vaktije</label>
+        <select id="calcSource">
+          <option value="astro">Astronomski (14.6°)</option>
+          <option value="izbih">Takvim IZBiH (vaktija.ba)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fajrAngle">Ugao za Zoru (Sabah)</label>
+        <input type="number" step="0.1" id="fajrAngle" />
+      </div>
+      <div class="field">
+        <label for="ishaAngle">Ugao za Jaciju</label>
+        <input type="number" step="0.1" id="ishaAngle" />
+      </div>
+      <div class="field">
+        <label for="asrMethod">Ikindija (Asr)</label>
+        <select id="asrMethod">
+          <option value="1">Standard (1x)</option>
+          <option value="2">Hanefi (2x)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="hijriAdj">Hidžretski (Saudijska ± dan)</label>
+        <select id="hijriAdj">
+          <option value="-2">-2 dana</option>
+          <option value="-1">-1 dan</option>
+          <option value="0">Tačno (0)</option>
+          <option value="1">+1 dan</option>
+          <option value="2">+2 dana</option>
+        </select>
+      </div>
+
+      <div class="sec-title">Lokacija</div>
+      <div class="field">
+        <label for="latInput">Širina (Lat)</label>
+        <input type="number" step="0.0001" id="latInput" />
+      </div>
+      <div class="field">
+        <label for="lngInput">Dužina (Lng)</label>
+        <input type="number" step="0.0001" id="lngInput" />
+      </div>
+      <button type="button" class="gps-btn" id="gpsBtn">Koristi moju GPS lokaciju</button>
+    </div>
+  </div>
+
+  <!-- KIBLA MODAL -->
+  <div class="modal-backdrop" id="qiblaModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>Pravac Kible</h2>
+        <button type="button" class="close-btn" id="closeQiblaBtn">Zatvori</button>
+      </div>
+      <div class="qibla-box">
+        <div class="qibla-deg" id="qiblaDegTxt">135° (JI)</div>
+        <div class="qibla-sub" id="qiblaDistTxt">Udaljenost do Kabe: -- km</div>
+        <div class="sun-guide-box" id="sunGuideBox">Računanje položaja Sunca...</div>
+        <div class="compass-ring" id="compassRing">
+          <div class="compass-top-mark">&#9650;</div>
+          <div class="compass-dial" id="compassDial">
+            <span class="c-dir c-n">S</span>
+            <span class="c-dir c-e">I</span>
+            <span class="c-dir c-s">J</span>
+            <span class="c-dir c-w">Z</span>
+            <div class="sun-marker" id="sunMarker"><div class="sun-dot" title="Sunce"></div></div>
+            <div class="qibla-needle" id="qiblaNeedle">
+              <svg width="46" height="146" viewBox="0 0 46 150">
+                <polygon points="23,6 33,72 23,62 13,72" fill="#fbbf24" />
+                <polygon points="23,144 30,78 23,86 16,78" fill="rgba(255,255,255,0.22)" />
+                <circle cx="23" cy="75" r="5" fill="#ffffff" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="gps-btn" id="startCompassBtn">Uključi živi kompas</button>
+        <div class="qibla-sub" id="compassStatus" style="margin-top:8px;">
+          Senzor je ugašen radi uštede baterije.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESBIH MODAL -->
+  <div class="modal-backdrop" id="tasbihModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>Digitalni Tesbih</h2>
+        <button type="button" class="close-btn" id="closeTasbihBtn">Zatvori</button>
+      </div>
+      <div class="tasbih-box">
+        <div class="t-modes" id="tasbihModes">
+          <button type="button" class="t-mode active" data-tmode="post">Poslije namaza</button>
+          <button type="button" class="t-mode" data-tmode="istighfar">Istigfar (100)</button>
+          <button type="button" class="t-mode" data-tmode="subhan">SubhanAllahi... (100)</button>
+          <button type="button" class="t-mode" data-tmode="salawat">Salavat (10)</button>
+          <button type="button" class="t-mode" data-tmode="free">Slobodan</button>
+        </div>
+        <div class="tasbih-ring" id="tasbihTap">
+          <svg class="tasbih-svg" viewBox="0 0 100 100">
+            <circle class="tasbih-bg" cx="50" cy="50" r="45"></circle>
+            <circle class="tasbih-prog" id="tasbihProg" cx="50" cy="50" r="45" pathLength="100"></circle>
+          </svg>
+          <div class="tasbih-inner">
+            <div class="t-count" id="tasbihCount">0</div>
+            <div class="t-word" id="tasbihWord">SubhanAllah</div>
+            <div class="t-meaning" id="tasbihMeaning">Slavljen neka je Allah</div>
+          </div>
+        </div>
+        <div class="t-foot">
+          <span id="tasbihTargetTxt">Cilj: 33</span>
+          <button type="button" class="close-btn" id="tasbihResetBtn">Resetuj</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- VODIC DETALJI MODAL -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="guideModalTitle">Detalji</h2>
+        <button type="button" class="close-btn" id="closeGuideBtn">Zatvori</button>
+      </div>
+      <div class="guide-sheet-meta">
+        <span class="guide-sheet-sub" id="guideModalSub"></span>
+        <span id="guideModalBadge"></span>
+      </div>
+      <div class="guide-sheet-text" id="guideModalText"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CITIES = [
+      { name: "Sarajevo", lat: 43.8563, lng: 18.4131, izId: 77 },
+      { name: "Zenica", lat: 44.2017, lng: 17.9040, izId: 103 },
+      { name: "Tuzla", lat: 44.5384, lng: 18.6671, izId: 93 },
+      { name: "Mostar", lat: 43.3438, lng: 17.8078, izId: 58 },
+      { name: "Banja Luka", lat: 44.7722, lng: 17.1910, izId: 1 },
+      { name: "Bihać", lat: 44.8120, lng: 15.8686, izId: 2 },
+      { name: "Travnik", lat: 44.2264, lng: 17.6658, izId: 90 },
+      { name: "Goražde", lat: 43.6680, lng: 18.9756, izId: 33 },
+      { name: "Brčko", lat: 44.8728, lng: 18.8083, izId: 14 },
+      { name: "Novi Pazar", lat: 43.1367, lng: 20.5122, izId: 111 },
+      { name: "Prilagođeno (GPS)", lat: 43.8563, lng: 18.4131, custom: true }
+    ];
+
+    const defaultCfg = {
+      cityIndex: 0,
+      lat: 43.8563,
+      lng: 18.4131,
+      fajrAngle: 14.6,
+      ishaAngle: 14.6,
+      asrFactor: 1,
+      hijriAdj: 0,
+      themeColor: "#34d399",
+      colorDynMode: "manual",
+      amoled: false,
+      calcSource: "astro",
+      ramadanMode: "auto"
+    };
+
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function safeLoadCfg() {
+      const raw = safeGet("vaktija_cfg_v6") || safeGet("vaktija_cfg_v5");
+      if (raw) { try { return { ...defaultCfg, ...JSON.parse(raw) }; } catch (e) {} }
+      return { ...defaultCfg };
+    }
+    function safeSaveCfg() { safeSet("vaktija_cfg_v6", JSON.stringify(cfg)); }
+
+    let cfg = safeLoadCfg();
+    let dayOffset = 0;
+    let monthOffset = 0;
+    let activeTab = "daily";
+    let timerId = null;
+    let lastNextName = "";
+    let lastRenderedTimes = null;
+    let currentHijriMonth = 0;
+    let lastSkyKey = "";
+
+    function hexToHsl(hex) {
+      const r = parseInt(hex.slice(1, 3), 16) / 255;
+      const g = parseInt(hex.slice(3, 5), 16) / 255;
+      const b = parseInt(hex.slice(5, 7), 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+        else if (max === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h /= 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100) };
+    }
+
+    function getSkyPhase(nowH, times) {
+      const fajr = times[0].h, sunrise = times[1].h, maghrib = times[4].h, isha = times[5].h;
+      if (nowH >= fajr && nowH < sunrise) return "dawn";
+      if (nowH >= sunrise && nowH < sunrise + 0.75) return "sunrise";
+      if (nowH >= sunrise + 0.75 && nowH < maghrib - 0.75) return "day";
+      if (nowH >= maghrib - 0.75 && nowH < isha) return "sunset";
+      return "night";
+    }
+
+    function applyTheme(forcePhase) {
+      const now = new Date();
+      const nowH = now.getHours() + now.getMinutes() / 60;
+      const refTimes = lastRenderedTimes || computeTimesSync(now).list;
+      const phase = forcePhase || getSkyPhase(nowH, refTimes);
+
+      let h, sat, baseL = 6, orb1 = "", orb2 = "";
+
+      if (cfg.colorDynMode === "sky") {
+        if (phase === "dawn") {
+          h = 248; sat = 75; baseL = 7;
+          orb1 = "hsla(252, 75%, 36%, 0.40)";
+          orb2 = "hsla(330, 75%, 38%, 0.28)";
+        } else if (phase === "sunrise") {
+          h = 28; sat = 88; baseL = 7;
+          orb1 = "hsla(24, 90%, 46%, 0.40)";
+          orb2 = "hsla(342, 82%, 44%, 0.30)";
+        } else if (phase === "day") {
+          h = 202; sat = 82; baseL = 8;
+          orb1 = "hsla(198, 86%, 40%, 0.38)";
+          orb2 = "hsla(218, 75%, 34%, 0.28)";
+        } else if (phase === "sunset") {
+          h = 14; sat = 85; baseL = 7;
+          orb1 = "hsla(16, 88%, 44%, 0.40)";
+          orb2 = "hsla(282, 65%, 34%, 0.34)";
+        } else {
+          h = 222; sat = 65; baseL = 5;
+          orb1 = "hsla(222, 70%, 28%, 0.36)";
+          orb2 = "hsla(175, 60%, 22%, 0.26)";
+        }
+      } else {
+        const parsed = hexToHsl(cfg.themeColor || "#34d399");
+        h = parsed.h;
+        sat = Math.max(55, Math.min(92, parsed.s));
+        if (cfg.colorDynMode === "adaptive") {
+          const isDay = nowH >= refTimes[0].h && nowH < refTimes[4].h;
+          h = (h + (isDay ? 12 : -10) + 360) % 360;
+          baseL = isDay ? 8 : 5;
+          orb1 = `hsla(${h}, ${sat}%, ${isDay ? 35 : 24}%, ${isDay ? 0.40 : 0.32})`;
+          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, ${isDay ? 30 : 20}%, 0.28)`;
+        } else {
+          orb1 = `hsla(${h}, ${sat}%, 30%, 0.36)`;
+          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, 24%, 0.30)`;
+        }
+      }
+
+      const root = document.documentElement.style;
+      root.setProperty("--h", h);
+      root.setProperty("--s", sat + "%");
+      root.setProperty("--accent", `hsl(${h}, ${sat}%, 58%)`);
+      root.setProperty("--accent-light", `hsl(${h}, ${Math.min(95, sat + 10)}%, 79%)`);
+      root.setProperty("--accent-soft", `hsla(${h}, ${sat}%, 56%, 0.14)`);
+      root.setProperty("--accent-border", `hsla(${h}, ${sat}%, 64%, 0.36)`);
+      root.setProperty("--bg-base", `hsl(${h}, ${Math.min(45, sat)}%, ${baseL}%)`);
+      root.setProperty("--glass-solid", `hsl(${h}, ${Math.min(35, sat)}%, 9%)`);
+      root.setProperty("--bg-grad",
+        `radial-gradient(circle at 14% 8%, ${orb1}, transparent 50%),` +
+        `radial-gradient(circle at 86% 92%, ${orb2}, transparent 52%)`
+      );
+
+      document.documentElement.classList.toggle("amoled", !!cfg.amoled);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", cfg.amoled ? "#000000" : `hsl(${h}, 42%, ${baseL}%)`);
+
+      document.querySelectorAll(".swatch").forEach(btn => {
+        btn.classList.toggle("active", cfg.colorDynMode !== "sky" && btn.dataset.color.toLowerCase() === cfg.themeColor.toLowerCase());
+      });
+      document.getElementById("customColorInput").value = cfg.themeColor;
+    }
+
+    // Astronomija
+    const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+    const sinD = d => Math.sin(d * D2R), cosD = d => Math.cos(d * D2R), tanD = d => Math.tan(d * D2R);
+    const asinD = x => Math.asin(Math.max(-1, Math.min(1, x))) * R2D;
+    const acosD = x => Math.acos(Math.max(-1, Math.min(1, x))) * R2D;
+    const atanD = x => Math.atan(x) * R2D;
+    const atan2D = (y, x) => Math.atan2(y, x) * R2D;
+    const fixAngle = a => a - 360 * Math.floor(a / 360);
+    const fixHour = h => h - 24 * Math.floor(h / 24);
+
+    function julianDate(year, month, day) {
+      if (month <= 2) { year -= 1; month += 12; }
+      const A = Math.floor(year / 100), B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + B - 1524.5;
+    }
+
+    function sunPosition(jd) {
+      const D = jd - 2451545.0;
+      const g = fixAngle(357.529 + 0.98560028 * D);
+      const q = fixAngle(280.459 + 0.98564736 * D);
+      const L = fixAngle(q + 1.915 * sinD(g) + 0.020 * sinD(2 * g));
+      const e = 23.439 - 0.00000036 * D;
+      const RA = fixHour(atan2D(cosD(e) * sinD(L), cosD(L)) / 15.0);
+      let eqt = q / 15.0 - RA;
+      if (eqt > 12) eqt -= 24;
+      if (eqt < -12) eqt += 24;
+      return { decl: asinD(sinD(e) * sinD(L)), eqt };
+    }
+
+    function getSunAzimuthAndAlt(dateObj, lat, lng) {
+      const tz = -dateObj.getTimezoneOffset() / 60;
+      const nowH = dateObj.getHours() + dateObj.getMinutes() / 60 + dateObj.getSeconds() / 3600;
+      const jd = julianDate(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate()) + (nowH - tz) / 24.0;
+      const { decl, eqt } = sunPosition(jd);
+      const noon = fixHour(12 + tz - lng / 15.0 - eqt);
+      const H = (nowH - noon) * 15.0;
+      const alt = asinD(sinD(lat) * sinD(decl) + cosD(lat) * cosD(decl) * cosD(H));
+      const az = (atan2D(sinD(H), cosD(H) * sinD(lat) - tanD(decl) * cosD(lat)) + 180 + 360) % 360;
+      return { az, alt };
+    }
+
+    function sunAngleTime(jd0, lat, lng, tz, angle, afterNoon) {
+      let approx = afterNoon ? 18 : 6;
+      for (let i = 0; i < 2; i++) {
+        const { decl, eqt } = sunPosition(jd0 + (approx - tz) / 24.0);
+        const noon = fixHour(12 + tz - lng / 15.0 - eqt);
+        const cosH = (-sinD(angle) - sinD(lat) * sinD(decl)) / (cosD(lat) * cosD(decl));
+        if (cosH < -1 || cosH > 1) return NaN;
+        const H = acosD(cosH) / 15.0;
+        approx = afterNoon ? noon + H : noon - H;
+      }
+      return approx;
+    }
+
+    function asrTime(jd0, lat, lng, tz, factor) {
+      let approx = 15;
+      for (let i = 0; i < 2; i++) {
+        const { decl, eqt } = sunPosition(jd0 + (approx - tz) / 24.0);
+        const noon = fixHour(12 + tz - lng / 15.0 - eqt);
+        const alt = atanD(1 / (factor + tanD(Math.abs(lat - decl))));
+        const cosH = (sinD(alt) - sinD(lat) * sinD(decl)) / (cosD(lat) * cosD(decl));
+        if (cosH < -1 || cosH > 1) return NaN;
+        approx = noon + acosD(cosH) / 15.0;
+      }
+      return approx;
+    }
+
+    function noonTime(jd0, lng, tz) {
+      const { eqt } = sunPosition(jd0 + (12 - tz) / 24.0);
+      return fixHour(12 + tz - lng / 15.0 - eqt);
+    }
+
+    function parseVakatHours(arr) {
+      return arr.map(str => {
+        const [hh, mm] = str.split(":").map(Number);
+        return hh + mm / 60;
+      });
+    }
+
+    function buildPrayerArray(dateObj, hoursArr) {
+      const isFriday = dateObj.getDay() === 5;
+      return [
+        { key: "fajr", name: "Zora (Sabah)", h: hoursArr[0] },
+        { key: "sunrise", name: "Izlazak sunca", h: hoursArr[1] },
+        { key: "dhuhr", name: isFriday ? "Džuma (Podne)" : "Podne", h: hoursArr[2] },
+        { key: "asr", name: "Ikindija", h: hoursArr[3] },
+        { key: "maghrib", name: "Akšam", h: hoursArr[4] },
+        { key: "isha", name: "Jacija", h: hoursArr[5] }
+      ];
+    }
+
+    function computeAstroHours(dateObj) {
+      const tz = -dateObj.getTimezoneOffset() / 60;
+      const jd0 = julianDate(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate());
+      return [
+        sunAngleTime(jd0, cfg.lat, cfg.lng, tz, cfg.fajrAngle, false),
+        sunAngleTime(jd0, cfg.lat, cfg.lng, tz, 0.833, false),
+        noonTime(jd0, cfg.lng, tz),
+        asrTime(jd0, cfg.lat, cfg.lng, tz, cfg.asrFactor),
+        sunAngleTime(jd0, cfg.lat, cfg.lng, tz, 0.833, true),
+        sunAngleTime(jd0, cfg.lat, cfg.lng, tz, cfg.ishaAngle, true)
+      ];
+    }
+
+    // Takvim IZBiH
+    let izbihLocCache = null;
+    async function resolveIzbihCityId() {
+      const city = CITIES[cfg.cityIndex];
+      if (!city || city.custom) return null;
+      if (!izbihLocCache) {
+        const raw = safeGet("vaktija_izbih_locs");
+        if (raw) { try { izbihLocCache = JSON.parse(raw); } catch (e) {} }
+      }
+      if (Array.isArray(izbihLocCache)) {
+        const idx = izbihLocCache.indexOf(city.name);
+        if (idx !== -1) return idx;
+      }
+      try {
+        const res = await fetch("https://api.vaktija.ba/vaktija/v1/lokacije");
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list)) {
+            izbihLocCache = list;
+            safeSet("vaktija_izbih_locs", JSON.stringify(list));
+            const idx = list.indexOf(city.name);
+            if (idx !== -1) return idx;
+          }
+        }
+      } catch (e) {}
+      return typeof city.izId === "number" ? city.izId : null;
+    }
+
+    function getCachedIzbihDay(cityId, dateObj) {
+      if (cityId === null) return null;
+      const key = `vaktija_iz_${cityId}_${dateObj.getFullYear()}_${dateObj.getMonth() + 1}_${dateObj.getDate()}`;
+      const raw = safeGet(key);
+      if (!raw) return null;
+      try { return parseVakatHours(JSON.parse(raw)); } catch (e) { return null; }
+    }
+
+    async function fetchIzbihDay(cityId, dateObj) {
+      if (cityId === null) return null;
+      const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
+      const key = `vaktija_iz_${cityId}_${y}_${m}_${d}`;
+      if (safeGet(key)) return getCachedIzbihDay(cityId, dateObj);
+      try {
+        const res = await fetch(`https://api.vaktija.ba/vaktija/v1/${cityId}/${y}/${m}/${d}`);
+        if (!res.ok) return null;
+        const json = await res.json();
+        if (json && Array.isArray(json.vakat) && json.vakat.length >= 6) {
+          safeSet(key, JSON.stringify(json.vakat));
+          return parseVakatHours(json.vakat);
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function computeTimesSync(dateObj) {
+      const city = CITIES[cfg.cityIndex];
+      if (cfg.calcSource === "izbih" && city && !city.custom && typeof city.izId === "number") {
+        const cached = getCachedIzbihDay(city.izId, dateObj);
+        if (cached) return { list: buildPrayerArray(dateObj, cached), source: "izbih" };
+      }
+      return { list: buildPrayerArray(dateObj, computeAstroHours(dateObj)), source: "astro" };
+    }
+
+    function formatHM(h) {
+      if (isNaN(h)) return "--:--";
+      const totalMin = Math.round(fixHour(h) * 60);
+      return String(Math.floor(totalMin / 60) % 24).padStart(2, "0") + ":" + String(totalMin % 60).padStart(2, "0");
+    }
+
+    const HIJRI_MONTHS = [
+      "Muharrem", "Safer", "Rebiul-evvel", "Rebiul-ahir",
+      "Džumadel-ula", "Džumadel-uhra", "Redžeb", "Ša'ban",
+      "Ramazan", "Ševval", "Zul-ka'de", "Zul-hidždže"
+    ];
+	
+	function getMoonSvg(day) {
+      const p = ((day - 1) % 29.53) / 29.53;
+      const isWhiteDay = day >= 13 && day <= 15;
+      const col = isWhiteDay ? "#fde68a" : "currentColor";
+      const r = 5.5, cx = 8, cy = 8;
+      let d = "";
+      if (p > 0.03 && p < 0.97) {
+        const rx = Math.abs(Math.cos(p * 2 * Math.PI)) * r;
+        if (p <= 0.5) {
+          d = `M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${p < 0.25 ? 0 : 1} ${cx} ${cy - r} Z`;
+        } else {
+          d = `M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${p < 0.75 ? 0 : 1} ${cx} ${cy - r} Z`;
+        }
+      }
+      return `<svg width="14" height="14" viewBox="0 0 16 16" style="flex-shrink:0;opacity:${isWhiteDay ? 1 : 0.85};">${isWhiteDay ? '<circle cx="8" cy="8" r="7.2" fill="rgba(253,230,138,0.18)"/>' : ""}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-opacity="0.38" stroke-width="1.1"/>${d ? `<path d="${d}" fill="${col}"/>` : ""}</svg>`;
+    }
+
+    function getHijriInfo(dateObj, adjustDays) {
+      const d = new Date(dateObj);
+      d.setDate(d.getDate() + (adjustDays || 0));
+      try {
+        const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
+        const parts = fmt.formatToParts(d);
+        const day = parseInt(parts.find(p => p.type === "day").value, 10);
+        const month = parseInt(parts.find(p => p.type === "month").value, 10);
+        const year = parseInt(parts.find(p => p.type === "year").value, 10);
+        if (!isNaN(day) && !isNaN(month) && !isNaN(year) && year > 1300) {
+          return { day, month, year, text: `${day}. ${HIJRI_MONTHS[month - 1]} ${year}. h.g.` };
+        }
+      } catch (e) {}
+      let day = d.getDate(), m = d.getMonth() + 1, y = d.getFullYear();
+      if (m < 3) { y -= 1; m += 12; }
+      const a = Math.floor(y / 100), b = 2 - a + Math.floor(a / 4);
+      const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + b - 1524;
+      let z = jd - 1948084;
+      const cyc = Math.floor(z / 10631); z -= 10631 * cyc;
+      const j = Math.floor((z - 8.01 / 60) / (10631 / 30));
+      const iy = 30 * cyc + j; z -= Math.floor(j * (10631 / 30) + 8.01 / 60);
+      let im = Math.floor((z + 28.5001) / 29.5); if (im === 13) im = 12;
+      const id = Math.max(1, Math.round(z - Math.floor(29.5001 * im - 29)));
+      return { day: id, month: im, year: iy, text: `${id}. ${HIJRI_MONTHS[im - 1]} ${iy}. h.g.` };
+    }
+
+    function computeNightMarkers(targetDate, todayTimes) {
+      const now = new Date();
+      const nowH = now.getHours() + now.getMinutes() / 60;
+      let maghribH, fajrNextH;
+      if (dayOffset === 0 && nowH < todayTimes[0].h) {
+        const yest = new Date(targetDate); yest.setDate(yest.getDate() - 1);
+        maghribH = computeTimesSync(yest).list[4].h;
+        fajrNextH = todayTimes[0].h;
+      } else {
+        const tom = new Date(targetDate); tom.setDate(tom.getDate() + 1);
+        maghribH = todayTimes[4].h;
+        fajrNextH = computeTimesSync(tom).list[0].h;
+      }
+      const nightLen = (24 - maghribH) + fajrNextH;
+      return {
+        midNight: fixHour(maghribH + nightLen / 2),
+        lastThird: fixHour(maghribH + (nightLen * 2) / 3)
+      };
+    }
+
+    function getQiblaInfo(lat, lng) {
+      const latK = 21.4225, lngK = 39.8262;
+      const dLng = (lngK - lng) * D2R;
+      const y = Math.sin(dLng);
+      const x = Math.cos(lat * D2R) * Math.tan(latK * D2R) - Math.sin(lat * D2R) * Math.cos(dLng);
+      const deg = (Math.atan2(y, x) * R2D + 360) % 360;
+      const dirs = ["S", "SI", "I", "JI", "J", "JZ", "Z", "SZ"];
+      const dirLabel = dirs[Math.round(deg / 45) % 8];
+
+      const R = 6371;
+      const dLat = (latK - lat) * D2R;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat * D2R) * Math.cos(latK * D2R) * Math.sin(dLng / 2) ** 2;
+      const dist = Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      return { deg, dirLabel, dist };
+    }
+
+    async function renderDaily() {
+      const target = new Date();
+      target.setDate(target.getDate() + dayOffset);
+
+      const days = ["Nedjelja", "Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota"];
+      const dateStr = `${days[target.getDay()]}, ${String(target.getDate()).padStart(2,"0")}.${String(target.getMonth()+1).padStart(2,"0")}.${target.getFullYear()}.`;
+      const dtEl = document.getElementById("dateText");
+      dtEl.textContent = dayOffset === 0 ? `Danas • ${dateStr}` : `${dateStr} • vrati`;
+      dtEl.classList.toggle("not-today", dayOffset !== 0);
+
+      const hijri = getHijriInfo(target, cfg.hijriAdj);
+      currentHijriMonth = hijri.month;
+      const hb = document.getElementById("hijriBadge");
+      hb.dataset.hijri = hijri.text;
+      hb.dataset.hday = hijri.day;
+      const srcLabel = cfg.calcSource === "izbih" && !CITIES[cfg.cityIndex]?.custom ? "IZBiH" : cfg.fajrAngle + "°";
+      hb.innerHTML = `${getMoonSvg(hijri.day)}<span>${hijri.text} • ${srcLabel}</span>`;
+
+      const computed = computeTimesSync(target);
+      paintDailyList(target, computed.list, computed.source);
+
+      if (cfg.calcSource === "izbih" && !CITIES[cfg.cityIndex]?.custom) {
+        const cityId = await resolveIzbihCityId();
+        if (cityId !== null) {
+          const fresh = await fetchIzbihDay(cityId, target);
+          const tom = new Date(target); tom.setDate(tom.getDate() + 1);
+          await fetchIzbihDay(cityId, tom);
+          if (fresh) {
+            paintDailyList(target, buildPrayerArray(target, fresh), "izbih");
+          }
+        }
+      }
+    }
+
+    let lastRenderedNextIdx = null;
+    let lastRenderedOngoingIdx = null;
+
+    function getOngoingWindow(nowH, times) {
+      const fH = times[0].h, sH = times[1].h, dH = times[2].h,
+            aH = times[3].h, mH = times[4].h, iH = times[5].h;
+      if (nowH >= fH && nowH < sH) return { idx: 0, elapsed: nowH - fH, total: sH - fH, rem: sH - nowH };
+      if (nowH >= sH && nowH < dH) return { idx: -1, rem: dH - nowH };
+      if (nowH >= dH && nowH < aH) return { idx: 2, elapsed: nowH - dH, total: aH - dH, rem: aH - nowH };
+      if (nowH >= aH && nowH < mH) return { idx: 3, elapsed: nowH - aH, total: mH - aH, rem: mH - nowH };
+      if (nowH >= mH && nowH < iH) return { idx: 4, elapsed: nowH - mH, total: iH - mH, rem: iH - nowH };
+
+      const midH = computeNightMarkers(new Date(), times).midNight;
+      if (nowH >= iH) {
+        const total = midH > iH ? (midH - iH) : ((24 - iH) + midH);
+        const rem = midH > iH ? (midH - nowH) : ((24 - nowH) + midH);
+        if (rem > 0) return { idx: 5, elapsed: total - rem, total, rem };
+      } else if (midH < fH && nowH < midH) {
+        const total = (24 - iH) + midH;
+        const rem = midH - nowH;
+        return { idx: 5, elapsed: total - rem, total, rem };
+      }
+      return { idx: -1, rem: 0 };
+    }
+
+    function paintDailyList(target, times, sourceTag) {
+      lastRenderedTimes = times;
+      const now = new Date();
+      const nowH = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+      const nextIdx = dayOffset === 0 ? times.findIndex(t => t.h > nowH) : -1;
+      const ongoing = dayOffset === 0 ? getOngoingWindow(nowH, times) : { idx: -1 };
+      lastRenderedNextIdx = nextIdx;
+      lastRenderedOngoingIdx = ongoing.idx;
+
+      document.getElementById("prayerList").innerHTML = times.map((t, idx) => {
+        const isNext = idx === nextIdx;
+        const isOngoing = idx === ongoing.idx;
+        const isPast = dayOffset === 0 && !isOngoing && (nextIdx === -1 || idx < nextIdx);
+        return `
+          <div class="row ${isNext ? "active" : ""} ${isOngoing ? "ongoing" : ""} ${isPast ? "past" : ""}">
+            <div class="row-name">${t.name}${isOngoing ? '<span class="cur-chip" id="curRowRem"></span>' : ''}</div>
+            <div class="row-time">${formatHM(t.h)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const night = computeNightMarkers(target, times);
+      document.getElementById("midNight").textContent = formatHM(night.midNight);
+      document.getElementById("lastThird").textContent = formatHM(night.lastThird);
+      document.getElementById("guideNightSub").textContent = `Večeras zadnja trećina od ${formatHM(night.lastThird)}`;
+
+      // Današnji termini zabrane nafile u Vodiču
+      const sunH = times[1].h, dhuhrH = times[2].h, magH = times[4].h;
+      const forbStr = `${formatHM(sunH)}–${formatHM(sunH + 0.25)} • ${formatHM(dhuhrH - 10/60)}–${formatHM(dhuhrH)} • ${formatHM(magH - 0.25)}–${formatHM(magH)}`;
+      document.getElementById("forbiddenTodaySub").textContent = `Danas: ${forbStr}`;
+      document.getElementById("forbiddenDetails").innerHTML =
+        `Po hadisu u Muslimu, zabranjeno je klanjati dobrovoljne namaze u 3 kratka termina:<br><br>` +
+        `1. <strong>Izlazak sunca:</strong> ${formatHM(sunH)} – ${formatHM(sunH + 0.25)} (dok sunce ne odskoči)<br>` +
+        `2. <strong>Zeval (zenit):</strong> ${formatHM(dhuhrH - 10/60)} – ${formatHM(dhuhrH)} (neposredno pred podne)<br>` +
+        `3. <strong>Zalazak sunca:</strong> ${formatHM(magH - 0.25)} – ${formatHM(magH)} (neposredno pred akšam)`;
+
+      const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
+      const ramBar = document.getElementById("ramadanBar");
+      ramBar.classList.toggle("show", isRamadan);
+      if (isRamadan) {
+        document.getElementById("ramSehur").textContent = formatHM(times[0].h);
+        document.getElementById("ramIftar").textContent = formatHM(times[4].h);
+        const fastMin = Math.round((times[4].h - times[0].h) * 60);
+        document.getElementById("ramDur").textContent = `${Math.floor(fastMin / 60)}h ${fastMin % 60}m`;
+      }
+
+      const hb = document.getElementById("hijriBadge");
+      if (hb.dataset.hijri) {
+        const hDay = parseInt(hb.dataset.hday || "1", 10);
+        hb.innerHTML = `${getMoonSvg(hDay)}<span>${hb.dataset.hijri} • ${sourceTag === "izbih" ? "IZBiH" : cfg.fajrAngle + "°"}</span>`;
+      }
+      const q = getQiblaInfo(cfg.lat, cfg.lng);
+      document.getElementById("coordInfo").textContent =
+        `Kibla: ${Math.round(q.deg)}° ${q.dirLabel} • ${cfg.lat.toFixed(2)}, ${cfg.lng.toFixed(2)}`;
+
+      if (cfg.colorDynMode !== "manual") applyTheme();
+      updateClockAndCountdown();
+    }
+
+    async function renderMonthly() {
+      const now = new Date();
+      const ref = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
+      const year = ref.getFullYear(), month = ref.getMonth();
+      const monthNames = ["Januar","Februar","Mart","April","Maj","Juni","Juli","August","Septembar","Oktobar","Novembar","Decembar"];
+      const shortDays = ["Ne","Po","Ut","Sr","Če","Pe","Su"];
+      const mtEl = document.getElementById("monthTitle");
+      mtEl.textContent = monthOffset === 0 ? `${monthNames[month]} ${year}.` : `${monthNames[month]} ${year}. • vrati`;
+      mtEl.classList.toggle("not-today", monthOffset !== 0);
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+
+      function paintMonthRows(dayHoursMatrix) {
+        let html = "";
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(year, month, d);
+          const dow = dt.getDay();
+          const hArr = dayHoursMatrix[d - 1];
+          const isToday = (year === todayY && month === todayM && d === todayD);
+          const cls = [isToday ? "today-row" : "", dow === 5 ? "fri-row" : ""].filter(Boolean).join(" ");
+          html += `<tr class="${cls}" data-day="${d}" data-month="${month}" data-year="${year}">
+            <td>${d}. ${shortDays[dow]}</td><td>${formatHM(hArr[0])}</td><td>${formatHM(hArr[1])}</td><td>${formatHM(hArr[2])}</td>
+            <td>${formatHM(hArr[3])}</td><td>${formatHM(hArr[4])}</td><td>${formatHM(hArr[5])}</td>
+          </tr>`;
+        }
+        const tbody = document.getElementById("monthBody");
+        tbody.innerHTML = html;
+        const todayRow = tbody.querySelector(".today-row");
+        if (todayRow) {
+          const wrap = tbody.closest(".month-table-wrap");
+          if (wrap) wrap.scrollTo({ top: Math.max(0, todayRow.offsetTop - wrap.clientHeight / 2 + 18), behavior: "smooth" });
+        }
+        tbody.querySelectorAll("tr").forEach(tr => {
+          tr.addEventListener("click", () => {
+            const clicked = new Date(Number(tr.dataset.year), Number(tr.dataset.month), Number(tr.dataset.day));
+            const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            dayOffset = Math.round((clicked - todayMid) / 86400000);
+            switchTab("daily");
+          });
+        });
+      }
+
+      const astroMatrix = [];
+      for (let d = 1; d <= daysInMonth; d++) astroMatrix.push(computeAstroHours(new Date(year, month, d)));
+      paintMonthRows(astroMatrix);
+
+      if (cfg.calcSource === "izbih" && !CITIES[cfg.cityIndex]?.custom) {
+        const cityId = await resolveIzbihCityId();
+        if (cityId !== null) {
+          const mKey = `vaktija_iz_m_${cityId}_${year}_${month + 1}`;
+          let monthData = null;
+          const cached = safeGet(mKey);
+          if (cached) { try { monthData = JSON.parse(cached); } catch (e) {} }
+          if (!monthData) {
+            try {
+              const res = await fetch(`https://api.vaktija.ba/vaktija/v1/${cityId}/${year}/${month + 1}`);
+              if (res.ok) {
+                const json = await res.json();
+                const arr = Array.isArray(json) ? json : (json.dan || json.dani || Object.values(json).find(Array.isArray));
+                if (Array.isArray(arr) && arr.length >= daysInMonth) {
+                  monthData = arr.map(item => item.vakat || item);
+                  safeSet(mKey, JSON.stringify(monthData));
+                }
+              }
+            } catch (e) {}
+          }
+          if (Array.isArray(monthData) && monthData.length >= daysInMonth) {
+            paintMonthRows(monthData.slice(0, daysInMonth).map(parseVakatHours));
+          }
+        }
+      }
+    }
+
+    const clockEl = document.getElementById("clock");
+    const nextLabelEl = document.getElementById("nextLabel");
+    const cdEl = document.getElementById("countdown");
+    const pillsEl = document.getElementById("statusPills");
+
+    function updateClockAndCountdown() {
+      const now = new Date();
+      clockEl.textContent =
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0") + ":" +
+        String(now.getSeconds()).padStart(2, "0");
+
+      const todayTimes = (dayOffset === 0 && lastRenderedTimes) ? lastRenderedTimes : computeTimesSync(now).list;
+      const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const nowH = nowSec / 3600;
+
+      // Automatska promjena boje kad se promijeni faza neba
+      if (cfg.colorDynMode !== "manual") {
+        const skyKey = `${cfg.colorDynMode}_${getSkyPhase(nowH, todayTimes)}`;
+        if (skyKey !== lastSkyKey) {
+          lastSkyKey = skyKey;
+          applyTheme();
+        }
+      }
+
+      let next = todayTimes.find(t => Math.round(fixHour(t.h) * 3600) > nowSec);
+      let diffSec = 0;
+
+      if (next) {
+        diffSec = Math.round(fixHour(next.h) * 3600) - nowSec;
+      } else {
+        const tom = new Date(now); tom.setDate(tom.getDate() + 1);
+        next = computeTimesSync(tom).list[0];
+        diffSec = (24 * 3600 - nowSec) + Math.round(fixHour(next.h) * 3600);
+      }
+
+      const isSabahExpiring = next.key === "sunrise" && diffSec <= 1500;
+      const lbl = isSabahExpiring ? "Sabah ističe" : `Sljedeći • ${next.name}`;
+      if (lastNextName !== lbl) {
+        lastNextName = lbl;
+        nextLabelEl.textContent = lbl;
+      }
+      cdEl.className = isSabahExpiring ? "st-val warn" : "st-val gold";
+
+      const h = Math.floor(diffSec / 3600);
+      const m = Math.floor((diffSec % 3600) / 60);
+      const s = diffSec % 60;
+      cdEl.textContent =
+        `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+
+      const fmtDur = hrs => {
+        const tm = Math.max(0, Math.round(hrs * 60));
+        return `${Math.floor(tm / 60)}h ${String(tm % 60).padStart(2, "0")}m`;
+      };
+	  // Ako je upravo presao vakat dok gledate ekran, osvjezi tabelu automatski
+      const curNextIdx = todayTimes.findIndex(t => t.h > nowH);
+      const ongoingWin = getOngoingWindow(nowH, todayTimes);
+      if (dayOffset === 0 && (curNextIdx !== lastRenderedNextIdx || ongoingWin.idx !== lastRenderedOngoingIdx)) {
+        renderDaily();
+        return;
+      }
+      const isEndingSoon = ongoingWin.idx !== -1 && ongoingWin.rem > 0 &&
+        ongoingWin.rem <= (ongoingWin.idx === 0 ? 25 / 60 : 15 / 60);
+
+      const curRowRem = document.getElementById("curRowRem");
+      const ongoingRow = document.querySelector(".row.ongoing");
+      if (ongoingRow) ongoingRow.classList.toggle("warn", isEndingSoon);
+      if (curRowRem && ongoingWin.idx !== -1 && ongoingWin.rem > 0) {
+        const remMin = Math.max(1, Math.round(ongoingWin.rem * 60));
+        curRowRem.textContent = remMin >= 60 ? `${Math.floor(remMin/60)}h ${String(remMin%60).padStart(2,"0")}m` : `${remMin}m`;
+        curRowRem.classList.toggle("warn", isEndingSoon);
+      }
+
+      const curLblEl = document.getElementById("curLabel");
+      const curValEl = document.getElementById("curVal");
+      const fH = todayTimes[0].h, sH = todayTimes[1].h, dH = todayTimes[2].h,
+            aH = todayTimes[3].h, mH = todayTimes[4].h, iH = todayTimes[5].h;
+
+      curValEl.className = isEndingSoon ? "st-val warn" : "st-val";
+      if (nowH >= fH && nowH < sH) {
+        curLblEl.textContent = "U toku • Sabah";
+        curValEl.textContent = `do ${formatHM(sH)}`;
+      } else if (nowH >= sH && nowH < dH) {
+        curLblEl.textContent = nowH < sH + 0.25 ? "Izlazak sunca" : "Vakat • Duha";
+        curValEl.textContent = nowH < sH + 0.25 ? "Pauza" : `do ${formatHM(dH - 10/60)}`;
+      } else if (nowH >= dH && nowH < aH) {
+        curLblEl.textContent = `U toku • ${todayTimes[2].name}`;
+        curValEl.textContent = `do ${formatHM(aH)}`;
+      } else if (nowH >= aH && nowH < mH) {
+        curLblEl.textContent = "U toku • Ikindija";
+        curValEl.textContent = `do ${formatHM(mH)}`;
+      } else if (nowH >= mH && nowH < iH) {
+        curLblEl.textContent = "U toku • Akšam";
+        curValEl.textContent = `do ${formatHM(iH)}`;
+      } else {
+        const midH = computeNightMarkers(now, todayTimes).midNight;
+        const diffMid = nowH >= iH
+          ? (midH > iH ? (midH - nowH) : ((24 - nowH) + midH))
+          : ((midH < fH && nowH < midH) ? (midH - nowH) : 0);
+        if (diffMid > 0) {
+          curLblEl.textContent = "U toku • Jacija";
+          curValEl.textContent = `do ${formatHM(midH)}`;
+        } else {
+          curLblEl.textContent = "Zadnji dio noći";
+          curValEl.textContent = "Tehedžud";
+        }
+      }
+
+      // Diskretni statusi (zabrana nafile, petak adabi & ramazan)
+      let pillsHtml = "";
+      if (dayOffset === 0) {
+        const sunH = todayTimes[1].h, dhuhrH = todayTimes[2].h, magH = todayTimes[4].h;
+        let forbLabel = "";
+        if (nowH >= sunH && nowH < sunH + 0.25) forbLabel = "Zabrana nafile • Izlazak sunca";
+        else if (nowH >= dhuhrH - 10/60 && nowH < dhuhrH) forbLabel = "Zabrana nafile • Zeval";
+        else if (nowH >= magH - 0.25 && nowH < magH) forbLabel = "Zabrana nafile • Zalazak sunca";
+        if (forbLabel) pillsHtml += `<div class="status-pill">${forbLabel}</div>`;
+
+        if (now.getDay() === 5 && nowH >= fH && nowH < mH) {
+          pillsHtml += ` <button type="button" class="status-pill gold" id="fridayAdabBtn" style="cursor:pointer;">Džuma • Adabi petka &#8250;</button>`;
+        }
+      }
+
+      const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
+      if (isRamadan && dayOffset === 0) {
+        const fajrSec = Math.round(fixHour(todayTimes[0].h) * 3600);
+        const magSec = Math.round(fixHour(todayTimes[4].h) * 3600);
+        let rLabel = "", rDiff = 0;
+        if (nowSec >= fajrSec && nowSec < magSec) {
+          rLabel = "Do iftara"; rDiff = magSec - nowSec;
+        } else {
+          rLabel = "Do sehura";
+          rDiff = nowSec < fajrSec ? (fajrSec - nowSec) : ((24 * 3600 - nowSec) + fajrSec);
+        }
+        const rh = String(Math.floor(rDiff / 3600)).padStart(2, "0");
+        const rm = String(Math.floor((rDiff % 3600) / 60)).padStart(2, "0");
+        const rs = String(rDiff % 60).padStart(2, "0");
+        pillsHtml += ` <div class="status-pill gold">${rLabel}: ${rh}:${rm}:${rs}</div>`;
+      }
+      if (pillsEl.dataset.last !== pillsHtml) {
+        pillsEl.dataset.last = pillsHtml;
+        pillsEl.innerHTML = pillsHtml;
+      }
+    }
+
+    document.getElementById("statusPills").addEventListener("click", (e) => {
+      if (e.target.closest("#fridayAdabBtn")) {
+        e.stopPropagation();
+        document.getElementById("fridayGuideCard")?.click();
+      }
+    });
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("segWrap").setAttribute("data-active", tab);
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("dailyView").classList.toggle("hidden", tab !== "daily");
+      document.getElementById("monthlyView").classList.toggle("hidden", tab !== "monthly");
+      document.getElementById("guideView").classList.toggle("hidden", tab !== "guide");
+      if (tab === "daily") renderDaily();
+      else if (tab === "monthly") renderMonthly();
+    }
+
+    // Gradovi i postavke
+    const citySelect = document.getElementById("citySelect");
+    CITIES.forEach((c, i) => {
+      const opt = document.createElement("option");
+      opt.value = i; opt.textContent = c.name;
+      citySelect.appendChild(opt);
+    });
+    citySelect.value = cfg.cityIndex;
+
+    const fajrIn = document.getElementById("fajrAngle");
+    const ishaIn = document.getElementById("ishaAngle");
+    const asrIn = document.getElementById("asrMethod");
+    const hijriIn = document.getElementById("hijriAdj");
+    const latIn = document.getElementById("latInput");
+    const lngIn = document.getElementById("lngInput");
+    const amoledIn = document.getElementById("amoledToggle");
+    const colorIn = document.getElementById("customColorInput");
+    const colorDynIn = document.getElementById("colorDynMode");
+    const sourceIn = document.getElementById("calcSource");
+    const ramIn = document.getElementById("ramadanMode");
+
+    function syncInputs() {
+      fajrIn.value = cfg.fajrAngle;
+      ishaIn.value = cfg.ishaAngle;
+      asrIn.value = cfg.asrFactor;
+      hijriIn.value = cfg.hijriAdj;
+      latIn.value = cfg.lat;
+      lngIn.value = cfg.lng;
+      amoledIn.checked = !!cfg.amoled;
+      colorIn.value = cfg.themeColor;
+      colorDynIn.value = cfg.colorDynMode;
+      sourceIn.value = cfg.calcSource;
+      ramIn.value = cfg.ramadanMode;
+    }
+    syncInputs();
+    applyTheme();
+
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    const guideWrap = document.getElementById("guideWrap");
+    const guideBtns = document.querySelectorAll(".g-toggle");
+    const allBtn = document.querySelector('.g-toggle[data-filter="all"]');
+
+    guideBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        if (f === "all") {
+          guideBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          guideWrap.className = "guide-wrap";
+        } else {
+          allBtn.classList.remove("active");
+          btn.classList.toggle("active");
+          guideWrap.className = "guide-wrap";
+          const actives = [...document.querySelectorAll('.g-toggle:not([data-filter="all"]).active')];
+          if (actives.length === 0) allBtn.classList.add("active");
+          else {
+            guideWrap.classList.add("is-filtered");
+            actives.forEach(a => guideWrap.classList.add("show-" + a.dataset.filter));
+          }
+        }
+      });
+    });
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    // Prečica na klik sata: Astronomska (14.6°) <-> Takvim IZBiH
+    document.getElementById("heroCard").addEventListener("click", () => {
+      if (CITIES[cfg.cityIndex]?.custom) {
+        showToast(`Za GPS lokaciju koristi se ${cfg.fajrAngle}°`);
+        return;
+      }
+      cfg.calcSource = cfg.calcSource === "izbih" ? "astro" : "izbih";
+      sourceIn.value = cfg.calcSource;
+      safeSaveCfg();
+      if (navigator.vibrate) navigator.vibrate(12);
+      showToast(cfg.calcSource === "izbih" ? "✓ Takvim IZBiH (vaktija.ba)" : `✓ Astronomski (${cfg.fajrAngle}°)`);
+      renderDaily();
+    });
+
+    // Vodič kartice -> Samsung Bottom Sheet (0% laga na 120Hz)
+    const guideModal = document.getElementById("guideModal");
+    document.querySelectorAll(".acc-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.getElementById("guideModalTitle").textContent = card.querySelector(".acc-title").textContent;
+        document.getElementById("guideModalSub").textContent = card.querySelector(".acc-sub").textContent;
+        const badge = card.querySelector(".r-badge");
+        document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
+        document.getElementById("guideModalText").innerHTML = card.querySelector(".acc-text").innerHTML;
+        guideModal.classList.add("open");
+      });
+    });
+    document.getElementById("closeGuideBtn").addEventListener("click", () => guideModal.classList.remove("open"));
+    guideModal.addEventListener("click", e => { if (e.target === guideModal) guideModal.classList.remove("open"); });
+
+    // Modal Postavke
+    const modal = document.getElementById("settingsModal");
+    document.getElementById("openSettingsBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // Modal Kibla + Sunce
+    const qiblaModal = document.getElementById("qiblaModal");
+    const compassDial = document.getElementById("compassDial");
+    const qiblaNeedle = document.getElementById("qiblaNeedle");
+    const sunMarker = document.getElementById("sunMarker");
+    const sunGuideBox = document.getElementById("sunGuideBox");
+    const compassStatus = document.getElementById("compassStatus");
+    let compassActive = false;
+
+    function updateQiblaStatic() {
+      const q = getQiblaInfo(cfg.lat, cfg.lng);
+      document.getElementById("qiblaDegTxt").textContent = `${Math.round(q.deg)}° (${q.dirLabel})`;
+      document.getElementById("qiblaDistTxt").textContent = `Udaljenost do Kabe: ${q.dist.toLocaleString()} km`;
+      qiblaNeedle.style.transform = `rotate(${q.deg}deg)`;
+
+      const sun = getSunAzimuthAndAlt(new Date(), cfg.lat, cfg.lng);
+      if (sun.alt > 0) {
+        sunMarker.style.display = "flex";
+        sunMarker.style.transform = `rotate(${sun.az}deg)`;
+        const diff = ((q.deg - sun.az + 540) % 360) - 180;
+        const absDiff = Math.round(Math.abs(diff));
+        let txt = `☀️ Sunce je na ${Math.round(sun.az)}°. `;
+        if (absDiff <= 8) txt += `<strong>Kibla je skoro tačno u pravcu Sunca!</strong>`;
+        else if (diff > 0) txt += `Okrenite se prema Suncu, pa zakrenite <strong>~${absDiff}° udesno</strong>.`;
+        else txt += `Okrenite se prema Suncu, pa zakrenite <strong>~${absDiff}° ulijevo</strong>.`;
+        sunGuideBox.innerHTML = txt;
+      } else {
+        sunMarker.style.display = "none";
+        sunGuideBox.innerHTML = `🌙 Sunce je zašlo — koristite kompas ili ugao <strong>${Math.round(q.deg)}° (${q.dirLabel})</strong>.`;
+      }
+    }
+
+    let smoothHeading = null;
+    let compassSensorTimer = null;
+    let compassRingEl = document.getElementById("compassRing");
+    let wasAligned = false;
+
+    function onOrientation(e) {
+      let heading = null;
+      if (typeof e.webkitCompassHeading === "number") heading = e.webkitCompassHeading;
+      else if (e.absolute === true && typeof e.alpha === "number" && e.alpha !== null) heading = (360 - e.alpha) % 360;
+      if (heading === null) return;
+
+      if (compassSensorTimer) { clearTimeout(compassSensorTimer); compassSensorTimer = null; }
+
+      if (smoothHeading === null) smoothHeading = heading;
+      else {
+        const delta = ((heading - smoothHeading + 540) % 360) - 180;
+        smoothHeading = (smoothHeading + delta * 0.25 + 360) % 360;
+      }
+
+      const qDeg = getQiblaInfo(cfg.lat, cfg.lng).deg;
+      compassDial.style.transform = `rotate(${-smoothHeading}deg)`;
+      const err = Math.abs(((qDeg - smoothHeading + 540) % 360) - 180);
+      const isAligned = err <= 6;
+      compassRingEl.classList.toggle("aligned", isAligned);
+      if (isAligned && !wasAligned && navigator.vibrate) navigator.vibrate(18);
+      wasAligned = isAligned;
+
+      compassStatus.textContent = isAligned
+        ? "✓ Usmjereno prema Kibli!"
+        : `Uperite vrh telefona (▲) dok se strelica ne poklopi • Sjever: ${Math.round(smoothHeading)}°`;
+    }
+
+    function stopCompass() {
+      if (!compassActive) return;
+      window.removeEventListener("deviceorientationabsolute", onOrientation);
+      window.removeEventListener("deviceorientation", onOrientation);
+      if (compassSensorTimer) { clearTimeout(compassSensorTimer); compassSensorTimer = null; }
+      compassActive = false;
+      smoothHeading = null;
+      wasAligned = false;
+      compassRingEl.classList.remove("aligned");
+      compassDial.style.transform = "rotate(0deg)";
+      document.getElementById("startCompassBtn").textContent = "Uključi živi kompas";
+      compassStatus.textContent = "Senzor je ugašen radi uštede baterije.";
+    }
+
+    document.getElementById("openQiblaBtn").addEventListener("click", () => {
+      updateQiblaStatic();
+      qiblaModal.classList.add("open");
+    });
+    document.getElementById("closeQiblaBtn").addEventListener("click", () => { stopCompass(); qiblaModal.classList.remove("open"); });
+    qiblaModal.addEventListener("click", e => { if (e.target === qiblaModal) { stopCompass(); qiblaModal.classList.remove("open"); } });
+
+    document.getElementById("startCompassBtn").addEventListener("click", async () => {
+      if (compassActive) { stopCompass(); return; }
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const perm = await DeviceOrientationEvent.requestPermission();
+          if (perm !== "granted") { compassStatus.textContent = "Dozvola za kompas odbijena."; return; }
+        } catch (err) {}
+      }
+      window.addEventListener("deviceorientationabsolute", onOrientation);
+	  window.addEventListener("deviceorientation", onOrientation); // ignorise ako nije absolute
+      compassSensorTimer = setTimeout(() => {
+        if (smoothHeading === null && compassActive) {
+          compassStatus.textContent = "Kompas senzor nije dostupan u ovom pregledniku — koristite Sunce iznad.";
+        }
+      }, 2500);
+      compassActive = true;
+      document.getElementById("startCompassBtn").textContent = "Zaustavi kompas";
+      compassStatus.textContent = "Pomjerajte telefon lagano u obliku osmice (∞) za kalibraciju...";
+    });
+
+    // Modal Tesbih
+    const tasbihModal = document.getElementById("tasbihModal");
+    const TASBIH_MODES = {
+      post: [
+        { word: "SubhanAllah", meaning: "Slavljen neka je Allah", target: 33 },
+        { word: "Alhamdulillah", meaning: "Hvala Allahu", target: 33 },
+        { word: "Allahu Ekber", meaning: "Allah je Najveći", target: 34 },
+        { word: "La ilahe illallah...", meaning: "Za upotpunjenje 100", target: 1 }
+      ],
+      istighfar: [{ word: "Estagfirullah", meaning: "Tražim oprost od Allaha", target: 100 }],
+      subhan: [{ word: "SubhanAllahi ve bihamdihi", meaning: "Slava i hvala Allahu", target: 100 }],
+      salawat: [{ word: "Allahumme salli 'ala Muhammed", meaning: "Salavat na Poslanika ﷺ", target: 10 }],
+      free: [{ word: "Slobodni zikr", meaning: "Bez ograničenja", target: 0 }]
+    };
+
+    let tState = { mode: "post", stage: 0, count: 0 };
+    try {
+      const savedT = safeGet("vaktija_tasbih_v1");
+      if (savedT) tState = { ...tState, ...JSON.parse(savedT) };
+    } catch (e) {}
+
+    function renderTasbih() {
+      const stages = TASBIH_MODES[tState.mode] || TASBIH_MODES.post;
+      const st = stages[tState.stage] || stages[0];
+      document.getElementById("tasbihCount").textContent = tState.count;
+      document.getElementById("tasbihWord").textContent = st.word;
+      document.getElementById("tasbihMeaning").textContent = st.meaning;
+      document.getElementById("tasbihTargetTxt").textContent = st.target ? `Cilj: ${st.target}` : "Cilj: ∞";
+      const pct = st.target ? Math.min(100, (tState.count / st.target) * 100) : ((tState.count % 33) / 33) * 100;
+      document.getElementById("tasbihProg").style.strokeDashoffset = 100 - pct;
+      document.querySelectorAll(".t-mode").forEach(b => b.classList.toggle("active", b.dataset.tmode === tState.mode));
+      safeSet("vaktija_tasbih_v1", JSON.stringify(tState));
+    }
+
+    document.getElementById("openTasbihBtn").addEventListener("click", () => {
+      renderTasbih();
+      tasbihModal.classList.add("open");
+    });
+    document.getElementById("closeTasbihBtn").addEventListener("click", () => tasbihModal.classList.remove("open"));
+    tasbihModal.addEventListener("click", e => { if (e.target === tasbihModal) tasbihModal.classList.remove("open"); });
+
+    document.querySelectorAll(".t-mode").forEach(btn => {
+      btn.addEventListener("click", () => {
+        tState = { mode: btn.dataset.tmode, stage: 0, count: 0 };
+        renderTasbih();
+      });
+    });
+
+    document.getElementById("tasbihTap").addEventListener("click", () => {
+      const stages = TASBIH_MODES[tState.mode] || TASBIH_MODES.post;
+      const st = stages[tState.stage] || stages[0];
+      tState.count++;
+      if (st.target > 0 && tState.count >= st.target) {
+        if (navigator.vibrate) navigator.vibrate([25, 45, 25]);
+        tState.count = 0;
+        tState.stage = (tState.stage + 1) % stages.length;
+      } else {
+        if (navigator.vibrate) navigator.vibrate(12);
+      }
+      renderTasbih();
+    });
+
+    document.getElementById("tasbihResetBtn").addEventListener("click", () => {
+      tState.stage = 0; tState.count = 0;
+      renderTasbih();
+    });
+
+    // Boje i postavke listeneri
+    document.querySelectorAll(".swatch").forEach(btn => {
+      btn.addEventListener("click", () => {
+        cfg.themeColor = btn.dataset.color;
+        if (cfg.colorDynMode === "sky") { cfg.colorDynMode = "manual"; colorDynIn.value = "manual"; }
+        applyTheme(); safeSaveCfg();
+      });
+    });
+    colorIn.addEventListener("input", () => {
+      cfg.themeColor = colorIn.value;
+      if (cfg.colorDynMode === "sky") { cfg.colorDynMode = "manual"; colorDynIn.value = "manual"; }
+      applyTheme(); safeSaveCfg();
+    });
+    colorDynIn.addEventListener("change", () => {
+      cfg.colorDynMode = colorDynIn.value;
+      lastSkyKey = "";
+      applyTheme(); safeSaveCfg();
+    });
+    amoledIn.addEventListener("change", () => { cfg.amoled = amoledIn.checked; applyTheme(); safeSaveCfg(); });
+
+    citySelect.addEventListener("change", () => {
+      const idx = Number(citySelect.value);
+      cfg.cityIndex = idx;
+      if (!CITIES[idx].custom) { cfg.lat = CITIES[idx].lat; cfg.lng = CITIES[idx].lng; }
+      syncInputs(); safeSaveCfg();
+      if (activeTab === "monthly") renderMonthly(); else renderDaily();
+    });
+
+    [fajrIn, ishaIn, asrIn, hijriIn, latIn, lngIn, sourceIn, ramIn].forEach(el => {
+      el.addEventListener("change", () => {
+        cfg.fajrAngle = parseFloat(fajrIn.value) || 14.6;
+        cfg.ishaAngle = parseFloat(ishaIn.value) || 14.6;
+        cfg.asrFactor = parseInt(asrIn.value, 10) || 1;
+        cfg.hijriAdj = parseInt(hijriIn.value, 10) || 0;
+        cfg.lat = parseFloat(latIn.value) || cfg.lat;
+        cfg.lng = parseFloat(lngIn.value) || cfg.lng;
+        cfg.calcSource = sourceIn.value;
+        cfg.ramadanMode = ramIn.value;
+        safeSaveCfg();
+        if (activeTab === "monthly") renderMonthly(); else renderDaily();
+      });
+    });
+
+    document.getElementById("prevDay").addEventListener("click", () => { dayOffset--; renderDaily(); });
+    document.getElementById("nextDay").addEventListener("click", () => { dayOffset++; renderDaily(); });
+    document.getElementById("dateText").addEventListener("click", () => { dayOffset = 0; renderDaily(); });
+
+    document.getElementById("prevMonth").addEventListener("click", () => { monthOffset--; renderMonthly(); });
+    document.getElementById("nextMonth").addEventListener("click", () => { monthOffset++; renderMonthly(); });
+    document.getElementById("monthTitle").addEventListener("click", () => { monthOffset = 0; renderMonthly(); });
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) return alert("GPS nije podržan.");
+      navigator.geolocation.getCurrentPosition(pos => {
+        cfg.lat = pos.coords.latitude; cfg.lng = pos.coords.longitude;
+        cfg.cityIndex = CITIES.length - 1; citySelect.value = cfg.cityIndex;
+        syncInputs(); safeSaveCfg();
+        if (activeTab === "monthly") renderMonthly(); else renderDaily();
+      }, () => alert("Nije moguće dohvatiti GPS lokaciju."));
+    });
+
+    function startClock() {
+      if (timerId) clearInterval(timerId);
+      updateClockAndCountdown();
+      timerId = setInterval(updateClockAndCountdown, 1000);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); }
+      else { renderDaily(); startClock(); }
+    });
+
+    renderDaily();
+    startClock();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

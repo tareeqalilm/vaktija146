@@ -1,0 +1,17 @@
+{
+  "name": "Vaktija",
+  "short_name": "Vaktija",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050d0b",
+  "theme_color": "#050d0b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "vaktija-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

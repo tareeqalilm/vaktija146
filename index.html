@@ -58,20 +58,85 @@
       position: fixed;
       inset: 0;
       z-index: 0;
+      overflow: hidden;
       pointer-events: none;
       background-color: var(--bg-base);
       background-image: var(--bg-grad);
     }
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+      transition: translate var(--ptrans, 0.6s var(--ease));
+    }
+    .bg-orb-1 {
+      top: -6%;
+      left: -12%;
+      width: 92vw;
+      height: 92vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, var(--orb-1, hsla(158, 75%, 36%, 0.52)) 0%, transparent 70%);
+      translate: calc(var(--px, 0) * 1.1px) calc(var(--sy, 0) * -0.22px + var(--py, 0) * 1.1px);
+      animation: orbDrift1 15s ease-in-out infinite alternate;
+    }
+    .bg-orb-2 {
+      bottom: -8%;
+      right: -12%;
+      width: 96vw;
+      height: 96vw;
+      max-width: 540px;
+      max-height: 540px;
+      background: radial-gradient(circle, var(--orb-2, hsla(188, 70%, 30%, 0.44)) 0%, transparent 70%);
+      translate: calc(var(--px, 0) * -1.4px) calc(var(--sy, 0) * -0.36px + var(--py, 0) * -1.2px);
+      animation: orbDrift2 19s ease-in-out infinite alternate;
+    }
+    .bg-stars {
+      position: absolute;
+      inset: -32px;
+      opacity: var(--star-op, 0.45);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='32' r='1.1' opacity='0.75'/%3E%3Ccircle cx='88' cy='18' r='0.8' opacity='0.45'/%3E%3Ccircle cx='146' cy='48' r='1.3' opacity='0.8'/%3E%3Ccircle cx='52' cy='94' r='0.9' opacity='0.55'/%3E%3Ccircle cx='118' cy='108' r='1.1' opacity='0.65'/%3E%3Ccircle cx='164' cy='142' r='0.8' opacity='0.45'/%3E%3Ccircle cx='34' cy='154' r='1.2' opacity='0.65'/%3E%3Ccircle cx='96' cy='166' r='0.8' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.45) 58%, transparent 92%);
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.45) 58%, transparent 92%);
+      translate: calc(var(--px, 0) * 0.35px) calc(var(--sy, 0) * -0.07px + var(--py, 0) * 0.35px);
+      transition: translate var(--ptrans, 0.6s var(--ease));
+      animation: starBreathe 7s ease-in-out infinite alternate;
+    }
     .bg-layer::after {
       content: "";
       position: absolute;
-      inset: 0;
-      opacity: 0.038;
+      inset: -40px;
+      opacity: 0.041;
       background-image: var(--bg-pattern, none);
-      -webkit-mask-image: radial-gradient(circle at 50% 34%, #000 16%, rgba(0, 0, 0, 0.36) 72%, transparent 100%);
-      mask-image: radial-gradient(circle at 50% 34%, #000 16%, rgba(0, 0, 0, 0.36) 72%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 34%, #000 18%, rgba(0, 0, 0, 0.42) 74%, transparent 100%);
+      mask-image: radial-gradient(circle at 50% 34%, #000 18%, rgba(0, 0, 0, 0.42) 74%, transparent 100%);
+      translate: calc(var(--px, 0) * 0.65px) calc(var(--sy, 0) * -0.13px + var(--py, 0) * 0.65px);
+      transition: translate var(--ptrans, 0.6s var(--ease));
+      animation: patDrift 21s ease-in-out infinite alternate;
+      will-change: transform;
     }
-    html.amoled .bg-layer::after { display: none; }
+    @keyframes orbDrift1 {
+      0%   { transform: translate3d(-16px, -10px, 0) scale(0.96); }
+      50%  { transform: translate3d(52px, 34px, 0) scale(1.10); }
+      100% { transform: translate3d(-24px, 56px, 0) scale(1.0); }
+    }
+    @keyframes orbDrift2 {
+      0%   { transform: translate3d(14px, 12px, 0) scale(0.98); }
+      50%  { transform: translate3d(-56px, -38px, 0) scale(1.09); }
+      100% { transform: translate3d(28px, -58px, 0) scale(0.95); }
+    }
+    @keyframes patDrift {
+      0%   { transform: translate3d(-22px, -16px, 0); }
+      100% { transform: translate3d(22px, 18px, 0); }
+    }
+    @keyframes starBreathe {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-14px, 12px, 0); opacity: calc(var(--star-op, 0.45) * 0.50); }
+    }
+    html.amoled .bg-layer::after,
+    html.amoled .bg-orb,
+    html.amoled .bg-stars { display: none; }
 
     html.amoled .bg-layer {
       background-color: #000000 !important;
@@ -1373,7 +1438,11 @@
   </style>
 </head>
 <body>
-  <div class="bg-layer"></div>
+  <div class="bg-layer">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-stars"></div>
+  </div>
 
   <div class="app">
     <div class="topbar">
@@ -2251,25 +2320,25 @@
 
       if (cfg.colorDynMode === "sky") {
         if (phase === "dawn") {
-          h = 248; sat = 75; baseL = 7;
-          orb1 = "hsla(252, 75%, 36%, 0.40)";
-          orb2 = "hsla(330, 75%, 38%, 0.28)";
+          h = 248; sat = 78; baseL = 7;
+          orb1 = "hsla(252, 82%, 44%, 0.56)";
+          orb2 = "hsla(330, 80%, 46%, 0.42)";
         } else if (phase === "sunrise") {
-          h = 28; sat = 88; baseL = 7;
-          orb1 = "hsla(24, 90%, 46%, 0.40)";
-          orb2 = "hsla(342, 82%, 44%, 0.30)";
+          h = 28; sat = 90; baseL = 7;
+          orb1 = "hsla(24, 92%, 50%, 0.56)";
+          orb2 = "hsla(342, 85%, 48%, 0.44)";
         } else if (phase === "day") {
-          h = 202; sat = 82; baseL = 8;
-          orb1 = "hsla(198, 86%, 40%, 0.38)";
-          orb2 = "hsla(218, 75%, 34%, 0.28)";
+          h = 202; sat = 84; baseL = 8;
+          orb1 = "hsla(198, 90%, 46%, 0.52)";
+          orb2 = "hsla(218, 80%, 40%, 0.42)";
         } else if (phase === "sunset") {
-          h = 14; sat = 85; baseL = 7;
-          orb1 = "hsla(16, 88%, 44%, 0.40)";
-          orb2 = "hsla(282, 65%, 34%, 0.34)";
+          h = 14; sat = 88; baseL = 7;
+          orb1 = "hsla(16, 92%, 48%, 0.56)";
+          orb2 = "hsla(282, 72%, 40%, 0.48)";
         } else {
-          h = 222; sat = 65; baseL = 5;
-          orb1 = "hsla(222, 70%, 28%, 0.36)";
-          orb2 = "hsla(175, 60%, 22%, 0.26)";
+          h = 222; sat = 72; baseL = 5;
+          orb1 = "hsla(222, 78%, 36%, 0.54)";
+          orb2 = "hsla(175, 68%, 28%, 0.40)";
         }
       } else {
         const parsed = hexToHsl(cfg.themeColor || "#34d399");
@@ -2279,11 +2348,11 @@
           const isDay = nowH >= refTimes[0].h && nowH < refTimes[4].h;
           h = (h + (isDay ? 12 : -10) + 360) % 360;
           baseL = isDay ? 8 : 5;
-          orb1 = `hsla(${h}, ${sat}%, ${isDay ? 35 : 24}%, ${isDay ? 0.40 : 0.32})`;
-          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, ${isDay ? 30 : 20}%, 0.28)`;
+          orb1 = `hsla(${h}, ${sat}%, ${isDay ? 42 : 30}%, ${isDay ? 0.54 : 0.48})`;
+          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, ${isDay ? 36 : 26}%, 0.42)`;
         } else {
-          orb1 = `hsla(${h}, ${sat}%, 30%, 0.36)`;
-          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, 24%, 0.30)`;
+          orb1 = `hsla(${h}, ${sat}%, 36%, 0.52)`;
+          orb2 = `hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, 30%, 0.42)`;
         }
       }
 
@@ -2311,9 +2380,13 @@
       root.setProperty("--bg-base", edgeHex);
       root.setProperty("--glass-solid", `hsl(${h}, ${Math.min(35, sat)}%, 9%)`);
       root.setProperty("--bg-pattern", patterns[cfg.bgPattern] || patterns.diamond);
+      root.setProperty("--orb-1", orb1);
+      root.setProperty("--orb-2", orb2);
+      root.setProperty("--star-op",
+        cfg.colorDynMode === "sky" && phase === "day" ? "0.14" : (phase === "night" || phase === "dawn" ? "0.60" : "0.30")
+      );
       root.setProperty("--bg-grad",
-        `radial-gradient(circle at 20% 28%, ${orb1}, transparent 52%),` +
-        `radial-gradient(circle at 86% 92%, ${orb2}, transparent 52%)`
+        `linear-gradient(180deg, hsla(${h}, ${Math.min(55, sat)}%, ${baseL + 5}%, 0.42) 0%, transparent 56%)`
       );
 
       document.documentElement.classList.toggle("amoled", !!cfg.amoled);
@@ -4766,6 +4839,47 @@
       if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); }
       else { renderDaily(); startClock(); }
     });
+
+    let scrollTick = false;
+    const updateParallaxScroll = (val) => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        document.documentElement.style.setProperty("--sy", Math.min(280, val));
+        scrollTick = false;
+      });
+    };
+    window.addEventListener("scroll", () => updateParallaxScroll(window.scrollY || 0), { passive: true });
+    document.querySelector(".month-table-wrap")?.addEventListener("scroll", (e) => {
+      updateParallaxScroll(e.target.scrollTop || 0);
+    }, { passive: true });
+
+    // Meki odziv slojeva pozadine na dodir/povlacenje prsta
+    let pTouchX = 0, pTouchY = 0, pActive = false;
+    document.querySelector(".app")?.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1 || document.querySelector(".modal-backdrop.open")) return;
+      pTouchX = e.touches[0].clientX;
+      pTouchY = e.touches[0].clientY;
+      pActive = true;
+      document.documentElement.style.setProperty("--ptrans", "0.1s linear");
+    }, { passive: true });
+    document.querySelector(".app")?.addEventListener("touchmove", (e) => {
+      if (!pActive || e.touches.length !== 1) return;
+      const dx = Math.max(-22, Math.min(22, (e.touches[0].clientX - pTouchX) * 0.22));
+      const dy = Math.max(-22, Math.min(22, (e.touches[0].clientY - pTouchY) * 0.22));
+      document.documentElement.style.setProperty("--px", dx.toFixed(1));
+      document.documentElement.style.setProperty("--py", dy.toFixed(1));
+    }, { passive: true });
+    const resetTouchParallax = () => {
+      if (!pActive) return;
+      pActive = false;
+      const rs = document.documentElement.style;
+      rs.setProperty("--ptrans", "0.65s cubic-bezier(0.22, 1, 0.36, 1)");
+      rs.setProperty("--px", "0");
+      rs.setProperty("--py", "0");
+    };
+    document.querySelector(".app")?.addEventListener("touchend", resetTouchParallax, { passive: true });
+    document.querySelector(".app")?.addEventListener("touchcancel", resetTouchParallax, { passive: true });
 
     renderDaily();
     startClock();

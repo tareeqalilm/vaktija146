@@ -1432,6 +1432,54 @@
       font-size: 12px;
       color: var(--muted);
     }
+
+    /* Dev Performance HUD u uglu */
+    .dev-hud {
+      position: fixed;
+      right: 10px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 160;
+      background: rgba(8, 12, 11, 0.86);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 6px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--text);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      user-select: none;
+      max-width: 245px;
+    }
+    .dev-hud.hidden { display: none; }
+    .dev-hud-line { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .dev-fps-ok { color: #34d399; font-weight: 700; }
+    .dev-fps-mid { color: #fbbf24; font-weight: 700; }
+    .dev-fps-low { color: #f87171; font-weight: 700; }
+    .dev-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2px 10px;
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .dev-grid span:nth-child(even) {
+      color: var(--text);
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dev-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: -2px 2px 6px;
+    }
   </style>
 </head>
 <body>
@@ -2125,6 +2173,18 @@
         <input type="number" step="0.0001" id="lngInput" />
       </div>
       <button type="button" class="gps-btn" id="gpsBtn">Koristi moju GPS lokaciju</button>
+
+      <div class="sec-title">Dev &amp; Performanse</div>
+      <div class="field">
+        <label for="devHudToggle">Dev monitor (FPS / GPU / Bat)</label>
+        <label class="switch">
+          <input type="checkbox" id="devHudToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="dev-note">
+        Prikazuje FPS, frame ms, GPU čip, JS memoriju i bateriju %. Dodirni okvir u donjem uglu za detalje. (mAh i °C preglednik ne izlaže.)
+      </div>
     </div>
   </div>
 
@@ -2216,6 +2276,7 @@
     </div>
   </div>
 
+  <div class="dev-hud hidden" id="devHud" title="Dodirni za detalje"></div>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -2247,7 +2308,8 @@
       calcSource: "astro",
       ramadanMode: "auto",
       bgPattern: "diamond",
-      screenMode: "standalone"
+      screenMode: "standalone",
+      devHud: false
     };
 
     function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -3211,6 +3273,7 @@
 
     function switchTab(tab) {
       activeTab = tab;
+      document.querySelector(".bg-layer")?.style.setProperty("--sy", "0");
       if (navigator.vibrate) navigator.vibrate(7);
       document.getElementById("segWrap").setAttribute("data-active", tab);
       document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -3243,6 +3306,7 @@
 	const screenIn = document.getElementById("screenMode");
     const sourceIn = document.getElementById("calcSource");
     const ramIn = document.getElementById("ramadanMode");
+    const devHudIn = document.getElementById("devHudToggle");
 
     function syncInputs() {
       fajrIn.value = cfg.fajrAngle;
@@ -3258,6 +3322,7 @@
 	  screenIn.value = cfg.screenMode || "standalone";
       sourceIn.value = cfg.calcSource;
       ramIn.value = cfg.ramadanMode;
+      devHudIn.checked = !!cfg.devHud;
     }
     syncInputs();
     applyTheme();
@@ -4833,16 +4898,17 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); }
-      else { renderDaily(); startClock(); }
+      if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); stopDevHud(true); }
+      else { renderDaily(); startClock(); if (cfg.devHud) startDevHud(); }
     });
 
+    const rootStyle = document.querySelector(".bg-layer")?.style;
     let scrollTick = false;
     const updateParallaxScroll = (val) => {
-      if (scrollTick) return;
+      if (scrollTick || !rootStyle) return;
       scrollTick = true;
       requestAnimationFrame(() => {
-        document.documentElement.style.setProperty("--sy", Math.min(280, val));
+        rootStyle.setProperty("--sy", Math.min(280, val));
         scrollTick = false;
       });
     };
@@ -4851,12 +4917,12 @@
       updateParallaxScroll(e.target.scrollTop || 0);
     }, { passive: true });
 
-    // Zero-delay 120Hz parallax na dodir (bez CSS transition kašnjenja)
+    // Zero-delay 120Hz parallax na dodir (izolovan samo na .bg-layer)
     let pTouchX = 0, pTouchY = 0, pActive = false;
     let pCurX = 0, pCurY = 0, pTargetX = 0, pTargetY = 0, pRaf = null;
-    const rootStyle = document.documentElement.style;
 
     function tickParallax() {
+      if (!rootStyle) { pRaf = null; return; }
       const k = pActive ? 0.48 : 0.16;
       pCurX += (pTargetX - pCurX) * k;
       pCurY += (pTargetY - pCurY) * k;
@@ -4895,9 +4961,151 @@
     appEl?.addEventListener("touchend", resetTouchParallax, { passive: true });
     appEl?.addEventListener("touchcancel", resetTouchParallax, { passive: true });
 
+    // === DEV PERFORMANCE HUD (FPS, GPU, Memorija, Baterija) ===
+    const devHudEl = document.getElementById("devHud");
+    let devState = {
+      active: false, expanded: false, rafId: null, timer: null,
+      frames: 0, lastSample: 0, lastFrame: 0, fps: 0, frameMs: 0,
+      jank: 0, longTasks: 0, gpu: null, bat: null, batStart: null, startTime: Date.now()
+    };
+
+    try {
+      if ("PerformanceObserver" in window && PerformanceObserver.supportedEntryTypes?.includes("longtask")) {
+        new PerformanceObserver(list => {
+          if (devState.active) devState.longTasks += list.getEntries().length;
+        }).observe({ entryTypes: ["longtask"] });
+      }
+    } catch (e) {}
+
+    function getGpuRenderer() {
+      if (devState.gpu !== null) return devState.gpu;
+      try {
+        const c = document.createElement("canvas");
+        const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+        if (!gl) { devState.gpu = "N/A"; return devState.gpu; }
+        const ext = gl.getExtension("WEBGL_debug_renderer_info");
+        const raw = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        devState.gpu = String(raw || "WebGL")
+          .replace(/^ANGLE \((?:[^,]+,\s*)?([^,)]+).*?\)$/i, "$1")
+          .replace(/\(TM\)|\(R\)/gi, "")
+          .trim();
+      } catch (e) { devState.gpu = "N/A"; }
+      return devState.gpu;
+    }
+
+    function getLsSizeKB() {
+      try {
+        let bytes = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          bytes += (k.length + (localStorage.getItem(k)?.length || 0)) * 2;
+        }
+        return (bytes / 1024).toFixed(1);
+      } catch (e) { return "--"; }
+    }
+
+    function paintDevHud() {
+      if (!devState.active) return;
+      const fpsCls = devState.fps >= 55 ? "dev-fps-ok" : (devState.fps >= 35 ? "dev-fps-mid" : "dev-fps-low");
+      const mem = performance.memory
+        ? `${(performance.memory.usedJSHeapSize / 1048576).toFixed(1)} MB`
+        : "--";
+      const batPct = devState.bat ? `${Math.round(devState.bat.level * 100)}%` : "--";
+      const batIco = devState.bat?.charging ? "⚡" : "🔋";
+
+      let html = `<div class="dev-hud-line"><span class="${fpsCls}">${devState.fps} FPS</span> • ${devState.frameMs.toFixed(1)}ms • ${mem} • ${batIco}${batPct}</div>`;
+
+      if (devState.expanded) {
+        const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} jezgri` : "--";
+        const ram = navigator.deviceMemory ? `${navigator.deviceMemory} GB` : "--";
+        const heapFull = performance.memory
+          ? `${(performance.memory.usedJSHeapSize / 1048576).toFixed(1)} / ${(performance.memory.jsHeapSizeLimit / 1048576).toFixed(0)} MB`
+          : "N/A (samo Chrome)";
+        let batDesc = "N/A";
+        if (devState.bat) {
+          const drop = devState.batStart !== null ? Math.round((devState.batStart - devState.bat.level) * 100) : 0;
+          const mins = Math.max(1, Math.round((Date.now() - devState.startTime) / 60000));
+          batDesc = `${Math.round(devState.bat.level * 100)}% (${devState.bat.charging ? "puni se" : `Δ ${drop > 0 ? "-" + drop : 0}% / ${mins}m`})`;
+        }
+        const domNodes = document.getElementsByTagName("*").length;
+        const net = navigator.connection?.effectiveType ? navigator.connection.effectiveType.toUpperCase() : "--";
+
+        html += `
+          <div class="dev-grid">
+            <span>GPU</span><span>${escapeHtml(getGpuRenderer())}</span>
+            <span>CPU / RAM</span><span>${cores} • ${ram}</span>
+            <span>JS Heap</span><span>${heapFull}</span>
+            <span>Baterija</span><span>${batDesc}</span>
+            <span>Jank / LT</span><span>${devState.jank} / ${devState.longTasks}</span>
+            <span>DOM / Keš</span><span>${domNodes} • ${getLsSizeKB()} KB • ${net}</span>
+          </div>
+        `;
+      }
+      devHudEl.innerHTML = html;
+    }
+
+    function devTick(ts) {
+      if (!devState.active) return;
+      if (devState.lastFrame) {
+        const dt = ts - devState.lastFrame;
+        if (dt > 26 && dt < 500) devState.jank++;
+      }
+      devState.lastFrame = ts;
+      devState.frames++;
+      if (!devState.lastSample) devState.lastSample = ts;
+      const elapsed = ts - devState.lastSample;
+      if (elapsed >= 500) {
+        devState.fps = Math.round((devState.frames * 1000) / elapsed);
+        devState.frameMs = elapsed / Math.max(1, devState.frames);
+        devState.frames = 0;
+        devState.lastSample = ts;
+        paintDevHud();
+      }
+      devState.rafId = requestAnimationFrame(devTick);
+    }
+
+    function startDevHud() {
+      if (devState.active) return;
+      devState.active = true;
+      devState.frames = 0;
+      devState.lastSample = 0;
+      devState.lastFrame = 0;
+      devHudEl.classList.remove("hidden");
+      if (navigator.getBattery && !devState.bat) {
+        navigator.getBattery().then(b => {
+          devState.bat = b;
+          if (devState.batStart === null) devState.batStart = b.level;
+          paintDevHud();
+        }).catch(() => {});
+      }
+      paintDevHud();
+      devState.rafId = requestAnimationFrame(devTick);
+      devState.timer = setInterval(paintDevHud, 1000);
+    }
+
+    function stopDevHud(keepVisible) {
+      devState.active = false;
+      if (devState.rafId) { cancelAnimationFrame(devState.rafId); devState.rafId = null; }
+      if (devState.timer) { clearInterval(devState.timer); devState.timer = null; }
+      if (!keepVisible) devHudEl.classList.add("hidden");
+    }
+
+    devHudEl.addEventListener("click", () => {
+      devState.expanded = !devState.expanded;
+      paintDevHud();
+    });
+    devHudIn.addEventListener("change", () => {
+      cfg.devHud = devHudIn.checked;
+      safeSaveCfg();
+      if (cfg.devHud) startDevHud();
+      else stopDevHud(false);
+    });
+
     renderDaily();
     startClock();
-	initDailyTeaser();
+    initDailyTeaser();
+    if (cfg.devHud) startDevHud();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }

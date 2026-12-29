@@ -1304,6 +1304,14 @@
           <option value="none">Čisto (bez šare)</option>
         </select>
       </div>
+	  
+	  <div class="field">
+        <label for="screenMode">Prikaz ekrana</label>
+        <select id="screenMode">
+          <option value="standalone">Prilagođen temi</option>
+          <option value="fullscreen">Puni ekran</option>
+        </select>
+      </div>
 
       <div class="field">
         <label for="amoledToggle">Samsung AMOLED (čisto crna)</label>
@@ -1487,7 +1495,8 @@
       amoled: false,
       calcSource: "astro",
       ramadanMode: "auto",
-      bgPattern: "diamond"
+      bgPattern: "diamond",
+      screenMode: "standalone"
     };
 
     function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -1509,6 +1518,17 @@
     let lastRenderedTimes = null;
     let currentHijriMonth = 0;
     let lastSkyKey = "";
+	
+	function hslToHex(h, s, l) {
+      s /= 100; l /= 100;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => {
+        const k = (n + h / 30) % 12;
+        const col = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * col).toString(16).padStart(2, "0");
+      };
+      return `#${f(0)}${f(8)}${f(4)}`;
+    }
 
     function hexToHsl(hex) {
       const r = parseInt(hex.slice(1, 3), 16) / 255;
@@ -1597,17 +1617,18 @@
       };
 
       root.setProperty("--glass", `hsla(${h}, 28%, ${baseL + 4}%, 0.56)`);
-      root.setProperty("--bg-base", `hsl(${h}, ${Math.min(45, sat)}%, ${baseL}%)`);
+      const edgeHex = cfg.amoled ? "#000000" : hslToHex(h, Math.min(45, sat), baseL);
+      root.setProperty("--bg-base", edgeHex);
       root.setProperty("--glass-solid", `hsl(${h}, ${Math.min(35, sat)}%, 9%)`);
       root.setProperty("--bg-pattern", patterns[cfg.bgPattern] || patterns.diamond);
       root.setProperty("--bg-grad",
-        `radial-gradient(circle at 18% 22%, ${orb1}, transparent 52%),` +
+        `radial-gradient(circle at 20% 28%, ${orb1}, transparent 52%),` +
         `radial-gradient(circle at 86% 92%, ${orb2}, transparent 52%)`
       );
 
       document.documentElement.classList.toggle("amoled", !!cfg.amoled);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute("content", cfg.amoled ? "#000000" : `hsl(${h}, 42%, ${baseL}%)`);
+      if (metaTheme) metaTheme.setAttribute("content", edgeHex);
 
       document.querySelectorAll(".swatch").forEach(btn => {
         btn.classList.toggle("active", cfg.colorDynMode !== "sky" && btn.dataset.color.toLowerCase() === cfg.themeColor.toLowerCase());
@@ -2246,6 +2267,7 @@
     const colorIn = document.getElementById("customColorInput");
     const colorDynIn = document.getElementById("colorDynMode");
 	const bgPatIn = document.getElementById("bgPattern");
+	const screenIn = document.getElementById("screenMode");
     const sourceIn = document.getElementById("calcSource");
     const ramIn = document.getElementById("ramadanMode");
 
@@ -2260,6 +2282,7 @@
       colorIn.value = cfg.themeColor;
       colorDynIn.value = cfg.colorDynMode;
 	  bgPatIn.value = cfg.bgPattern || "diamond";
+	  screenIn.value = cfg.screenMode || "standalone";
       sourceIn.value = cfg.calcSource;
       ramIn.value = cfg.ramadanMode;
     }
@@ -2539,6 +2562,28 @@
       applyTheme(); safeSaveCfg();
     });
 	bgPatIn.addEventListener("change", () => { cfg.bgPattern = bgPatIn.value; applyTheme(); safeSaveCfg(); });
+	function applyScreenMode() {
+      try {
+        if (cfg.screenMode === "fullscreen") {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+          }
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    screenIn.addEventListener("change", () => {
+      cfg.screenMode = screenIn.value;
+      safeSaveCfg();
+      applyScreenMode();
+    });
+
+    // Chrome sigurnosno trazi prvi dodir nakon paljenja da bi usao u Puni ekran
+    document.addEventListener("pointerdown", () => {
+      if (cfg.screenMode === "fullscreen" && !document.fullscreenElement) applyScreenMode();
+    }, { passive: true });
     amoledIn.addEventListener("change", () => { cfg.amoled = amoledIn.checked; applyTheme(); safeSaveCfg(); });
 
     citySelect.addEventListener("change", () => {

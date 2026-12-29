@@ -939,6 +939,8 @@
       justify-content: center;
       opacity: 0;
       pointer-events: none;
+      overscroll-behavior: contain;
+      touch-action: none;
       transition: opacity 0.22s var(--ease);
     }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
@@ -947,6 +949,8 @@
       max-width: 480px;
       max-height: 86vh;
       overflow-y: auto;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
       background: var(--glass-solid);
       border: 1px solid var(--border);
       border-top-color: var(--border-top);
@@ -3876,6 +3880,93 @@
       updateClockAndCountdown();
       timerId = setInterval(updateClockAndCountdown, 1000);
     }
+    // Swipe-to-dismiss za sve popup kartice (.modal-backdrop)
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      const sheet = backdrop.querySelector(".sheet");
+      if (!sheet) return;
+
+      let startY = 0, startX = 0, startTime = 0;
+      let startScrollTop = 0, fromTopZone = false;
+      let mode = null; // null | "drag" | "scroll"
+      let lastDy = 0;
+
+      sheet.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        if (e.target.closest("input, select, textarea")) {
+          mode = "scroll";
+          return;
+        }
+        const t = e.touches[0];
+        const rect = sheet.getBoundingClientRect();
+        startY = t.clientY;
+        startX = t.clientX;
+        startTime = Date.now();
+        startScrollTop = sheet.scrollTop;
+        fromTopZone = !!e.target.closest(".sheet-handle, .sheet-head") || (t.clientY - rect.top <= 58);
+        mode = null;
+        lastDy = 0;
+      }, { passive: true });
+
+      sheet.addEventListener("touchmove", (e) => {
+        if (e.touches.length !== 1 || mode === "scroll") return;
+        const t = e.touches[0];
+        const dy = t.clientY - startY;
+        const dx = t.clientX - startX;
+
+        if (mode === null) {
+          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+            mode = "scroll";
+            return;
+          }
+          if (dy < -5) {
+            mode = "scroll";
+            return;
+          }
+          if (dy > 6) {
+            if (fromTopZone || startScrollTop <= 0) {
+              mode = "drag";
+              sheet.style.transition = "none";
+            } else {
+              mode = "scroll";
+              return;
+            }
+          }
+        }
+
+        if (mode === "drag") {
+          if (e.cancelable) e.preventDefault();
+          lastDy = Math.max(0, dy);
+          sheet.style.transform = `translateY(${lastDy}px)`;
+          const h = sheet.offsetHeight || 320;
+          const fade = Math.max(0.15, 1 - (lastDy / h) * 0.85);
+          backdrop.style.background = `rgba(0, 0, 0, ${(0.62 * fade).toFixed(3)})`;
+        }
+      }, { passive: false });
+
+      function endDrag() {
+        if (mode !== "drag") { mode = null; return; }
+        const dt = Math.max(1, Date.now() - startTime);
+        const velocity = lastDy / dt;
+        const h = sheet.offsetHeight || 320;
+        const shouldClose = lastDy > Math.min(110, h * 0.28) || (lastDy > 30 && velocity > 0.45);
+
+        sheet.style.transition = "";
+        backdrop.style.background = "";
+        void sheet.offsetHeight;
+
+        if (shouldClose) {
+          if (backdrop.id === "qiblaModal") stopCompass();
+          backdrop.classList.remove("open");
+        }
+        sheet.style.transform = "";
+        mode = null;
+        lastDy = 0;
+      }
+
+      sheet.addEventListener("touchend", endDrag, { passive: true });
+      sheet.addEventListener("touchcancel", endDrag, { passive: true });
+    });
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); }
       else { renderDaily(); startClock(); }

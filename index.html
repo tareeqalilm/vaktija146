@@ -2782,17 +2782,27 @@
 
     function getCachedIzbihDay(cityId, dateObj) {
       if (cityId === null) return null;
-      const key = `vaktija_iz_${cityId}_${dateObj.getFullYear()}_${dateObj.getMonth() + 1}_${dateObj.getDate()}`;
-      const raw = safeGet(key);
-      if (!raw) return null;
-      try { return parseVakatHours(JSON.parse(raw)); } catch (e) { return null; }
+      const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
+      const raw = safeGet(`vaktija_iz_${cityId}_${y}_${m}_${d}`);
+      if (raw) { try { return parseVakatHours(JSON.parse(raw)); } catch (e) {} }
+      const mRaw = safeGet(`vaktija_iz_m_${cityId}_${y}_${m}`);
+      if (mRaw) {
+        try {
+          const mArr = JSON.parse(mRaw);
+          if (Array.isArray(mArr) && Array.isArray(mArr[d - 1]) && mArr[d - 1].length >= 6) {
+            return parseVakatHours(mArr[d - 1]);
+          }
+        } catch (e) {}
+      }
+      return null;
     }
 
     async function fetchIzbihDay(cityId, dateObj) {
       if (cityId === null) return null;
+      const cached = getCachedIzbihDay(cityId, dateObj);
+      if (cached) return cached;
       const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
       const key = `vaktija_iz_${cityId}_${y}_${m}_${d}`;
-      if (safeGet(key)) return getCachedIzbihDay(cityId, dateObj);
       try {
         const res = await fetch(`https://api.vaktija.ba/vaktija/v1/${cityId}/${y}/${m}/${d}`);
         if (!res.ok) return null;

@@ -2429,9 +2429,17 @@
       if (compassActive) { stopCompass(); return; }
       if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
         try {
-          const perm = await DeviceOrientationEvent.requestPermission();
-          if (perm !== "granted") { compassStatus.textContent = "Dozvola za kompas odbijena."; return; }
-        } catch (err) {}
+          let perm;
+          try { perm = await DeviceOrientationEvent.requestPermission(true); }
+          catch (_) { perm = await DeviceOrientationEvent.requestPermission(); }
+          if (perm !== "granted") {
+            compassStatus.textContent = "Dozvola odbijena. U Chrome-u otvorite Vaš GitHub link -> ikonica pored adrese -> Dozvole -> Senzori pokreta -> Dozvoli.";
+            return;
+          }
+        } catch (err) {
+          compassStatus.textContent = "Senzori pokreta su blokirani u postavkama preglednika.";
+          return;
+        }
       }
       window.addEventListener("deviceorientationabsolute", onOrientation);
 	  window.addEventListener("deviceorientation", onOrientation); // ignorise ako nije absolute

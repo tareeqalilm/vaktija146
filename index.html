@@ -1220,6 +1220,82 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .usul-pill.bento-wide {
+      grid-column: 1 / -1;
+      padding: 15px 74px 15px 15px;
+    }
+    .usul-pill.bento-wide .card-ico {
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%) rotate(-6deg);
+    }
+    .usul-pill.bento-wide:active .card-ico {
+      transform: translateY(-50%) rotate(0deg) scale(1.06);
+    }
+
+    .bento-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .bento-stat {
+      --bh: var(--h);
+      position: relative;
+      overflow: hidden;
+      padding: 12px 13px;
+      border-radius: 20px;
+      background: radial-gradient(ellipse 90% 80% at 88% 12%, hsla(var(--bh), 85%, 56%, 0.22), transparent 66%),
+                  linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, var(--glass) 80%);
+      border: 1px solid hsla(var(--bh), 70%, 64%, 0.26);
+      border-top-color: hsla(var(--bh), 85%, 80%, 0.40);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .bento-stat.ram { --bh: calc(var(--h) + 32); }
+    html.ui-light .bento-stat {
+      background: radial-gradient(ellipse 90% 80% at 88% 12%, hsla(var(--bh), 78%, 56%, 0.18), transparent 66%),
+                  rgba(255, 255, 255, 0.84);
+      border-color: hsla(var(--bh), 58%, 42%, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .bs-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .bs-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.1px;
+    }
+    .bento-stat .r-badge {
+      min-width: 0;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      border-radius: 999px;
+    }
+    .bs-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-strong);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bs-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .k-src {
       display: flex;
       justify-content: space-between;
@@ -1563,20 +1639,32 @@
     }
     .gps-btn:active { transform: scale(0.97); }
 
-    /* Ramazan traka */
-    .ramadan-bar {
-      display: none;
-      width: 100%;
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px dashed rgba(255,255,255,0.12);
-      justify-content: space-around;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
+    /* Ramazan mod (integrisano bez dodatnih kartica) */
+    .hero.ramadan-on {
+      background: radial-gradient(ellipse 85% 75% at 50% 0%, rgba(251, 191, 36, 0.15), transparent 72%),
+                  linear-gradient(180deg, var(--accent-soft) 0%, var(--glass) 84%);
+      border-color: rgba(251, 191, 36, 0.22);
+      border-top-color: rgba(253, 230, 138, 0.35);
     }
-    .ramadan-bar.show { display: flex; }
-    .ramadan-bar strong { color: var(--accent-light); font-variant-numeric: tabular-nums; }
+    html.ui-light .hero.ramadan-on {
+      background: radial-gradient(ellipse 85% 75% at 50% 0%, rgba(217, 119, 6, 0.12), transparent 72%),
+                  linear-gradient(180deg, var(--accent-soft) 0%, var(--glass) 84%);
+      border-color: rgba(180, 83, 9, 0.20);
+      border-top-color: rgba(255, 255, 255, 0.96);
+    }
+    .ram-tag {
+      display: inline-block;
+      margin-left: 7px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.10);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      vertical-align: middle;
+    }
 
     /* Kibla kompas + Sunce */
     .qibla-box {
@@ -1820,11 +1908,6 @@
       <div class="glass hero" id="heroCard">
         <div class="clock" id="clock">--:--:--</div>
         <div id="statusPills"></div>
-        <div class="ramadan-bar" id="ramadanBar">
-          <div>Sehur: <strong id="ramSehur">--:--</strong></div>
-          <div>Iftar: <strong id="ramIftar">--:--</strong></div>
-          <div>Post: <strong id="ramDur">--h --m</strong></div>
-        </div>
         <div class="hero-split">
           <div class="st-col">
             <div class="st-lbl" id="curLabel">U toku</div>
@@ -2060,23 +2143,33 @@
 
       <!-- SUB-TAB 2: NAMAZ I ABDEST (PO SUNNETU I SELEFU) -->
       <div id="gsubNamaz" class="gsub hidden">
-        <div class="sec-head" style="margin-top:2px;">Osnove po Kur'anu, Sunnetu i Selefu</div>
+        <div class="sec-head" style="margin-top:4px;"><span>Temelji namaza</span><span class="sec-meta">Sifetus-salah</span></div>
+        <div class="usul-strip">
+          <div class="glass usul-pill acc-card" data-salah="wudu">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Abdest po Sunnetu</div><div class="usul-sub">1× farz • 3× sunnet</div></div>
+          </div>
+          <div class="glass usul-pill acc-card" data-salah="prayer">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11c0-4 3.5-7 8-9 4.5 2 8 5 8 9v9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Kako se klanja</div><div class="usul-sub">Korak po korak • 2/3/4</div></div>
+          </div>
+          <div class="glass usul-pill acc-card" data-salah="pillars">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Ruknovi i vadžibi</div><div class="usul-sub">14 ruknova • 8 vadžiba</div></div>
+          </div>
+          <div class="glass usul-pill acc-card" data-salah="recitation">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Šta se uči</div><div class="usul-sub">Arapski &amp; izvori</div></div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span>Propisi i ispravke</span><span class="sec-meta">5 tema</span></div>
         <div class="acc-list">
           <div class="glass acc-card salah-card" data-salah="conditions">
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
                 <div><div class="acc-title">Uslovi namaza (9)</div><div class="acc-sub">Šurutus-salah • Prije početka</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="wudu">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
-                <div><div class="acc-title">Abdest po Sunnetu</div><div class="acc-sub">1× obavezno • 3× sunnet • Dova</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -2092,31 +2185,11 @@
             </div>
           </div>
 
-          <div class="glass acc-card salah-card" data-salah="prayer">
+          <div class="glass acc-card salah-card" data-salah="purif">
             <div class="acc-top">
               <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11c0-4 3.5-7 8-9 4.5 2 8 5 8 9v9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg></span>
-                <div><div class="acc-title">Kako se klanja namaz</div><div class="acc-sub">Korak po korak • 2, 3 ili 4 rekata</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="pillars">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-                <div><div class="acc-title">Ruknovi i vadžibi (14 + 8)</div><div class="acc-sub">Pregledno numerisana lista</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="recitation">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-                <div><div class="acc-title">Šta se uči u namazu</div><div class="acc-sub">Arapski, transkripcija i izvori</div></div>
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span>
+                <div><div class="acc-title">Gusul, Tejemmum i Mesh</div><div class="acc-sub">Čistoća i potiranje čarapa (24h/72h)</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -2143,48 +2216,24 @@
           </div>
         </div>
 
-        <div class="sec-head">Dopuna i praksa</div>
+        <div class="sec-head"><span>Zikrovi po Sunnetu</span><span class="sec-meta">Sa brojačima</span></div>
+        <div class="usul-strip">
+          <div class="glass usul-pill bento-wide acc-card" data-salah="adhkar_daily">
+            <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M16 17a4 4 0 1 0-8 0"/><line x1="4" y1="20" x2="20" y2="20"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Jutarnji i večernji zikr</div><div class="usul-sub">El-Ezkār es-Sabāh vel-Mesā' • Sahih</div></div>
+          </div>
+          <div class="glass usul-pill acc-card" data-salah="adhkar">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/><path d="M12 16v4.5"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Poslije namaza</div><div class="usul-sub">33•33•33 + dove</div></div>
+          </div>
+          <div class="glass usul-pill acc-card" data-salah="adhkar_sleep">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Pred spavanje</div><div class="usul-sub">Zaštita &amp; buđenje</div></div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span>Posebne prilike</span><span class="sec-meta">Put &amp; Dženaza</span></div>
         <div class="acc-list">
-          <div class="glass acc-card salah-card" data-salah="adhkar_daily">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M16 17a4 4 0 1 0-8 0"/><line x1="4" y1="20" x2="20" y2="20"/></svg></span>
-                <div><div class="acc-title">Jutarnji i večernji zikr</div><div class="acc-sub">El-Ezkār es-Sabāh vel-Mesā' • Sahih</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="adhkar">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/><path d="M12 16v4.5"/></svg></span>
-                <div><div class="acc-title">Zikrovi poslije namaza</div><div class="acc-sub">Arapski, brojači i redoslijed po Sunnetu</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="adhkar_sleep">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-                <div><div class="acc-title">Zikr pred spavanje i buđenje</div><div class="acc-sub">Zaštita noći, tesbih i dove (Buhari/Muslim)</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="purif">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span>
-                <div><div class="acc-title">Gusul, Tejemmum i Mesh</div><div class="acc-sub">Čistoća i potiranje čarapa (24h/72h)</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
           <div class="glass acc-card salah-card" data-salah="travel">
             <div class="acc-top">
               <div class="acc-left">
@@ -2209,8 +2258,26 @@
 
       <!-- SUB-TAB 3: SUNNET POST -->
       <div id="gsubPost" class="gsub hidden">
-        <div class="sheet-note" id="postNextSummary" style="margin-bottom:10px;">Računanje rasporeda posta...</div>
-        <div class="sec-head" style="margin-top:2px;">Raspored dobrovoljnog posta</div>
+        <div class="bento-stats" id="postNextSummary">
+          <div class="bento-stat" id="postCardNext">
+            <div class="bs-top">
+              <span class="bs-eyebrow">Sljedeći post</span>
+              <span class="r-badge b-tahajjud" id="postHeroEta">--</span>
+            </div>
+            <div class="bs-val" id="postHeroName">--</div>
+            <div class="bs-sub" id="postHeroDate">Računanje...</div>
+          </div>
+          <div class="bento-stat ram" id="postCardRam">
+            <div class="bs-top">
+              <span class="bs-eyebrow">Ramazan</span>
+              <span class="r-badge b-extra" id="postRamEta">--</span>
+            </div>
+            <div class="bs-val" id="postRamVal">--</div>
+            <div class="bs-sub" id="postRamSub">--</div>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top:4px;"><span>Raspored sunnet posta</span><span class="sec-meta">Godišnji</span></div>
         <div class="acc-list">
           <div class="glass acc-card">
             <div class="acc-top">
@@ -2278,60 +2345,30 @@
           </div>
         </div>
 
-        <div class="sec-head">Vodič za Ramazan (Prije • Tokom • Poslije)</div>
-        <div class="acc-list">
-          <div class="glass acc-card salah-card" data-salah="ram_before">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-                <div><div class="acc-title">Prije Ramazana i priprema</div><div class="acc-sub">Ša'ban, Dan sumnje, kaza i zablude (40 dana)</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
+        <div class="sec-head"><span>Vodič za Ramazan</span><span class="sec-meta">Prije • Tokom • Poslije</span></div>
+        <div class="usul-strip">
+          <div class="glass usul-pill acc-card" data-salah="ram_before">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Prije Ramazana</div><div class="usul-sub">Ša'ban • Kaza • Zablude</div></div>
           </div>
-
-          <div class="glass acc-card salah-card" data-salah="ram_during">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M4.9 4.9l2.8 2.8M2 12h4M19.1 4.9l-2.8 2.8M22 12h-4"/><circle cx="12" cy="14" r="4"/></svg></span>
-                <div><div class="acc-title">Tokom Ramazana: Sunneti i propisi</div><div class="acc-sub">Sehur, tačna dova iftara, šta (ne) kvari post</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
+          <div class="glass usul-pill acc-card" data-salah="ram_during">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M4.9 4.9l2.8 2.8M2 12h4M19.1 4.9l-2.8 2.8M22 12h-4"/><circle cx="12" cy="14" r="4"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Tokom Ramazana</div><div class="usul-sub">Sehur • Iftar • Propisi</div></div>
           </div>
-
-          <div class="glass acc-card salah-card" data-salah="ram_last10">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                <div><div class="acc-title">Zadnjih 10 noći, Kadr i Zekatul-fitr</div><div class="acc-sub">Neparne noći, dova, i'tikaf i davanje sadekatul-fitra</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
+          <div class="glass usul-pill acc-card" data-salah="ram_last10">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Zadnjih 10 noći</div><div class="usul-sub">Kadr • I'tikaf • Fitr</div></div>
           </div>
-
-          <div class="glass acc-card salah-card" data-salah="ram_after">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                <div><div class="acc-title">Poslije Ramazana: Bajram i Ševval</div><div class="acc-sub">Adabi Bajrama, prvo kaza pa 6 dana Ševvala</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
+          <div class="glass usul-pill acc-card" data-salah="ram_after">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Bajram i Ševval</div><div class="usul-sub">Adabi • Kaza pa 6 dana</div></div>
           </div>
-
-          <div class="glass acc-card salah-card" data-salah="ram_excuses">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
-                <div><div class="acc-title">Olakšice, fidja i kefaret</div><div class="acc-sub">Putnik, bolest, trudnica, hajz i teški prijestup</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
+          <div class="glass usul-pill bento-wide acc-card" data-salah="ram_excuses">
+            <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Olakšice, fidja i kefaret</div><div class="usul-sub">Putnik, bolest, trudnica, hajz i teški prijestup</div></div>
           </div>
         </div>
       </div>
-
     </div>
 
     <!-- 4. ZNANJE (AKIDA, USUL, MENHEDŽ I ADILLAH) -->
@@ -3272,13 +3309,19 @@
       lastRenderedNextIdx = nextIdx;
       lastRenderedOngoingIdx = ongoing.idx;
 
+      const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
+      document.getElementById("heroCard").classList.toggle("ramadan-on", isRamadan);
+
       document.getElementById("prayerList").innerHTML = times.map((t, idx) => {
         const isNext = idx === nextIdx;
         const isOngoing = idx === ongoing.idx;
         const isPast = dayOffset === 0 && !isOngoing && (nextIdx === -1 || idx < nextIdx);
+        const ramTag = isRamadan
+          ? (t.key === "fajr" ? '<span class="ram-tag">Sehur</span>' : (t.key === "maghrib" ? '<span class="ram-tag">Iftar</span>' : ''))
+          : '';
         return `
           <div class="row ${isNext ? "active" : ""} ${isOngoing ? "ongoing" : ""} ${isPast ? "past" : ""}">
-            <div class="row-name">${t.name}${isOngoing ? '<span class="cur-chip" id="curRowRem"></span>' : ''}</div>
+            <div class="row-name">${t.name}${ramTag}${isOngoing ? '<span class="cur-chip" id="curRowRem"></span>' : ''}</div>
             <div class="row-time">${formatHM(t.h)}</div>
             ${isOngoing ? '<div class="row-prog-track"><div class="row-prog-fill" id="curProgFill"></div></div>' : ''}
           </div>
@@ -3304,8 +3347,18 @@
       }
       const nightMins = Math.max(0, Math.round(((24 - refMagH) + tomFajrH) * 60));
       const fmtDurHM = m => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
+      let ramPostPrefix = "";
+      if (isRamadan) {
+        let rTimes = times;
+        if (dayOffset === 0 && nowH >= times[4].h) {
+          const rTom = new Date(target); rTom.setDate(rTom.getDate() + 1);
+          rTimes = computeTimesSync(rTom).list;
+        }
+        const fMin = Math.max(0, Math.round((rTimes[4].h - rTimes[0].h) * 60));
+        ramPostPrefix = `Post: <strong>${fmtDurHM(fMin)}</strong> • `;
+      }
       document.getElementById("dayNightDur").innerHTML =
-        `Obdanica: <strong>${fmtDurHM(dayMins)}</strong> • Noć: <strong>${fmtDurHM(nightMins)}</strong>`;
+        `${ramPostPrefix}Obdanica: <strong>${fmtDurHM(dayMins)}</strong> • Noć: <strong>${fmtDurHM(nightMins)}</strong>`;
 
       // Današnji termini zabrane nafile u Vodiču
       const sunH = times[1].h, dhuhrH = times[2].h, magH = times[4].h;
@@ -3317,15 +3370,7 @@
         `2. <strong>Zeval (zenit):</strong> ${formatHM(dhuhrH - 10/60)} – ${formatHM(dhuhrH)} (neposredno pred podne)<br>` +
         `3. <strong>Zalazak sunca:</strong> ${formatHM(magH - 0.25)} – ${formatHM(magH)} (neposredno pred akšam)`;
 
-      const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
-      const ramBar = document.getElementById("ramadanBar");
-      ramBar.classList.toggle("show", isRamadan);
-      if (isRamadan) {
-        document.getElementById("ramSehur").textContent = formatHM(times[0].h);
-        document.getElementById("ramIftar").textContent = formatHM(times[4].h);
-        const fastMin = Math.round((times[4].h - times[0].h) * 60);
-        document.getElementById("ramDur").textContent = `${Math.floor(fastMin / 60)}h ${fastMin % 60}m`;
-      }
+      window._ramAdjCache = null;
 
       const hb = document.getElementById("hijriBadge");
       if (hb.dataset.hijri) {
@@ -3548,13 +3593,22 @@
       ].filter(Boolean).sort((a, b) => a.i - b.i);
 
       const nextF = candidates[0];
-      const nextStr = nextF
-        ? `<strong>Sljedeći sunnet post:</strong> ${nextF.name} (${nextF.i === 0 ? "danas" : nextF.i === 1 ? "sutra" : `za ${nextF.i} dana`}, ${fmtD(nextF.dt)})`
-        : "";
-      const ramStr = th.month === 9
-        ? `<strong>Ramazan je u toku</strong> (${th.day}. dan)`
-        : (data.ramadan ? `<strong>Do Ramazana:</strong> ${data.ramadan.i} ${data.ramadan.i === 1 ? "dan" : "dana"} (${fmtFull(data.ramadan.dt)})` : "");
-      document.getElementById("postNextSummary").innerHTML = [nextStr, ramStr].filter(Boolean).join("<br>");
+      if (nextF) {
+        setEta("postHeroEta", nextF.i);
+        document.getElementById("postHeroName").textContent = nextF.name;
+        document.getElementById("postHeroDate").textContent = `${fmtD(nextF.dt)} • Sunnet post`;
+      }
+      const ramEta = document.getElementById("postRamEta");
+      if (th.month === 9) {
+        ramEta.className = "r-badge b-muakkadah";
+        ramEta.textContent = "U toku!";
+        document.getElementById("postRamVal").textContent = `${th.day}. dan`;
+        document.getElementById("postRamSub").textContent = `${th.year}. h.g. • Mubarek`;
+      } else if (data.ramadan) {
+        setEta("postRamEta", data.ramadan.i);
+        document.getElementById("postRamVal").textContent = fmtFull(data.ramadan.dt);
+        document.getElementById("postRamSub").textContent = `${th.day}. ${HIJRI_MONTHS[th.month - 1]} ${th.year}.`;
+      }
     }
 
     function getSunnahFastPill(now, nowH, magH) {
@@ -3631,8 +3685,12 @@
         diffSec = (24 * 3600 - nowSec) + Math.round(fixHour(next.h) * 3600);
       }
 
+      const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
       const isSabahExpiring = next.key === "sunrise" && diffSec <= 1500;
-      const lbl = isSabahExpiring ? "Sabah ističe" : `Sljedeći • ${next.name}`;
+      const nextDisplayName = isRamadan
+        ? (next.key === "fajr" ? "Sehur" : (next.key === "maghrib" ? "Iftar" : next.name))
+        : next.name;
+      const lbl = isSabahExpiring ? "Sabah ističe" : `Sljedeći • ${nextDisplayName}`;
       if (lastNextName !== lbl) {
         lastNextName = lbl;
         nextLabelEl.textContent = lbl;
@@ -3736,24 +3794,43 @@
         }
 
         const fastPill = getSunnahFastPill(now, nowH, mH);
-        if (fastPill) pills.push(fastPill);
-      }
+        if (fastPill && !isRamadan) pills.push(fastPill);
 
-      const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
-      if (isRamadan && dayOffset === 0) {
-        const fajrSec = Math.round(fixHour(todayTimes[0].h) * 3600);
-        const magSec = Math.round(fixHour(todayTimes[4].h) * 3600);
-        let rLabel = "", rDiff = 0;
-        if (nowSec >= fajrSec && nowSec < magSec) {
-          rLabel = "Do iftara"; rDiff = magSec - nowSec;
-        } else {
-          rLabel = "Do sehura";
-          rDiff = nowSec < fajrSec ? (fajrSec - nowSec) : ((24 * 3600 - nowSec) + fajrSec);
+        if (isRamadan) {
+          const fajrSec = Math.round(fixHour(todayTimes[0].h) * 3600);
+          const magSec = Math.round(fixHour(todayTimes[4].h) * 3600);
+          const cacheKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${cfg.cityIndex}-${cfg.calcSource}-${cfg.fajrAngle}-${cfg.hijriAdj}`;
+          if (!window._ramAdjCache || window._ramAdjCache.key !== cacheKey) {
+            const tom = new Date(now); tom.setDate(tom.getDate() + 1);
+            const tomList = computeTimesSync(tom).list;
+            const hNow = getHijriInfo(now, cfg.hijriAdj);
+            window._ramAdjCache = {
+              key: cacheKey,
+              tomFajrSec: Math.round(fixHour(tomList[0].h) * 3600),
+              tomFastMin: Math.round((tomList[4].h - tomList[0].h) * 60),
+              dayBadge: hNow.month === 9 ? `${hNow.day}. Ramazan` : "Ramazan"
+            };
+          }
+
+          if (nowSec >= fajrSec && nowSec < magSec && next.key !== "maghrib") {
+            const rDiff = magSec - nowSec;
+            const rh = String(Math.floor(rDiff / 3600)).padStart(2, "0");
+            const rm = String(Math.floor((rDiff % 3600) / 60)).padStart(2, "0");
+            const rs = String(rDiff % 60).padStart(2, "0");
+            pills.push(`<div class="status-pill gold">Iftar za ${rh}:${rm}:${rs}</div>`);
+          } else if (nowSec >= magSec && next.key === "isha") {
+            const rDiff = (86400 - nowSec) + window._ramAdjCache.tomFajrSec;
+            const rh = String(Math.floor(rDiff / 3600)).padStart(2, "0");
+            const rm = String(Math.floor((rDiff % 3600) / 60)).padStart(2, "0");
+            const rs = String(rDiff % 60).padStart(2, "0");
+            pills.push(`<div class="status-pill gold">Sehur za ${rh}:${rm}:${rs}</div>`);
+          } else {
+            const fMin = nowSec >= magSec
+              ? window._ramAdjCache.tomFastMin
+              : Math.round((todayTimes[4].h - todayTimes[0].h) * 60);
+            pills.push(`<div class="status-pill gold">${window._ramAdjCache.dayBadge} • Post ${Math.floor(fMin / 60)}h ${fMin % 60}m</div>`);
+          }
         }
-        const rh = String(Math.floor(rDiff / 3600)).padStart(2, "0");
-        const rm = String(Math.floor((rDiff % 3600) / 60)).padStart(2, "0");
-        const rs = String(rDiff % 60).padStart(2, "0");
-        pills.push(`<div class="status-pill gold">${rLabel}: ${rh}:${rm}:${rs}</div>`);
       }
 
       const pillsHtml = pills.join("");

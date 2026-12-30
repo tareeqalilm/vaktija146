@@ -124,7 +124,7 @@
     html.ui-light .field,
     html.ui-light .s-step,
     html.ui-light .num-row,
-    html.ui-light .guide-sheet-text { background: var(--surface-sub); border-color: var(--line); }
+    html.ui-light .guide-sheet-text.plain { background: var(--surface-sub); border-color: var(--line); }
     html.ui-light .b-fard, html.ui-light .t-rukn, html.ui-light .num-idx.rukn { color: #b91c1c; }
     html.ui-light .b-muakkadah, html.ui-light .t-sunnah, html.ui-light .adhkar-count-btn.done { color: #047857; }
     html.ui-light .b-extra, html.ui-light .t-wajib, html.ui-light .num-idx.wajib { color: #b45309; }
@@ -793,35 +793,44 @@
 
     .sec-head {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 15px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--accent-light);
-      margin: 16px 2px 9px;
+      letter-spacing: -0.2px;
+      color: var(--text);
+      opacity: 0.94;
+      margin: 20px 8px 9px;
       line-height: 1.25;
     }
-    .sec-head::before {
-      content: "";
-      width: 3px;
-      height: 11px;
-      border-radius: 99px;
-      background: var(--accent);
+    .sec-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
       flex-shrink: 0;
     }
-    .sec-head::after {
-      content: "";
-      flex: 1;
-      min-width: 16px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent-border), transparent 92%);
-      opacity: 0.65;
-    }
 
-    .acc-list { display: flex; flex-direction: column; gap: 8px; }
+    .acc-list {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 5px;
+      border-radius: 22px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    html.ui-light .acc-list {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
     .acc-card {
+      min-width: 0;
       border-radius: 18px;
       padding: 12px 14px;
       cursor: pointer;
@@ -829,15 +838,39 @@
       content-visibility: auto;
       contain-intrinsic-size: 62px;
     }
+    .acc-list .acc-card {
+      width: 100%;
+      min-width: 0;
+      position: relative;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 17px;
+      padding: 11px 11px;
+      transition: background 0.14s ease, transform 0.12s var(--ease);
+    }
+    .acc-list .acc-card::after {
+      content: "";
+      position: absolute;
+      left: 59px;
+      right: 12px;
+      bottom: -1px;
+      height: 1px;
+      background: var(--line);
+      pointer-events: none;
+    }
+    .acc-list .acc-card:last-child::after { display: none; }
+    .acc-list .acc-card:active { background: var(--surface-sub); transform: scale(0.988); }
     .acc-card.open { border-color: var(--accent-border); }
     .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .acc-title { font-size: 14px; font-weight: 700; }
+    .acc-title { font-size: 14px; font-weight: 600; }
     .acc-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .acc-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .acc-chev { display: flex; color: var(--muted); transform: rotate(-90deg); }
     .acc-card:active { transform: scale(0.986); transition: transform 0.12s var(--ease); }
     .acc-body { display: none; }
-    .acc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .acc-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .acc-left > div { min-width: 0; }
     .card-ico {
       width: 36px;
       height: 36px;
@@ -885,17 +918,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin: -2px 0 12px;
     }
     .guide-sheet-sub { font-size: 12.5px; color: var(--muted); }
     .guide-sheet-text {
       font-size: 13.5px;
       line-height: 1.6;
       color: var(--text);
-      opacity: 0.92;
-      padding: 12px 14px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .guide-sheet-text.plain {
+      opacity: 0.94;
+      padding: 13px 15px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
       border-radius: 16px;
     }
     .guide-sheet-text strong { color: var(--accent-light); }
@@ -1085,25 +1120,13 @@
     .k-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 8px; }
     .k-body { font-size: 13px; line-height: 1.62; color: var(--text); opacity: 0.94; }
     .k-sec-lbl {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 10.5px;
+      font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: -0.1px;
       color: var(--accent-light);
-      margin: 13px 0 6px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(255,255,255,0.10);
-    }
-    .k-sec-lbl::before {
-      content: "";
-      width: 3px;
-      height: 10px;
-      border-radius: 99px;
-      background: var(--accent);
-      flex-shrink: 0;
+      margin: 14px 0 7px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--line);
     }
     .k-expl { font-size: 12.5px; line-height: 1.68; color: var(--muted); }
     .k-expl p { margin-bottom: 9px; }
@@ -1112,26 +1135,91 @@
     .usul-strip {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
     .usul-pill {
-      padding: 10px 11px;
-      border-radius: 15px;
+      --bh: var(--h);
+      position: relative;
+      overflow: hidden;
+      padding: 42px 14px 13px;
+      border-radius: 20px;
       text-align: left;
       cursor: pointer;
       display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 9px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
       min-width: 0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      background: radial-gradient(ellipse 95% 80% at 88% 12%, hsla(var(--bh), 88%, 58%, 0.28), transparent 66%),
+                  radial-gradient(circle at 12% 96%, hsla(calc(var(--bh) + 28), 75%, 52%, 0.16), transparent 58%),
+                  linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, var(--glass) 78%);
+      border: 1px solid hsla(var(--bh), 72%, 64%, 0.28);
+      border-top-color: hsla(var(--bh), 85%, 80%, 0.42);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.15s var(--ease), border-color 0.2s ease;
     }
-    .usul-pill:active { transform: scale(0.96); }
-    .usul-pill .card-ico { width: 32px; height: 32px; border-radius: 10px; }
-    .usul-txt { min-width: 0; }
-    .usul-lbl { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .usul-sub { font-size: 10px; color: var(--muted); line-height: 1.25; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .usul-pill:nth-child(2) { --bh: calc(var(--h) + 22); }
+    .usul-pill:nth-child(3) { --bh: calc(var(--h) - 24); }
+    .usul-pill:nth-child(4) { --bh: calc(var(--h) + 42); }
+    html.ui-light .usul-pill {
+      background: radial-gradient(ellipse 95% 80% at 88% 12%, hsla(var(--bh), 80%, 58%, 0.22), transparent 68%),
+                  radial-gradient(circle at 12% 96%, hsla(calc(var(--bh) + 28), 75%, 64%, 0.15), transparent 58%),
+                  rgba(255, 255, 255, 0.82);
+      border-color: hsla(var(--bh), 60%, 42%, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .usul-pill:active { transform: scale(0.965); }
+    .usul-pill .card-ico {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 64px;
+      height: 64px;
+      background: none;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      color: hsl(var(--bh), 90%, 80%);
+      opacity: 0.14;
+      pointer-events: none;
+      transform: rotate(-8deg);
+      transition: transform 0.22s var(--ease), opacity 0.2s ease;
+    }
+    html.ui-light .usul-pill .card-ico {
+      color: hsl(var(--bh), 75%, 36%);
+      opacity: 0.13;
+    }
+    .usul-pill .card-ico svg {
+      width: 54px;
+      height: 54px;
+      stroke-width: 1.35;
+    }
+    .usul-pill:active .card-ico {
+      opacity: 0.24;
+      transform: rotate(-2deg) scale(1.06);
+    }
+    .usul-txt { position: relative; z-index: 1; width: 100%; min-width: 0; }
+    .usul-lbl {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-strong);
+      letter-spacing: -0.15px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .usul-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .k-src {
       display: flex;
       justify-content: space-between;
@@ -1386,31 +1474,11 @@
     }
 
     .sec-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+      font-size: 13.5px;
+      letter-spacing: -0.15px;
       color: var(--accent-light);
-      margin: 16px 0 9px;
+      margin: 18px 6px 8px;
       font-weight: 700;
-    }
-    .sec-title::before {
-      content: "";
-      width: 3px;
-      height: 11px;
-      border-radius: 99px;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-    .sec-title::after {
-      content: "";
-      flex: 1;
-      min-width: 16px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent-border), transparent 92%);
-      opacity: 0.65;
     }
     .swatches { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .swatch {
@@ -2268,7 +2336,7 @@
 
     <!-- 4. ZNANJE (AKIDA, USUL, MENHEDŽ I ADILLAH) -->
     <div id="knowledgeView" class="view hidden">
-        <div class="sec-head" style="margin-top:2px;">I. Temelji Tevhida i Akide (El-Usul)</div>
+        <div class="sec-head" style="margin-top:8px;"><span>Temelji Tevhida i Akide</span><span class="sec-meta">El-Usul</span></div>
         <div class="usul-strip">
           <div class="glass usul-pill acc-card" data-salah="usul_3">
             <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
@@ -2288,7 +2356,7 @@
           </div>
         </div>
 
-        <div class="sec-head">II. Menhedž Selefa, Usul i Zaštita Vjere</div>
+        <div class="sec-head"><span>Menhedž Selefa i Usul</span><span class="sec-meta">5 tema</span></div>
         <div class="acc-list">
           <div class="glass acc-card salah-card" data-salah="usul_sunnah">
             <div class="acc-top">
@@ -2341,7 +2409,7 @@
           </div>
         </div>
 
-        <div class="sec-head" style="margin-top:12px;">III. Praktični Fikh i Riznica Selefa</div>
+        <div class="sec-head"><span>Fikh i Riznica Selefa</span><span class="sec-meta">Praksa &amp; Ulema</span></div>
         <div class="acc-list">
           <div class="glass acc-card salah-card" data-salah="zakat_hajj">
             <div class="acc-top">
@@ -5497,14 +5565,18 @@
           document.getElementById("guideModalSub").textContent = item.sub;
           const badge = card.querySelector(".r-badge");
           document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
-          document.getElementById("guideModalText").innerHTML = item.render();
+          const gTxt = document.getElementById("guideModalText");
+          gTxt.classList.remove("plain");
+          gTxt.innerHTML = item.render();
           attachSheetTabs(sKey);
         } else {
           document.getElementById("guideModalTitle").textContent = tText;
           document.getElementById("guideModalSub").textContent = card.querySelector(".acc-sub").textContent;
           const badge = card.querySelector(".r-badge");
           document.getElementById("guideModalBadge").innerHTML = badge ? badge.outerHTML : "";
-          document.getElementById("guideModalText").innerHTML = card.querySelector(".acc-text").innerHTML;
+          const gTxt = document.getElementById("guideModalText");
+          gTxt.classList.add("plain");
+          gTxt.innerHTML = card.querySelector(".acc-text").innerHTML;
         }
         guideModal.querySelector(".sheet").scrollTop = 0;
         openModal(guideModal);

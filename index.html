@@ -28,7 +28,11 @@
       --border: rgba(255, 255, 255, 0.10);
       --border-top: rgba(255, 255, 255, 0.21);
       --text: #f3faf7;
+      --text-strong: #ffffff;
       --muted: rgba(232, 245, 240, 0.58);
+      --surface-sub: rgba(255, 255, 255, 0.035);
+      --line: rgba(255, 255, 255, 0.08);
+      --input-bg: rgba(0, 0, 0, 0.4);
       --gold: #fbbf24;
       --warn: #fb923c;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -82,6 +86,53 @@
       --border: rgba(255, 255, 255, 0.10);
       --border-top: rgba(255, 255, 255, 0.19);
     }
+    html.ui-bright body {
+      --border: rgba(255, 255, 255, 0.18);
+      --border-top: rgba(255, 255, 255, 0.35);
+      --text: #ffffff;
+      --text-strong: #ffffff;
+      --muted: rgba(242, 250, 247, 0.80);
+      --surface-sub: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.13);
+    }
+    html.ui-bright .bg-layer::after { opacity: 0.055; }
+    html.ui-bright .row.past { opacity: 0.62; }
+
+    html.ui-light body {
+      --border: rgba(0, 0, 0, 0.10);
+      --border-top: rgba(255, 255, 255, 0.92);
+      --text: #0d1c16;
+      --text-strong: #06120d;
+      --muted: rgba(13, 28, 22, 0.68);
+      --surface-sub: rgba(0, 0, 0, 0.04);
+      --line: rgba(0, 0, 0, 0.09);
+      --input-bg: rgba(0, 0, 0, 0.06);
+      --gold: #b45309;
+      --warn: #c2410c;
+    }
+    html.ui-light .glass { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85); }
+    html.ui-light .bg-layer::after { filter: invert(1); opacity: 0.048; }
+    html.ui-light .city-select option { background: #f4f8f6; color: #0d1c16; }
+    html.ui-light .row.past { opacity: 0.56; }
+    html.ui-light .row.active { background: var(--accent-soft); }
+    html.ui-light .hijri-badge,
+    html.ui-light .hero-split,
+    html.ui-light .st-col.right,
+    html.ui-light .night-dur-row,
+    html.ui-light .row { border-color: var(--line); }
+    html.ui-light .sub-tabs,
+    html.ui-light .field,
+    html.ui-light .s-step,
+    html.ui-light .num-row,
+    html.ui-light .guide-sheet-text { background: var(--surface-sub); border-color: var(--line); }
+    html.ui-light .b-fard, html.ui-light .t-rukn, html.ui-light .num-idx.rukn { color: #b91c1c; }
+    html.ui-light .b-muakkadah, html.ui-light .t-sunnah, html.ui-light .adhkar-count-btn.done { color: #047857; }
+    html.ui-light .b-extra, html.ui-light .t-wajib, html.ui-light .num-idx.wajib { color: #b45309; }
+    html.ui-light .b-witr { color: #6d28d9; }
+    html.ui-light .b-tahajjud, html.ui-light .t-cond, html.ui-light .num-idx.cond { color: #0369a1; }
+    html.ui-light .slider, html.ui-light .sheet-handle { background: rgba(0, 0, 0, 0.20); }
+    html.ui-light .tasbih-bg { fill: rgba(0, 0, 0, 0.03); stroke: rgba(0, 0, 0, 0.14); }
+    html.ui-light .modal-backdrop { background: rgba(0, 0, 0, 0.34); }
 
     .app {
       position: relative;
@@ -246,7 +297,7 @@
       letter-spacing: 1.5px;
       font-variant-numeric: tabular-nums;
       line-height: 0.96;
-      color: #ffffff;
+      color: var(--text-strong);
     }
     .clock-sec {
       font-size: 0.56em;
@@ -463,7 +514,7 @@
       background: var(--warn);
       box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.18);
     }
-    .row.ongoing .row-name { font-weight: 600; color: #ffffff; }
+    .row.ongoing .row-name { font-weight: 600; color: var(--text-strong); }
     .row-prog-track {
       position: absolute;
       left: 14px;
@@ -1157,7 +1208,7 @@
       text-align: right;
       font-size: 19px;
       line-height: 1.9;
-      color: #ffffff;
+      color: var(--text-strong);
       margin: 6px 0 5px;
       font-family: "Amiri", "Traditional Arabic", serif;
     }
@@ -1316,7 +1367,7 @@
     }
     .field input[type="number"], .field select {
       width: 132px;
-      background: rgba(0,0,0,0.4);
+      background: var(--input-bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -2265,6 +2316,15 @@
       </div>
 
       <div class="field">
+        <label for="uiTone">Svjetlina i kontrast</label>
+        <select id="uiTone">
+          <option value="dark">Tamna (Standard)</option>
+          <option value="bright">Svjetlija (Za vani)</option>
+          <option value="light">Svijetla (Dan)</option>
+        </select>
+      </div>
+
+      <div class="field">
         <label for="colorDynMode">Dinamika boja</label>
         <select id="colorDynMode">
           <option value="manual">Ručna boja</option>
@@ -2516,6 +2576,7 @@
       asrFactor: 1,
       hijriAdj: 0,
       themeColor: "#34d399",
+      uiTone: "dark",
       colorDynMode: "manual",
       amoled: false,
       calcSource: "astro",
@@ -2628,13 +2689,30 @@
         }
       }
 
+      const tone = cfg.uiTone || "dark";
+      const isBright = tone === "bright";
+      const isLight = tone === "light";
+      const isAmoled = !!cfg.amoled && !isLight;
+
       const root = document.documentElement.style;
       root.setProperty("--h", h);
       root.setProperty("--s", sat + "%");
-      root.setProperty("--accent", `hsl(${h}, ${sat}%, 58%)`);
-      root.setProperty("--accent-light", `hsl(${h}, ${Math.min(95, sat + 10)}%, 79%)`);
-      root.setProperty("--accent-soft", `hsla(${h}, ${sat}%, 56%, 0.14)`);
-      root.setProperty("--accent-border", `hsla(${h}, ${sat}%, 64%, 0.36)`);
+      if (isLight) {
+        root.setProperty("--accent", `hsl(${h}, ${Math.min(88, sat)}%, 37%)`);
+        root.setProperty("--accent-light", `hsl(${h}, ${Math.min(90, sat)}%, 27%)`);
+        root.setProperty("--accent-soft", `hsla(${h}, ${sat}%, 42%, 0.13)`);
+        root.setProperty("--accent-border", `hsla(${h}, ${sat}%, 38%, 0.36)`);
+      } else if (isBright) {
+        root.setProperty("--accent", `hsl(${h}, ${Math.min(96, sat + 6)}%, 64%)`);
+        root.setProperty("--accent-light", `hsl(${h}, 96%, 86%)`);
+        root.setProperty("--accent-soft", `hsla(${h}, ${sat}%, 58%, 0.22)`);
+        root.setProperty("--accent-border", `hsla(${h}, ${sat}%, 68%, 0.52)`);
+      } else {
+        root.setProperty("--accent", `hsl(${h}, ${sat}%, 58%)`);
+        root.setProperty("--accent-light", `hsl(${h}, ${Math.min(95, sat + 10)}%, 79%)`);
+        root.setProperty("--accent-soft", `hsla(${h}, ${sat}%, 56%, 0.14)`);
+        root.setProperty("--accent-border", `hsla(${h}, ${sat}%, 64%, 0.36)`);
+      }
       const patterns = {
         none: "none",
         doodle: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 18A11 11 0 1 0 43 34A8.5 8.5 0 1 1 32 18Z M45 14v7 M41.5 17.5h7'/%3E%3Cg transform='translate(105 14) rotate(12 12 18)'%3E%3Cpath d='M12 2v3 M8 8h8l2 5-3 13H9L6 13Z M9 26h6 M10 13h4'/%3E%3Ccircle cx='12' cy='18' r='1.8'/%3E%3C/g%3E%3Cg transform='translate(142 36)'%3E%3Crect x='4' y='4' width='16' height='16'/%3E%3Crect x='4' y='4' width='16' height='16' transform='rotate(45 12 12)'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/g%3E%3Cg transform='translate(14 82) rotate(-10 16 12)'%3E%3Cpath d='M2 5c5 0 10 2 14 5c4-3 9-5 14-5v17c-5 0-10 2-14 4c-4-2-9-4-14-4Z M16 10v16'/%3E%3C/g%3E%3Cg transform='translate(72 74)'%3E%3Cpath d='M16 2v4 M8 17c0-6 4-9 8-11c4 2 8 5 8 11 M5 17h22v14H5Z M13 31v-7a3 3 0 0 1 6 0v7'/%3E%3C/g%3E%3Cg transform='translate(136 96) rotate(15 14 14)'%3E%3Ccircle cx='14' cy='14' r='11'/%3E%3Cpolygon points='19 9 16 16 9 19 12 12'/%3E%3C/g%3E%3Cg transform='translate(28 134)'%3E%3Ccircle cx='14' cy='12' r='9' stroke-dasharray='2.5 3.8'/%3E%3Cpath d='M14 21v7 M11 26l3 2l3-2'/%3E%3C/g%3E%3Cg transform='translate(90 136) rotate(-8 14 16)'%3E%3Cpath d='M4 28V14C4 7 9 3 14 1c5 2 10 6 10 13v14Z M14 3v7'/%3E%3Ccircle cx='14' cy='13' r='2.3'/%3E%3C/g%3E%3Cpath d='M154 146l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2Z M74 22l1.2 3l3 1.2l-3 1.2l-1.2 3l-1.2-3l-3-1.2l3-1.2Z'/%3E%3Ccircle cx='72' cy='48' r='1.4'/%3E%3Ccircle cx='132' cy='72' r='1.4'/%3E%3Ccircle cx='66' cy='122' r='1.4'/%3E%3C/g%3E%3C/svg%3E")`,
@@ -2647,17 +2725,37 @@
         arches: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64'%3E%3Cpath d='M4 64V32C4 16 16 6 28 2C40 6 52 16 52 32V64' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Cpath d='M14 64V36C14 25 20 18 28 14C36 18 42 25 42 36V64' fill='none' stroke='%23ffffff' stroke-width='0.8'/%3E%3C/svg%3E")`
       };
 
-      root.setProperty("--glass", `hsla(${h}, 28%, ${baseL + 4}%, 0.56)`);
-      const edgeHex = cfg.amoled ? "#000000" : hslToHex(h, Math.min(45, sat), baseL);
+      const effBaseL = isLight ? 94 : (isBright ? baseL + 7 : baseL);
+      const edgeHex = isAmoled ? "#000000" : hslToHex(h, Math.min(isLight ? 32 : 45, sat), effBaseL);
       root.setProperty("--bg-base", edgeHex);
-      root.setProperty("--glass-solid", `hsl(${h}, ${Math.min(35, sat)}%, 9%)`);
       root.setProperty("--bg-pattern", patterns[cfg.bgPattern] || patterns.diamond);
-      root.setProperty("--bg-grad",
-        `radial-gradient(circle at 20% 28%, ${orb1}, transparent 52%),` +
-        `radial-gradient(circle at 86% 92%, ${orb2}, transparent 52%)`
-      );
 
-      document.documentElement.classList.toggle("amoled", !!cfg.amoled);
+      if (isLight) {
+        root.setProperty("--glass", "rgba(255, 255, 255, 0.78)");
+        root.setProperty("--glass-solid", `hsl(${h}, 24%, 96%)`);
+        root.setProperty("--bg-grad",
+          `radial-gradient(circle at 18% 22%, hsla(${h}, ${sat}%, 72%, 0.36), transparent 54%),` +
+          `radial-gradient(circle at 86% 88%, hsla(${(h + 32) % 360}, ${sat}%, 74%, 0.28), transparent 54%)`
+        );
+      } else if (isBright) {
+        root.setProperty("--glass", `hsla(${h}, 26%, 22%, 0.72)`);
+        root.setProperty("--glass-solid", `hsl(${h}, ${Math.min(32, sat)}%, 14%)`);
+        root.setProperty("--bg-grad",
+          `radial-gradient(circle at 20% 28%, hsla(${h}, ${sat}%, 42%, 0.46), transparent 54%),` +
+          `radial-gradient(circle at 86% 92%, hsla(${(h + 32) % 360}, ${Math.max(45, sat - 10)}%, 36%, 0.36), transparent 54%)`
+        );
+      } else {
+        root.setProperty("--glass", `hsla(${h}, 28%, ${baseL + 4}%, 0.56)`);
+        root.setProperty("--glass-solid", `hsl(${h}, ${Math.min(35, sat)}%, 9%)`);
+        root.setProperty("--bg-grad",
+          `radial-gradient(circle at 20% 28%, ${orb1}, transparent 52%),` +
+          `radial-gradient(circle at 86% 92%, ${orb2}, transparent 52%)`
+        );
+      }
+
+      document.documentElement.classList.toggle("amoled", isAmoled);
+      document.documentElement.classList.toggle("ui-bright", isBright);
+      document.documentElement.classList.toggle("ui-light", isLight);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute("content", edgeHex);
 
@@ -3543,6 +3641,7 @@
     const lngIn = document.getElementById("lngInput");
     const amoledIn = document.getElementById("amoledToggle");
     const colorIn = document.getElementById("customColorInput");
+    const uiToneIn = document.getElementById("uiTone");
     const colorDynIn = document.getElementById("colorDynMode");
 	const bgPatIn = document.getElementById("bgPattern");
 	const screenIn = document.getElementById("screenMode");
@@ -3559,6 +3658,7 @@
       lngIn.value = cfg.lng;
       amoledIn.checked = !!cfg.amoled;
       colorIn.value = cfg.themeColor;
+      uiToneIn.value = cfg.uiTone || "dark";
       colorDynIn.value = cfg.colorDynMode;
       bgPatIn.value = cfg.bgPattern || "diamond";
       screenIn.value = cfg.screenMode || "standalone";
@@ -5541,7 +5641,16 @@
     document.addEventListener("pointerdown", () => {
       if (cfg.screenMode === "fullscreen" && !document.fullscreenElement) applyScreenMode();
     }, { passive: true });
-    amoledIn.addEventListener("change", () => { cfg.amoled = amoledIn.checked; applyTheme(); safeSaveCfg(); });
+    uiToneIn.addEventListener("change", () => {
+      cfg.uiTone = uiToneIn.value;
+      if (cfg.uiTone === "light" && cfg.amoled) { cfg.amoled = false; amoledIn.checked = false; }
+      applyTheme(); safeSaveCfg();
+    });
+    amoledIn.addEventListener("change", () => {
+      cfg.amoled = amoledIn.checked;
+      if (cfg.amoled && cfg.uiTone === "light") { cfg.uiTone = "dark"; uiToneIn.value = "dark"; }
+      applyTheme(); safeSaveCfg();
+    });
 
     citySelect.addEventListener("change", () => {
       const idx = Number(citySelect.value);

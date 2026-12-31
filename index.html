@@ -2560,6 +2560,73 @@
       color: var(--muted);
       font-size: 13px;
     }
+
+    /* Kviz znanja */
+    .quiz-q {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.4;
+      margin-bottom: 11px;
+    }
+    .quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: transform 0.13s var(--ease), background 0.18s, border-color 0.18s;
+    }
+    .quiz-opt:active { transform: scale(0.985); }
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.50);
+      color: #6ee7b7;
+    }
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .quiz-opt.dim { opacity: 0.48; }
+    html.ui-light .quiz-opt.correct { color: #047857; }
+    html.ui-light .quiz-opt.wrong { color: #b91c1c; }
+    .quiz-expl {
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+      animation: fadeSlide 0.18s ease-out;
+    }
+    .quiz-expl .s-src { margin-top: 6px; padding-top: 5px; }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .quiz-score-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.13);
+      border: 1px solid rgba(251, 191, 36, 0.30);
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
   </style>
 </head>
 <body>
@@ -3218,8 +3285,17 @@
           </div>
         </div>
 
-        <div class="sec-head"><span>Menhedž Selefa i Granice</span><span class="sec-meta">6 tema</span></div>
+        <div class="sec-head"><span>Menhedž Selefa i Granice</span><span class="sec-meta">7 tema</span></div>
         <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="shahadah_hakimiyyah">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><circle cx="12" cy="14" r="3"/><path d="M5 17l7 4 7-4"/></svg></span>
+                <div><div class="acc-title">Šehadet, Gajb, Zakonodavstvo i Nifak</div><div class="acc-sub">Negacija i potvrda • Kome pripada sud i skriveno znanje</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
           <div class="glass acc-card salah-card" data-salah="usul_sunnah">
             <div class="acc-top">
               <div class="acc-left">
@@ -3463,6 +3539,50 @@
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
+        </div>
+
+        <div class="sec-head"><span>Česta pitanja i pojave</span><span class="sec-meta">Fikh &amp; Društvo</span></div>
+        <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="faq_music">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></span>
+                <div><div class="acc-title">Muzika i pjesma u Islamu</div><div class="acc-sub">Stav 4 mezheba, Buhari 5590 i jedini izuzetak (deff)</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="faq_bidah_bosnia">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></span>
+                <div><div class="acc-title">Česte novotarije kod nas (BiH)</div><div class="acc-sub">Sedmine, četeresnice, učenje za novac, mevlud i običaji</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="faq_holidays">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                <div><div class="acc-title">Čestitanje tuđih vjerskih praznika</div><div class="acc-sub">Granica vjere naspram lijepog odnosa prema komšijama</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass coach-banner" id="openQuizBanner" style="margin-top:14px;margin-bottom:4px;">
+          <div class="cb-left">
+            <span class="cb-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+            <div>
+              <div class="cb-title">Kviz znanja (Akida &amp; Sunnet)</div>
+              <div class="cb-sub" id="quizBannerSub">Provjeri znanje kroz 5 pitanja s dokazima</div>
+            </div>
+          </div>
+          <span class="cb-pill">Igraj &#8250;</span>
         </div>
       </div>
     </div>
@@ -3844,6 +3964,26 @@
         <button type="button" class="coach-btn" id="fastPrevBtn">&#8249; Nazad</button>
         <button type="button" class="coach-btn" id="fastAutoBtn">&#9654; Auto</button>
         <button type="button" class="coach-btn primary" id="fastNextBtn">Dalje &#8250;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KVIZ ZNANJA MODAL -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>Kviz: Akida i Sunnet</h2>
+        <button type="button" class="close-btn" id="closeQuizBtn">Zatvori</button>
+      </div>
+      <div class="quiz-top">
+        <span id="quizProgTxt">Pitanje 1 / 5</span>
+        <span class="quiz-score-pill" id="quizScoreTxt">Tačno: 0</span>
+      </div>
+      <div class="s-step" id="quizCardBox" style="margin-bottom:0;"></div>
+      <div class="coach-controls" style="grid-template-columns:1fr 1fr;margin-top:11px;">
+        <button type="button" class="coach-btn" id="quizRestartBtn">Nova runda</button>
+        <button type="button" class="coach-btn primary" id="quizNextBtn" disabled>Sljedeće &#8250;</button>
       </div>
     </div>
   </div>
@@ -5310,10 +5450,10 @@
         { title: "Jacija", sub: "Šejh Elvedin Pezić / Sunnet prikaz", url: "https://www.youtube.com/watch?v=3YPqWR4ffvI" }
       ],
       teorija: [
-        { title: "Ispravna akida, temelj vjere)", sub: "Teorijsko predavanje", url: "https://www.youtube.com/watch?v=7KiTp-wRyF0" },
-        { title: "Kako klanjati namaz - Teoretski dio", sub: "Teorijsko predavanje", url: "https://www.youtube.com/watch?v=eWa7x_3z_jM" },
-        { title: "Tevhid rububijjet", sub: "Teorijsko predavanje", url: "https://www.youtube.com/watch?v=yjk846-UqYc" },
-        { title: "Tri poglavlja o tevhidu", sub: "Teorijsko predavanje", url: "https://www.youtube.com/watch?v=mZ2uJKYUtCE" }
+        { title: "Ispravna akida, temelj vjere)", sub: "Šejh Zijad Ljakić", url: "https://www.youtube.com/watch?v=7KiTp-wRyF0" },
+        { title: "Kako klanjati namaz - Teoretski dio", sub: "Šejh Elvedin Pezić", url: "https://www.youtube.com/watch?v=eWa7x_3z_jM" },
+        { title: "Tevhid rububijjet", sub: "Šejh Zijad Ljakić", url: "https://www.youtube.com/watch?v=yjk846-UqYc" },
+        { title: "Tri poglavlja o tevhidu", sub: "Šejh Zijad Ljakić", url: "https://www.youtube.com/watch?v=mZ2uJKYUtCE" }
       ]
     };
 
@@ -5344,6 +5484,38 @@
         return `<div class="yt-card">${media}<div class="yt-info"><div><div class="yt-title">${escapeHtml(v.title)}</div><div class="yt-sub">${escapeHtml(v.sub)}</div></div>${extBtn}</div></div>`;
       }).join("");
       return sw + `<div class="sheet-note">Video se učitava <strong>tek kad ga pokreneš</strong> (0% usporavanja stranice i štedi bateriju/internet).</div><div class="yt-list">${cards}</div>`;
+    }
+
+    function buildBosniaBidahView(tab) {
+      const isD = tab === "death";
+      const sw = `<div class="rk-switch">
+        <button type="button" class="rk-btn ${isD?"active":""}" data-tabv="death">Poslije smrti &amp; Dženaza</button>
+        <button type="button" class="rk-btn ${!isD?"active":""}" data-tabv="customs">Ibadeti &amp; Običaji</button>
+      </div>`;
+      if (isD) {
+        return sw +
+          `<div class="sheet-note"><strong>Pravilo ashaba:</strong> Kad neko preseli, sunnet je da <strong>komšije spreme hranu za porodicu umrlog</strong> (<em>Ebu Davud 3132 • Tirmizi 998</em>), a ne da porodica sprema gozbe i okuplja ljude!</div>` +
+          stepHtml("1. Sedmina, Četeresnica, Godišnjica i „Tevhid“", "t-rukn", "Bid'at",
+            "• Okupljanje u kući na određene dane (7., 40. dan, pola godine, godišnjica) uz jelo i zajedničko učenje <strong>nema nikakve osnove u Sunnetu niti praksi ashaba</strong>.<br>" +
+            "• <strong>Džerir ibn Abdullah r.a.:</strong> <em>„Smatrali smo okupljanje kod porodice umrlog i pravljenje hrane nakon ukopa vrstom naricanja (nijaha)!“</em>",
+            "Ibn Madže 1612 (sahih po Albaniju i Busiriju) • Ahmed 6905 • Buhari 2697") +
+          stepHtml("2. Učenje Kur'ana za novac & „Poklanjanje Jasina“", "t-rukn", "Zabranjeno",
+            "• <strong>Kur'an se ne naplaćuje:</strong> „Učite Kur'an i ne jedite njime!“ (<em>Ahmed 15529 — sahih</em>). Unajmljivati nekoga da za pare uči hatme ili Jasine umrlom je novotarija od koje umrli nema koristi.<br>" +
+            "• <strong>Šta stvarno koristi umrlom (100% Sahih):</strong> Iskrena <strong>dova za oprost</strong> svakog muslimana (Posebno djeteta), <strong>sadaka / trajno dobro (vakuf)</strong> u njegovo ime, <strong>vraćanje njegovog duga</strong>, i <strong>hadž/umra ili propušteni post zavjeta</strong> za njega.",
+            "Sahih Muslim 1631 • Buhari 2756 • Ahmed 15529 (sahih)") +
+          stepHtml("3. Razbijanje nišana, slikanje na nišanu & crnina", "t-wajib", "Upozorenje",
+            "• Zabranjeno je zidati raskošne grobnice, stavljati slike na nišanima, paliti svijeće ili nositi crninu kao žalost (žena žali za mužem 4 mjeseca i 10 dana, za ostalima najviše 3 dana — <em>Buhari 1280</em>).",
+            "Sahih Muslim 970 • Buhari 1280");
+      }
+      return sw +
+        stepHtml("1. Mevlud, Regaib, Berat i „40 dana pred Ramazan“", "t-wajib", "Novotarije",
+          "• <strong>Mevlud:</strong> Proslavljanje rođendana Poslanika ﷺ nisu činili ni Poslanik ﷺ, ni četverica halifa, ni ashabi, ni tabi'ini, niti ijedan od 4 imama — pojavilo se vijekovima kasnije. Prava ljubav prema Poslaniku ﷺ je slijeđenje njegovog Sunneta svaki dan (<em>Ali Imran, 31</em>) i post ponedjeljkom (<em>Muslim 1162</em>).<br>" +
+          "• <strong>Noći Regaib, Mi'radž, 15. Ša'ban:</strong> Nema nijednog vjerodostojnog hadisa za posebne namaze ili izdvajanje tih noći posebnim ibadetom.",
+          "Buhari 2697 • Muslim 1718 • Ebu Davud 4607 • Ibn Tejmijje") +
+        stepHtml("2. Horsko učenje poslije namaza & ljubljenje ruku/Mushafa", "t-cond", "Ispravka prakse",
+          "• <strong>Zikr poslije namaza:</strong> Uči se tiho i svako za sebe (kao ashabi u <em>Buhari 841</em>), bez horskog „el-Fatiha“ uz zajedničko dizanje ruku nakon svakog farza (to nije praksa Poslanika ﷺ ni selefa).<br>" +
+          "• <strong>Posipanje vode za putnikom / crveni konac / kucanje u drvo:</strong> Čisto praznovjerje bez ikakve veze s islamom (za putnika se uči dova za put i emanet).",
+          "Buhari 841, 2697 • Tirmizi 3443 (sahih) • Ibn Baz");
     }
 
     function buildAkidaTrapsView(tab) {
@@ -6632,6 +6804,63 @@
           `<div class="tr-line">Allāhumme innī estehīruke bi 'ilmike, ve estakdiruke bi kudretike, ve es'eluke min fadlikel-'azīm, fe inneke takdiru ve lā akdir, ve ta'lemu ve lā a'lem, ve ente 'allāmul-gujūb...</div>` +
           `<div class="s-step-body">Kod riječi <strong>hāzel-emr</strong> (ova stvar) spomeni svoju odluku u srcu ili riječima (npr. posao, brak, putovanje).<span class="s-src">Sahih Buhari 6382</span></div></div>`
       },
+      shahadah_hakimiyyah: {
+        title: "Šehadet, Gajb, Zakonodavstvo i Nifak",
+        sub: "Suština šehadeta, isključiva Allahova prava i vrste licemjerstva",
+        render: () =>
+          stepHtml("1. Dva stuba Šehadeta", "t-rukn", "La ilahe illallah",
+            "• <strong>Negacija (La ilahe):</strong> odbacivanje obožavanja bilo koga mimo Allaha (taguta i lažnih božanstava).<br>" +
+            "• <strong>Potvrda (illallah):</strong> izdvajanje samo Allaha u svakom ibadetu.<br>" +
+            "• <strong>Muhammedun Resulullah:</strong> pokoravati se njegovim naredbama, vjerovati njegovim vijestima, kloniti se zabrana i obožavati Allaha isključivo po njegovom Sunnetu.",
+            "El-Bekare, 256 • El-Hašr, 7 • Buhari 7280") +
+          stepHtml("2. Poznavanje Gajba & Zakonodavstvo", "t-rukn", "Pravo Allaha",
+            "• <strong>Skriveno znanje (Gajb):</strong> „Reci: Niko ni na nebesima ni na Zemlji ne zna gajb osim Allaha!“ Ni evlije ni zvijezde, pa čak ni Poslanik ﷺ mimo onoga što mu je Allah objavio (<em>El-En'am, 50 • El-A'raf, 188</em>).<br>" +
+            "• <strong>Pravo propisivanja halala i harama:</strong> Sud i zakonodavstvo pripadaju samo Allahu (<em>Jusuf, 40</em>). Kad je Adijj ibn Hatim r.a. čuo ajet <em>Et-Tevbe, 31</em>, Poslanik ﷺ mu objasni da su prijašnji narodi svoje svećenike uzeli za gospodare kad su im <strong>zabranjivali halal i dozvoljavali haram, pa su ih u tome slijedili</strong>.",
+            "En-Neml, 65 • El-A'raf, 188 • Et-Tevbe, 31 • Tirmizi 3095 (hasen)") +
+          stepHtml("3. Veliki i Mali Nifak (Licemjerstvo)", "t-wajib", "Čisto srce",
+            "• <strong>Veliki nifak (izvodi iz vjere):</strong> skrivati nevjerstvo u srcu, a javno se predstavljati kao musliman (<em>El-Bekare, 8–14 • En-Nisa', 145</em>).<br>" +
+            "• <strong>Mali nifak (grijeh u djelima):</strong> kad govori — laže; kad obeća — iznevjeri; kad mu se povjeri — pronevjeri; kad se svađa — prelazi granicu. Ne izvodi iz islama, ali je opasan put ka propasti.",
+            "El-Bekare, 8–14 • Buhari 33, 34 • Muslim 58, 59")
+      },
+      faq_music: {
+        title: "Muzika i pjesma u Islamu",
+        sub: "Stav 4 mezheba, Kur'ana, Sunneta i izuzeci",
+        render: () =>
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Jasna zabrana u Hadisu i Kur'anu</div><span class="s-tag t-rukn">Haram</span></div>` +
+          `<div class="ar-line">لَيَكُونَنَّ مِنْ أُمَّتِي أَقْوَامٌ يَسْتَحِلُّونَ الْحِرَ وَالْحَرِيرَ وَالْخَمْرَ وَالْمَعَازِفَ</div>` +
+          `<div class="s-step-body">Poslanik ﷺ je rekao: <strong>„Bit će u mom ummetu ljudi koji će dozvoljavati blud, svilu (muškarcima), alkohol i muzičke instrumente (me'azif)!“</strong> Samo stavljanje uz blud i alkohol i riječ <em>„dozvoljavat će“</em> dokazuje da su u osnovi haram.<br>` +
+          `• <strong>Kur'an (Lukman, 6):</strong> Abdullah ibn Mes'ud r.a. se zakleo Allahom tri puta da je <em>„lehvel-hadis“</em> (prazan govor koji odvraća od Allahova puta) — upravo pjesma/muzika.<span class="s-src">Sahih Buhari 5590 • El-Hakim 3541 / Tefsir Ibn Kesira (sahih od Ibn Mes'uda)</span></div></div>` +
+          stepHtml("2. Stav sva 4 imama (Idžma' mezheba)", "t-wajib", "4 Mezheba",
+            "• <strong>Imam Ebu Hanife i hanefije:</strong> slušanje muzičkih instrumenata je grijeh i odbija se svjedočenje onoga ko to čini.<br>" +
+            "• <strong>Imam Malik:</strong> upitan o muzici u Medini, reče: <em>„Kod nas to čine samo grješnici (fasici)!“</em><br>" +
+            "• <strong>Imam Eš-Šafi'i:</strong> nazvao je to pokvarenim odvraćanjem od istine.<br>" +
+            "• <strong>Imam Ahmed:</strong> zabranio je sve žičane, puhačke i udaračke instrumente.",
+            "Ibnul-Kajjim (Igasetul-lehfan) • El-Albani (Tahrimu alatit-tarab)") +
+          stepHtml("3. Jedini dozvoljeni izuzetak u Sunnetu", "t-sunnah", "Ed-Deff",
+            "• <strong>Jednostrani bubanj bez zvončića (<em>ed-deff</em>):</strong> dozvoljen je <strong>ženama i djevojčicama</strong> prilikom <strong>svadbe</strong> (radi oglašavanja braka) i u danima <strong>Bajrama</strong>, uz čedne i islamski ispravne riječi bez miješanja muškaraca i žena.",
+            "Buhari 949, 5147 • Muslim 892 • Tirmizi 1088 (hasen)")
+      },
+      faq_bidah_bosnia: {
+        title: "Česte novotarije kod nas (BiH)",
+        sub: "Običaji bez dokaza u Kur'anu i Sunnetu",
+        render: () => buildBosniaBidahView("death")
+      },
+      faq_holidays: {
+        title: "Čestitanje tuđih vjerskih praznika",
+        sub: "Čuvanje Tevhida uz lijep komšiluk i pravednost",
+        render: () =>
+          `<div class="sheet-note"><strong>Konsenzus (Idžma') uleme:</strong> Imam Ibnul-Kajjim prenosi opću saglasnost učenjaka (<em>Ahkamu ehliz-zimme, 1/441</em>) da muslimanu <strong>nije dozvoljeno čestitati vjerske praznike kufra</strong> (Božić, Uskrs, itd.).</div>` +
+          stepHtml("1. Zašto je čestitanje vjerskih praznika zabranjeno?", "t-rukn", "Zabrana",
+            "• Čestitati Božić ili Uskrs znači svjesno odobravati ili radovati se vjerskom obredu koji Allahu pripisuje dijete ili smrt/uskrsnuće božanstva — a Allah kaže da se od tih riječi nebesa gotovo raspadnu (<em>Merjem, 88–92</em>).<br>" +
+            "• <strong>Dva Bajrama:</strong> Poslanik ﷺ je došao u Medinu dok su ljudi imali dva praznika, pa reče: <em>„Allah vam ih je zamijenio boljima: Kurban-bajramom i Ramazanskim bajramom!“</em> (<em>Ebu Davud 1134 — sahih</em>).<br>" +
+            "• <strong>El-Furkan, 72:</strong> Ulema selefa (Ibn Abbas, Mudžahid) tumači <em>„ne svjedoče neistini (ez-zur)“</em> upravo kao izbjegavanje praznika mušrika.",
+            "El-Furkan, 72 • Merjem, 88–92 • Ebu Davud 1134 • Ibn Tejmijje (Iktida')") +
+          stepHtml("2. Lijep odnos prema komšijama i kolegama", "t-sunnah", "Pravednost",
+            "• Nečestitanje vjerskog praznika <strong>ne znači grubost, svađu ni nepravdu!</strong><br>" +
+            "• Kur'an jasno naređuje pravednost i dobročinstvo prema nemuslimanima koji nas ne napadaju (<em>El-Mumtehine, 8</em>): budi ljubazan komšija, pomozi u nevolji, posjeti bolesnog (kako je Poslanik ﷺ posjetio bolesnog dječaka Jevreja — <em>Buhari 1356</em>) i pokloni nešto mimo vjerskih praznika.<br>" +
+            "• Ako ti neko čestita tvoj Bajram ili njihov praznik, ne uzvraćaj čestitku za vjerski praznik, nego kulturno poželi dobro u životu ili uputi na lijep način.",
+            "El-Mumtehine, 8 • Buhari 1356 • Ibn Usejmin (Fetve)")
+      },
       akida_traps: {
         title: "Česte zamke: Nesvjesni kufr i širk",
         sub: "Opasna djela i riječi u svakodnevnici (3 kategorije)",
@@ -7729,7 +7958,8 @@
       zakat_hajj: v => buildZakatHajjView(v),
       book_roadmap: v => buildBookRoadmapView(v),
       video_guides: v => buildVideoLibraryView(v),
-      akida_traps: v => buildAkidaTrapsView(v)
+      akida_traps: v => buildAkidaTrapsView(v),
+      faq_bidah_bosnia: v => buildBosniaBidahView(v)
     };
     function formatGuideCards(root) {
       root.querySelectorAll(".s-step-body").forEach(body => {
@@ -8085,6 +8315,198 @@
         if (fastCoachState.step >= FAST_COACH_STEPS.length - 1) { stopFastCoachAuto(); return; }
         fastCoachState.step++; renderFastCoach();
       }, 4800);
+    });
+
+    // === KVIZ ZNANJA (15 provjerenih pitanja iz Akide, Namaza i Fikha) ===
+    const quizModal = document.getElementById("quizModal");
+    const QUIZ_BANK = [
+      {
+        q: "Ako neko svjesno (bez prisile) učini sedždu kipu ili opsuje Allaha u ljutnji/šali, kakav je propis?",
+        opts: ["Grijeh je, ali ostaje musliman", "Jasan veliki kufr koji izvodi iz islama", "Zavisi da li je to mislio u srcu"],
+        ans: 1,
+        expl: "Sedžda idolu i psovanje Allaha ili vjere je jasan vanjski kufr koji ruši samu osnovu islama — jedini izuzetak je stvarna prisila pod prijetnjom smrću (En-Nahl, 106) ili gubitak razuma.",
+        src: "En-Nahl, 106 • Et-Tevbe, 65–66 • Ibn Tejmijje"
+      },
+      {
+        q: "Šta je od navedenog DOZVOLJENO u dovi (Tevessul)?",
+        opts: ["Tražiti od umrlog evlije da pomogne", "Doviti Allahu „hakkom/džahom“ dobrog čovjeka", "Doviti Allahu Njegovim Imenima ili svojim dobrim djelom"],
+        ans: 2,
+        expl: "Dozvoljena su 3 tevessula: Allahovim Imenima/Svojstvima (El-A'raf, 180), svojim dobrim djelom (Buhari 2272) i dovom živog prisutnog vjernika (Buhari 1010).",
+        src: "El-A'raf, 180 • Buhari 1010, 2272"
+      },
+      {
+        q: "Koji je najispravniji stav o dodatnom „Allahu Ekber“ neposredno pred Kunut dovu na Vitru?",
+        opts: ["Nema dodatnog tekbira ni vezanja ruku po Sunnetu", "Obavezno je reći Allahu Ekber i ponovo vezati ruke", "Obavezno je potrati lice poslije dove"],
+        ans: 0,
+        expl: "Po vjerodostojnom Sunnetu i ulemi selefa (Ibn Baz, Ibn Usejmin, Albani), ruke se samo podignu u visini prsa (Bejheki 2/210) bez dodatnog tekbira i spuste bez potiranja lica.",
+        src: "Ibn Usejmin (Eš-Šerhul-Mumti' 4/64) • Bejheki 2/210"
+      },
+      {
+        q: "Koja dva namaza su po hadisu najteža licemjerima i bili su mjerilo imana kod ashaba?",
+        opts: ["Podne i Ikindija", "Sabah i Jacija", "Akšam i Vitr"],
+        ans: 1,
+        expl: "„Nema namaza težih licemjerima od sabaha i jacije; kad bi znali šta je u njima, došli bi makar pužući.“ Ibn Omer r.a. kaže da su na osnovu njih procjenjivali ljude.",
+        src: "Buhari 657 • Muslim 651 • El-Hakim 764 (sahih)"
+      },
+      {
+        q: "Koji namaz je Poslanik ﷺ potvrdio kao „Srednji namaz“ (Es-Salatul-Vusta) iz sure El-Bekare (238)?",
+        opts: ["Podne namaz", "Sabah namaz", "Ikindija namaz"],
+        ans: 2,
+        expl: "Na Bitci na Hendeku Poslanik ﷺ je rekao: „Odvratili su nas od srednjeg namaza — ikindije namaza!“ A ko je namjerno ostavi, propala su mu djela.",
+        src: "El-Bekare, 238 • Muslim 627, 628 • Buhari 553"
+      },
+      {
+        q: "Šta treba uraditi postač ako se u toku dana zaboravi pa popije vodu ili pojede zalogaj?",
+        opts: ["Post mu je pokvaren i mora napostiti", "Ispljune kad se sjeti i normalno nastavlja post", "Mora dati fidju siromahu"],
+        ans: 1,
+        expl: "„Ko zaboravi dok posti pa jede ili pije, neka upotpuni svoj post — jer ga je Allah nahranio i napojio!“",
+        src: "Buhari 1933 • Sahih Muslim 1155"
+      },
+      {
+        q: "Do kada se smije jesti na sehuru po Kur'anu i Sunnetu?",
+        opts: ["Mora se prestati 15 minuta prije zore („imsak“)", "Do pojave prave zore (sabahskog vakta)", "Do izlaska sunca"],
+        ans: 1,
+        expl: "Granica je pojava prave zore (El-Bekare, 187). Izmišljanje „imsaka“ 10–15 min ranije nema osnove u Sunnetu (Ibn Baz).",
+        src: "El-Bekare, 187 • Buhari 1919 • Ebu Davud 2350"
+      },
+      {
+        q: "Koja dova je 100% potvrđena (hasen) za izgovor NAKON iftara?",
+        opts: ["Allahumme leke sumtu...", "Zehebez-zame'u vebtelletil-'uruku, ve sebetel-edžru in ša Allah", "Nema nikakve dove"],
+        ans: 1,
+        expl: "Dova „Zehebez-zame'u...“ je potvrđena kod Ebu Davuda (2357 — hasen), dok je „Allahumme leke sumtu...“ slabe predaje (da'if).",
+        src: "Ebu Davud 2357 (hasen po Albaniju)"
+      },
+      {
+        q: "Kakav je propis muzičkih instrumenata (me'azif) po Kur'anu, Sunnetu i sva 4 mezheba?",
+        opts: ["Dozvoljeni su kad god nema psovki", "Haram su (jedini izuzetak je deff za žene na svadbi/Bajramu)", "Mekruh su samo u džamiji"],
+        ans: 1,
+        expl: "Buhari (5590) jasno spominje zabranu me'azifa uz blud i alkohol, a sva četiri mezheba (hanefijski, malikijski, šafi'ijski, hanbelijski) složna su na zabrani.",
+        src: "Buhari 5590 • Buhari 5147 (izuzetak deff)"
+      },
+      {
+        q: "Šta je ispravno po Sunnetu učiniti kada neko preseli, umjesto pravljenja sedmine i četeresnice?",
+        opts: ["Porodica umrlog pravi veliku večeru 7. i 40. dan", "Komšije/rodbina spreme hranu ožalošćenoj porodici i dove za umrlog", "Unajmiti nekoga da za novac prouči hatmu"],
+        ans: 1,
+        expl: "Ashabi su okupljanje i pravljenje hrane kod porodice umrlog smatrali vrstom naricanja (Ibn Madže 1612). Sunnet je da komšije spreme hranu ožalošćenima.",
+        src: "Ibn Madže 1612 (sahih) • Ebu Davud 3132 (hasen)"
+      },
+      {
+        q: "Šta znači da je „zaklinjanje djecom ili životom“ mali širk?",
+        opts: ["Ništa strašno, samo uzrečica", "Zabranjeno je i spada u mali širk — zaklinje se samo Allahom", "Izvodi iz islama uvijek"],
+        ans: 1,
+        expl: "„Ko se zakune nečim mimo Allaha, učinio je kufr ili širk“ (mali širk ako ne veliča to stvorenje poput Allaha).",
+        src: "Ebu Davud 3251 (sahih) • Tirmizi 1535 • Buhari 2679"
+      },
+      {
+        q: "Kada si na Istihari (2 rekata + dova), da li moraš sanjati san da bi znao odgovor?",
+        opts: ["Da, mora se sanjati zelena ili bijela boja", "Ne — kreneš u ono što je razumno, pa će ti Allah olakšati ili odvratiti", "Klanja se 7 noći dok ne dođe san"],
+        ans: 1,
+        expl: "Nema nijednog dokaza o obaveznim snovima kod Istihare. Konsultuj učene/iskusne, klanjaj Istiharu i kreni — Allah će ti olakšati ako je hajr.",
+        src: "Buhari 6382 • Ibn Tejmijje • Ibn Baz"
+      },
+      {
+        q: "Kakav je propis čestitanja tuđih vjerskih praznika (Božić, Uskrs itd.)?",
+        opts: ["Dozvoljeno je radi dobrih odnosa", "Zabranjeno po konsenzusu uleme, ali prema komšijama budi pravedan i ljubazan", "Obavezno je na poslu"],
+        ans: 1,
+        expl: "Ibnul-Kajjim prenosi konsenzus da je zabranjeno čestitati vjerske praznike kufra, dok Kur'an (El-Mumtehine, 8) naređuje pravednost i lijep odnos prema miroljubivim nemuslimanima.",
+        src: "El-Furkan, 72 • El-Mumtehine, 8 • Ibnul-Kajjim"
+      },
+      {
+        q: "Koji je ispravan redoslijed poslije Ramazana ako imaš propuštenih dana (kazu) i želiš postiti 6 dana Ševvala?",
+        opts: ["Svejedno je šta ćeš prvo", "Prvo napostiš propuštene dane (kazu), pa onda 6 dana Ševvala", "Postiš samo 6 dana Ševvala bez kaze"],
+        ans: 1,
+        expl: "Hadis kaže: „Ko isposti Ramazan, pa doda 6 dana Ševvala...“ — po stavu Ibn Baza i Ibn Usejmina prvo se završava dug Ramazana (kaza).",
+        src: "Sahih Muslim 1164 • Ibn Usejmin"
+      },
+      {
+        q: "Koji je osnovni uslov za primanje svakog ibadeta kod Allaha?",
+        opts: ["Da bude težak i dug", "Samo dobra namjera u srcu", "Ihlas (iskrenost radi Allaha) + Mutabe'a (slijeđenje Sunneta)"],
+        ans: 2,
+        expl: "El-Fudajl ibn Ijad kaže za El-Mulk, 2: ako je djelo iskreno a nije po Sunnetu — ne prima se; i ako je po Sunnetu a nije iskreno — ne prima se.",
+        src: "El-Kehf, 110 • El-Mulk, 2 • Buhari 2697"
+      }
+    ];
+
+    let quizState = { pool: [], idx: 0, score: 0, answered: false };
+    function updateQuizBestUI() {
+      const best = safeGet("vk_quiz_best");
+      const sub = document.getElementById("quizBannerSub");
+      if (sub) sub.textContent = best ? `5 pitanja s dokazima • Najbolji rezultat: ${best}/5` : "Provjeri znanje kroz 5 pitanja s dokazima";
+    }
+    updateQuizBestUI();
+
+    function startQuizRound() {
+      const copy = [...QUIZ_BANK];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      quizState = { pool: copy.slice(0, 5), idx: 0, score: 0, answered: false };
+      renderQuizStep();
+    }
+
+    function renderQuizStep() {
+      const qObj = quizState.pool[quizState.idx];
+      quizState.answered = false;
+      document.getElementById("quizProgTxt").textContent = `Pitanje ${quizState.idx + 1} / ${quizState.pool.length}`;
+      document.getElementById("quizScoreTxt").textContent = `Tačno: ${quizState.score}`;
+      const nextBtn = document.getElementById("quizNextBtn");
+      nextBtn.disabled = true;
+      nextBtn.textContent = quizState.idx === quizState.pool.length - 1 ? "Završi ✓" : "Sljedeće ›";
+
+      const box = document.getElementById("quizCardBox");
+      box.innerHTML = `
+        <div class="quiz-q">${escapeHtml(qObj.q)}</div>
+        <div class="quiz-opts">
+          ${qObj.opts.map((o, i) => `<button type="button" class="quiz-opt" data-qopt="${i}">${escapeHtml(o)}</button>`).join("")}
+        </div>
+        <div id="quizExplSlot"></div>
+      `;
+
+      box.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (quizState.answered) return;
+          quizState.answered = true;
+          const pick = Number(btn.dataset.qopt);
+          const isOk = pick === qObj.ans;
+          if (isOk) {
+            quizState.score++;
+            document.getElementById("quizScoreTxt").textContent = `Tačno: ${quizState.score}`;
+            if (navigator.vibrate) navigator.vibrate([12, 24, 12]);
+            showNurCelebrate(null, btn);
+          } else if (navigator.vibrate) navigator.vibrate(25);
+
+          box.querySelectorAll(".quiz-opt").forEach((b, i) => {
+            if (i === qObj.ans) b.classList.add("correct");
+            else if (i === pick) b.classList.add("wrong");
+            else b.classList.add("dim");
+          });
+          document.getElementById("quizExplSlot").innerHTML = `
+            <div class="quiz-expl">
+              <strong>${isOk ? "✓ Tačno!" : "✗ Pogrešno:"}</strong> ${escapeHtml(qObj.expl)}
+              <span class="s-src">${escapeHtml(qObj.src)}</span>
+            </div>
+          `;
+          nextBtn.disabled = false;
+        });
+      });
+    }
+
+    document.getElementById("openQuizBanner")?.addEventListener("click", () => { startQuizRound(); openModal(quizModal); });
+    document.getElementById("closeQuizBtn").addEventListener("click", () => closeModal(quizModal));
+    quizModal.addEventListener("click", e => { if (e.target === quizModal) closeModal(quizModal); });
+    document.getElementById("quizRestartBtn").addEventListener("click", () => { tapVib(); startQuizRound(); });
+    document.getElementById("quizNextBtn").addEventListener("click", () => {
+      tapVib();
+      if (quizState.idx >= quizState.pool.length - 1) {
+        const prevBest = Number(safeGet("vk_quiz_best") || 0);
+        if (quizState.score > prevBest) { safeSet("vk_quiz_best", String(quizState.score)); updateQuizBestUI(); }
+        showNurCelebrate(`Rezultat: ${quizState.score} / ${quizState.pool.length} • BarakAllahu fik!`, document.getElementById("quizCardBox"));
+        closeModal(quizModal);
+        return;
+      }
+      quizState.idx++;
+      renderQuizStep();
     });
 
     document.getElementById("closeGuideBtn").addEventListener("click", () => closeModal(guideModal));

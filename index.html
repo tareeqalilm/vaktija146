@@ -1164,6 +1164,201 @@
     html.ui-light .reset-btn { color: #b91c1c; }
     .reset-btn:active { transform: scale(0.98); }
 
+    /* Grafik namaza + Džuma stavka + Kaza + Print */
+    .p-stats-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--accent-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.13s var(--ease), background 0.18s;
+      flex-shrink: 0;
+    }
+    .p-stats-btn:active { transform: scale(0.92); background: var(--accent-soft); }
+
+    .vird-row.juma-row {
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+    }
+    .vird-row.juma-row .vird-txt { color: var(--gold); }
+    .vird-row.juma-row .vird-chk { border-color: rgba(251, 191, 36, 0.45); }
+    .vird-row.juma-row.done .vird-chk { background: var(--gold); border-color: var(--gold); color: #1a1200; }
+
+    .stat-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      padding: 9px 6px;
+      border-radius: 14px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .stat-num {
+      font-family: "Barlow Condensed", system-ui, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-light);
+      line-height: 1.05;
+    }
+    .stat-num.gold { color: var(--gold); }
+    .stat-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-top: 2px; }
+
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      padding: 14px 10px 10px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+      align-items: end;
+    }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .bar-cnt { font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+    .bar-track {
+      position: relative;
+      width: 100%;
+      max-width: 24px;
+      height: 112px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    html.ui-light .bar-track { background: rgba(0, 0, 0, 0.07); }
+    .bar-fill {
+      width: 100%;
+      height: 0%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent-light), var(--accent));
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bar-fill.full { background: linear-gradient(180deg, #fde68a, var(--gold)); }
+    .bar-day { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .bar-col.today .bar-day { color: var(--accent-light); }
+
+    .h-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 13px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+    }
+    .h-bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .h-bar-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+    .h-bar-top span:last-child { color: var(--accent-light); }
+    .h-bar-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    html.ui-light .h-bar-track { background: rgba(0, 0, 0, 0.08); }
+    .h-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .heat-wrap {
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+    }
+    .heat-head { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 9.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .heat-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    html.ui-light .heat-cell { background: rgba(0, 0, 0, 0.05); }
+    .heat-cell.empty { background: transparent; }
+    .heat-cell.today { border-color: var(--accent-border); color: var(--text-strong); }
+    .heat-cell.lv1 { background: hsla(var(--h), 70%, 54%, 0.16); color: var(--text); }
+    .heat-cell.lv2 { background: hsla(var(--h), 72%, 54%, 0.30); color: var(--text-strong); }
+    .heat-cell.lv3 { background: hsla(var(--h), 75%, 54%, 0.48); color: var(--text-strong); }
+    .heat-cell.lv4 { background: hsla(var(--h), 78%, 54%, 0.68); color: var(--text-strong); }
+    .heat-cell.lv5 { background: rgba(251, 191, 36, 0.28); border-color: rgba(251, 191, 36, 0.55); color: var(--gold); }
+    .stats-note { text-align: center; font-size: 10.5px; color: var(--muted); margin-top: 9px; line-height: 1.4; }
+
+    .kaza-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 18px;
+      margin: -4px 0 12px;
+    }
+    .kaza-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .kaza-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+    .kaza-ctrl { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .kaza-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .kaza-btn:active { transform: scale(0.9); background: var(--accent-soft); }
+    .kaza-val {
+      font-family: "Barlow Condensed", system-ui, sans-serif;
+      font-size: 21px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      min-width: 24px;
+      text-align: center;
+    }
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 24px;
+      border: none;
+      border-radius: 8px;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .print-btn:active { transform: scale(0.86); background: var(--accent-soft); color: var(--accent-light); }
+
+    @media print {
+      html, body { background: #fff !important; color: #000 !important; }
+      .bg-layer, .topbar, .dock, .nav-stepper, .print-btn, .modal-backdrop, .toast, .dev-hud, .month-insight [data-jump] { display: none !important; }
+      .app { max-width: 100% !important; padding: 8px !important; }
+      .glass, .month-card, .month-insight { background: #fff !important; border-color: #bbb !important; box-shadow: none !important; color: #000 !important; }
+      .month-table-wrap { height: auto !important; overflow: visible !important; }
+      table.month-tbl thead th { position: static !important; background: #eee !important; color: #000 !important; }
+      table.month-tbl td, table.month-tbl td:first-child, .m-main, .m-sub, .st-val, .st-lbl, .night-dur-row { color: #000 !important; }
+    }
+
     /* Jedinstveni elementi za Znanje (Ahlak trio + Dnevni vird + Slajder) */
     .adab-trio {
       display: grid;
@@ -2454,6 +2649,246 @@
     .book-auth { font-size: 11.5px; color: var(--accent-light); margin-top: 3px; font-weight: 600; }
     .book-sh { font-size: 11.3px; color: var(--muted); margin-top: 4px; line-height: 1.42; }
 
+    /* Hronološki brojevi i oznaka pročitanog u Znanju */
+    .bento-step {
+      position: absolute;
+      top: 11px;
+      left: 13px;
+      font-family: "Barlow Condensed", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-light);
+      opacity: 0.72;
+      letter-spacing: 0.5px;
+    }
+    .read-mark {
+      display: none;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-light);
+      opacity: 0.9;
+    }
+    html.show-read .acc-card.is-read .read-mark { display: inline-flex; }
+    .seerah-banner {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      margin-bottom: 10px;
+      background: radial-gradient(ellipse 90% 100% at 90% 15%, rgba(251, 191, 36, 0.16), transparent 64%),
+                  linear-gradient(145deg, var(--accent-soft), var(--surface-sub) 72%);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+    }
+    .seerah-meta { min-width: 0; position: relative; z-index: 1; }
+    .seerah-year {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .seerah-era { font-size: 14.5px; font-weight: 700; color: var(--text-strong); margin-top: 2px; line-height: 1.25; }
+    .seerah-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .seerah-art { width: 68px; height: 58px; flex-shrink: 0; opacity: 0.9; }
+
+    /* Interaktivna mapa: Krug Poslanika ﷺ */
+    .cn-map {
+      position: relative;
+      width: 100%;
+      max-width: 344px;
+      aspect-ratio: 320 / 296;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.12), transparent 58%),
+                  radial-gradient(circle at 18% 18%, var(--accent-soft), transparent 50%),
+                  var(--surface-sub);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .cn-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .cn-edge {
+      fill: none;
+      stroke: var(--border-top);
+      stroke-width: 1.35;
+      stroke-opacity: 0.34;
+      transition: stroke 0.25s ease, stroke-opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+    .cn-edge.halifa { stroke: var(--accent-light); stroke-opacity: 0.38; }
+    .cn-edge.fam { stroke: var(--gold); stroke-opacity: 0.36; }
+    .cn-edge.sah { stroke: var(--accent-light); stroke-dasharray: 3.5 3.5; stroke-opacity: 0.36; }
+    .cn-edge.dim { stroke-opacity: 0.08 !important; }
+    .cn-edge.lit {
+      stroke-opacity: 0.95 !important;
+      stroke-width: 2.3 !important;
+      filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.35));
+    }
+    .cn-edge.sah.lit { stroke-dasharray: 4.5 3.5; }
+
+    .cn-node {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(1);
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--glass-solid);
+      border: 1px solid var(--border-top);
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s var(--ease), opacity 0.22s ease, border-color 0.22s, box-shadow 0.22s, background 0.22s;
+      z-index: 2;
+    }
+    .cn-node:active { transform: translate(-50%, -50%) scale(0.92); }
+    .cn-node.core {
+      width: 58px;
+      height: 58px;
+      padding: 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Amiri", serif;
+      font-size: 25px;
+      line-height: 1;
+      color: #fde68a;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0.04) 64%, transparent 100%), var(--glass-solid);
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      box-shadow: 0 0 0 3px var(--glass-solid), 0 0 22px rgba(251, 191, 36, 0.24);
+      z-index: 3;
+    }
+    html.ui-light .cn-node.core {
+      color: #92400e;
+      text-shadow: none;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, rgba(255, 251, 235, 0.96) 72%), #fffbeb;
+      border-color: rgba(180, 83, 9, 0.55);
+      box-shadow: 0 0 0 3px var(--glass-solid), 0 4px 14px rgba(180, 83, 9, 0.16);
+    }
+    .cn-node.cat-halifa { border-color: var(--accent-border); color: var(--accent-light); }
+    .cn-node.cat-fam { border-color: rgba(251, 191, 36, 0.40); color: #fde68a; }
+    html.ui-light .cn-node.cat-fam { color: #b45309; }
+    .cn-node.dim { opacity: 0.36; }
+    .cn-node.linked { opacity: 1; }
+    .cn-node.selected {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.10);
+      background: var(--accent-soft);
+      border-color: var(--gold);
+      color: var(--text-strong);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18), 0 6px 16px rgba(0, 0, 0, 0.4);
+      z-index: 4;
+    }
+    .cn-node.core.selected {
+      color: #fef08a;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.26) 0%, rgba(251, 191, 36, 0.06) 64%, transparent 100%), var(--glass-solid);
+      box-shadow: 0 0 0 3px var(--glass-solid), 0 0 0 5px rgba(251, 191, 36, 0.22), 0 0 26px rgba(251, 191, 36, 0.32);
+    }
+
+    .cn-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      padding: 0 6px;
+      margin: -4px 0 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .k-prog-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 13px;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+    html.show-read .k-prog-strip:not(.hidden) { display: flex; }
+    .k-prog-lbl { font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .k-prog-track { flex: 1; height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .k-prog-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); transition: width 0.35s var(--ease); }
+    .k-prog-cnt { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-light); white-space: nowrap; }
+    .friday-mini {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin-top: 6px;
+      padding: 6px 10px 2px;
+      border: none;
+      border-top: 1px dashed rgba(251, 191, 36, 0.25);
+      background: none;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .friday-mini.hidden { display: none; }
+    .friday-mini:active { opacity: 0.72; }
+    .zk-calc-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .zk-in {
+      flex: 1;
+      min-width: 0;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .zk-in:focus { border-color: var(--accent-border); }
+    .zk-out {
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-light);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .cn-leg { display: inline-flex; align-items: center; gap: 5px; }
+    .cn-leg i { display: inline-block; width: 12px; height: 2px; border-radius: 99px; }
+    .cn-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .cn-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--accent-light);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cn-chip:active { transform: scale(0.94); background: var(--accent-soft); }
+    .cn-rel { font-size: 11.5px; font-weight: 600; color: var(--gold); margin-bottom: 6px; line-height: 1.35; }
+    .usul-pill .read-mark,
+    .adab-tile .read-mark {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      z-index: 2;
+    }
+
     /* Islamski Nur / Zvijezda efekat (bez konfeta, 120Hz) */
     .nur-burst {
       position: fixed;
@@ -2785,6 +3220,7 @@
           <div class="st-val" id="lastThird">--:--</div>
         </div>
         <div class="night-dur-row" id="dayNightDur">Obdanica: --h --m • Noć: --h --m</div>
+        <button type="button" class="friday-mini hidden" id="fridayMiniRow"></button>
       </div>
 
       <div class="glass daily-teaser" id="dailyTeaser" title="Otvori današnju pouku">
@@ -2803,6 +3239,10 @@
       <div class="date-nav">
         <div class="month-stack" id="monthTitle">Mjesec</div>
         <div class="nav-stepper">
+          <button type="button" class="print-btn" id="printMonthBtn" title="Štampaj / PDF" aria-label="Štampaj">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+          <span class="nav-sep"></span>
           <button type="button" class="nav-arrow" id="prevMonth" aria-label="Prethodni mjesec">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
@@ -3144,6 +3584,16 @@
             </div>
           </div>
 
+          <div class="glass acc-card salah-card" data-salah="eid_prayer">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+                <div><div class="acc-title">Bajram namaz</div><div class="acc-sub">2 rekata • 7+5 tekbira, bez ezana i bez nafile</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
           <div class="glass acc-card salah-card" data-salah="janazah">
             <div class="acc-top">
               <div class="acc-left">
@@ -3185,6 +3635,18 @@
             </div>
             <div class="bs-val" id="postRamVal">--</div>
             <div class="bs-sub" id="postRamSub">--</div>
+          </div>
+        </div>
+
+        <div class="glass kaza-strip" id="kazaStrip">
+          <div>
+            <div class="kaza-title">Kaza (dug posta Ramazana)</div>
+            <div class="kaza-sub">Propušteni dani za napostiti</div>
+          </div>
+          <div class="kaza-ctrl">
+            <button type="button" class="kaza-btn" id="kazaMinus" aria-label="Umanji">&minus;</button>
+            <span class="kaza-val" id="kazaVal">0</span>
+            <button type="button" class="kaza-btn" id="kazaPlus" aria-label="Povećaj">+</button>
           </div>
         </div>
 
@@ -3292,6 +3754,12 @@
       </div>
       <div class="k-search-res hidden" id="kSearchRes"></div>
 
+      <div class="glass k-prog-strip" id="kProgStrip">
+        <span class="k-prog-lbl">Put znanja</span>
+        <div class="k-prog-track"><div class="k-prog-fill" id="kProgFill"></div></div>
+        <span class="k-prog-cnt" id="kProgTxt">0 / 0</span>
+      </div>
+
       <div class="sub-tabs" id="kSubTabs" data-active="tevhid">
         <div class="sub-inner">
           <div class="sub-pill" id="kSubPill"></div>
@@ -3301,72 +3769,33 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 1: TEVHID & IMAN (4 Bento + 4 Iman + 4 Zaštita Tevhida) -->
+      <!-- SUB-TAB 1: TEVHID & IMAN (1. Temelj -> 2. Zaštita -> 3. Iman) -->
       <div id="ksubTevhid" class="gsub">
-        <div class="sec-head" style="margin-top:4px;"><span>Temelji Tevhida</span><span class="sec-meta">Spoznaja Allaha</span></div>
+        <div class="sec-head" style="margin-top:4px;"><span>1. Temelj: Spoznaja Allaha</span><span class="sec-meta">Počni ovdje</span></div>
         <div class="usul-strip">
           <div class="glass usul-pill acc-card" data-salah="usul_3">
+            <span class="bento-step">01</span><span class="read-mark">✓</span>
             <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">3 Temelja</div><div class="usul-sub">Islam • Iman • Ihsan</div></div>
+            <div class="usul-txt"><div class="usul-lbl">3 Temelja</div><div class="usul-sub">Gospodar • Vjera • Poslanik</div></div>
+          </div>
+          <div class="glass usul-pill acc-card" data-salah="shahadah_hakimiyyah">
+            <span class="bento-step">02</span><span class="read-mark">✓</span>
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><circle cx="12" cy="14" r="3"/><path d="M5 17l7 4 7-4"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Šehadet, Gajb i Sud</div><div class="usul-sub">Stubovi &amp; Allahovo pravo</div></div>
           </div>
           <div class="glass usul-pill acc-card" data-salah="tawheed_shirk">
+            <span class="bento-step">03</span><span class="read-mark">✓</span>
             <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">Tevhid i Širk</div><div class="usul-sub">Čisto srce • Granice</div></div>
+            <div class="usul-txt"><div class="usul-lbl">Tevhid i Širk</div><div class="usul-sub">3 vrste • 7 uslova • 4 pravila</div></div>
           </div>
           <div class="glass usul-pill acc-card" data-salah="asma_sifat">
+            <span class="bento-step">04</span><span class="read-mark">✓</span>
             <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span>
             <div class="usul-txt"><div class="usul-lbl">Allahova Imena</div><div class="usul-sub">Esma' ves-Sifat</div></div>
           </div>
-          <div class="glass usul-pill acc-card" data-salah="shahadah_hakimiyyah">
-            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><circle cx="12" cy="14" r="3"/><path d="M5 17l7 4 7-4"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">Šehadet, Gajb i Sud</div><div class="usul-sub">Allahovo pravo &amp; Nifak</div></div>
-          </div>
         </div>
 
-        <div class="sec-head"><span>6 Ruknova Imana</span><span class="sec-meta">4 teme</span></div>
-        <div class="acc-list">
-          <div class="glass acc-card salah-card" data-salah="iman_deep">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-9.2C1.2 8.2 3.2 4 7 4c2.1 0 3.7 1.1 5 2.7C13.3 5.1 14.9 4 17 4c3.8 0 5.8 4.2 4 7.8C18.5 16.65 12 21 12 21z"/></svg></span>
-                <div><div class="acc-title">Iman: rast, pad i srednji put</div><div class="acc-sub">Akida Ehli-sunneta naspram haridžija i murdžija</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="angels_books_prophets">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-                <div><div class="acc-title">Meleki, Knjige i Poslanici</div><div class="acc-sub">Kur'an kao Allahov govor • Ljubav prema Poslaniku ﷺ bez guluwa</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="akhira_qiyamah">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
-                <div><div class="acc-title">Kabur, Sudnji dan i Ahiret</div><div class="acc-sub">3 pitanja, Mizan, Havd, Sirat, Džennet i gledanje u Allaha</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="qadar_deep">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><line x1="3" y1="12" x2="21" y2="12"/></svg></span>
-                <div><div class="acc-title">Kader (Predodređenje) i Tevekkul</div><div class="acc-sub">4 stepena određenja • Odgovornost čovjeka i smirenost</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="sec-head"><span>Zaštita Tevhida od Širka</span><span class="sec-meta">4 teme</span></div>
+        <div class="sec-head"><span>2. Zaštita Tevhida od Širka</span><span class="sec-meta">4 teme</span></div>
         <div class="acc-list">
           <div class="glass acc-card salah-card" data-salah="tawassul_shafaah">
             <div class="acc-top">
@@ -3374,7 +3803,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
                 <div><div class="acc-title">Tevessul, Istigasa i Šefaat</div><div class="acc-sub">Šta je dozvoljeno u dovi, a šta širk ili novotarija</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -3384,7 +3813,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></span>
                 <div><div class="acc-title">Sihr, urok i praznovjerje</div><div class="acc-sub">Rukja po Sunnetu vs zapisi, amajlije i gatanje</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -3394,7 +3823,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
                 <div><div class="acc-title">10 Poništavača i Pravila Tekfira</div><div class="acc-sub">Jasan vanjski kufr vs skrivena pitanja uleme</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -3404,30 +3833,105 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
                 <div><div class="acc-title">Česte zamke: Nesvjesni kufr i širk</div><div class="acc-sub">Psovanje vjere, zaklinjanje, horoskop, crveni konac i sujevjerje</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span>3. Šest Ruknova Imana</span><span class="sec-meta">5 tema</span></div>
+        <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="iman_deep">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-9.2C1.2 8.2 3.2 4 7 4c2.1 0 3.7 1.1 5 2.7C13.3 5.1 14.9 4 17 4c3.8 0 5.8 4.2 4 7.8C18.5 16.65 12 21 12 21z"/></svg></span>
+                <div><div class="acc-title">Iman: rast, pad i srednji put</div><div class="acc-sub">Akida Ehli-sunneta naspram haridžija i murdžija</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="angels_books_prophets">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                <div><div class="acc-title">Meleki, Knjige i Poslanici</div><div class="acc-sub">Kur'an kao Allahov govor • Ljubav prema Poslaniku ﷺ bez guluwa</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="akhira_qiyamah">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+                <div><div class="acc-title">Kabur, Sudnji dan i Ahiret</div><div class="acc-sub">3 pitanja, Mizan, Havd, Sirat, Džennet i gledanje u Allaha</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="signs_hour">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span>
+                <div><div class="acc-title">10 Velikih predznaka Sudnjeg dana</div><div class="acc-sub">Dedždžal, silazak Isaa a.s., Je'džudž i Me'džudž, sunce sa zapada</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="qadar_deep">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><line x1="3" y1="12" x2="21" y2="12"/></svg></span>
+                <div><div class="acc-title">Kader (Predodređenje) i Tevekkul</div><div class="acc-sub">4 stepena određenja • Odgovornost čovjeka i smirenost</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SUB-TAB 2: MENHEDŽ & FIKH -->
+      <!-- SUB-TAB 2: MENHEDŽ, SIRA & FIKH -->
       <div id="ksubMenhedz" class="gsub hidden">
         <div class="usul-strip" style="margin-bottom:10px;">
           <div class="glass usul-pill bento-wide acc-card" data-salah="usul_sunnah">
+            <span class="read-mark">✓</span>
             <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">Izvori vjere, Sunnet i Bid'at</div><div class="usul-sub">Kur'an • Sunnet • Idžma' • Kako prepoznati novotariju i adabi hilafa</div></div>
+            <div class="usul-txt"><div class="usul-lbl">1. Izvori vjere, Sunnet i Bid'at</div><div class="usul-sub">Kur'an • Sunnet • Idžma' • Razumijevanje Selefa i adabi hilafa</div></div>
           </div>
         </div>
 
-        <div class="sec-head" style="margin-top:6px;"><span>Put Selefa, Savjet i Džemat</span><span class="sec-meta">3 teme</span></div>
+        <div class="glass coach-banner" id="openCircleBanner" style="margin-top:-2px;margin-bottom:6px;">
+          <div class="cb-left">
+            <span class="cb-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><line x1="6.7" y1="7.3" x2="9.7" y2="10"/><line x1="17.3" y1="7.3" x2="14.3" y2="10"/><line x1="6.7" y1="16.7" x2="9.7" y2="14"/><line x1="17.3" y1="16.7" x2="14.3" y2="14"/></svg></span>
+            <div>
+              <div class="cb-title">Krug Poslanika ﷺ (Mapa veza)</div>
+              <div class="cb-sub">4 halife, porodica, supruge i ključni ashabi • Dodirni čvor</div>
+            </div>
+          </div>
+          <span class="cb-pill">Mapa &#8250;</span>
+        </div>
+
+        <div class="sec-head" style="margin-top:6px;"><span>2. Put Selefa, Sira i Džemat</span><span class="sec-meta">5 tema</span></div>
         <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="seerah_summary">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+                <div><div class="acc-title">Život Poslanika ﷺ (Sira u 4 epohe)</div><div class="acc-sub">13 god. Tevhida u Mekki • Medina • Oprosni hadž • Osobine ﷺ</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
           <div class="glass acc-card salah-card" data-salah="sahabah_ummah">
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                 <div><div class="acc-title">Ashabi, Ulema i Džemat</div><div class="acc-sub">Prve 3 generacije • Poštovanje učenih • Slušanje u dobru</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -3437,7 +3941,17 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
                 <div><div class="acc-title">El-Vela' vel-Bera' i pravednost</div><div class="acc-sub">Lojalnost u vjeri • Pravedan odnos prema nemuslimanima</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="deviant_sects">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+                <div><div class="acc-title">Glavna zastranjivanja (Sekte)</div><div class="acc-sub">Haridžije, Murdžije i Ekstremni sufizam ukratko</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -3447,12 +3961,12 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
                 <div><div class="acc-title">Da'va, Savjet (En-Nasiha) i Odvraćanje od zla</div><div class="acc-sub">Mudrost u pozivanju, rukom / jezikom / srcem i redoslijed</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
         </div>
 
-        <div class="sec-head"><span>Česta pitanja i pojave</span><span class="sec-meta">4 teme</span></div>
+        <div class="sec-head"><span>3. Česta pitanja i pojave</span><span class="sec-meta">4 teme</span></div>
         <div class="acc-list">
           <div class="glass acc-card salah-card" data-salah="faq_music">
             <div class="acc-top">
@@ -3460,7 +3974,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></span>
                 <div><div class="acc-title">Muzika i pjesma u Islamu</div><div class="acc-sub">Stav 4 mezheba, Buhari 5590 i jedini izuzetak (deff)</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -3470,7 +3984,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg></span>
                 <div><div class="acc-title">Alkohol, droga, kladionica i blud</div><div class="acc-sub">Društveni harami koji razaraju vjeru, porodicu i nafaku</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -3480,7 +3994,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></span>
                 <div><div class="acc-title">Česte novotarije kod nas (BiH)</div><div class="acc-sub">Sedmine, četeresnice, učenje za novac, mevlud i običaji</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -3490,7 +4004,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
                 <div><div class="acc-title">Čestitanje tuđih vjerskih praznika</div><div class="acc-sub">Granica vjere naspram lijepog odnosa prema komšijama</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
         </div>
@@ -3596,6 +4110,7 @@
         <div class="p-streak">
           <span class="ps-lbl" id="pStreakTxt">Sedmica</span>
           <div class="ps-days" id="pStreakDays"></div>
+          <button type="button" class="p-stats-btn" id="openStatsBtn">Grafik &#8250;</button>
         </div>
       </div>
 
@@ -3801,6 +4316,14 @@
         <label for="showSecToggle">Sekunde na satu</label>
         <label class="switch">
           <input type="checkbox" id="showSecToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="showReadToggle">Oznake i napredak (Znanje)</label>
+        <label class="switch">
+          <input type="checkbox" id="showReadToggle" />
           <span class="slider"></span>
         </label>
       </div>
@@ -4110,6 +4633,51 @@
     </div>
   </div>
 
+  <!-- STATISTIKA NAMAZA MODAL -->
+  <div class="modal-backdrop" id="statsModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>Statistika namaza</h2>
+        <button type="button" class="close-btn" id="closeStatsBtn">Zatvori</button>
+      </div>
+      <div class="rk-switch" id="statsModeSwitch">
+        <button type="button" class="rk-btn active" data-stmode="week">Sedmica</button>
+        <button type="button" class="rk-btn" data-stmode="prayers">Po namazu</button>
+        <button type="button" class="rk-btn" data-stmode="month">Mjesec</button>
+      </div>
+      <div id="statsBody"></div>
+      <div class="stats-note">Čuvaju se samo podaci tekućeg mjeseca i zadnjih 7 dana — stariji mjeseci se automatski čiste radi štednje memorije.</div>
+    </div>
+  </div>
+
+  <!-- KRUG POSLANIKA ﷺ MODAL -->
+  <div class="modal-backdrop" id="circleModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>Krug Poslanika ﷺ</h2>
+        <button type="button" class="close-btn" id="closeCircleBtn">Zatvori</button>
+      </div>
+      <div class="rk-switch" style="gap:4px;">
+        <button type="button" class="rk-btn active" data-cflt="all" style="font-size:11px;padding:7px 2px;">Sve</button>
+        <button type="button" class="rk-btn" data-cflt="halifa" style="font-size:11px;padding:7px 2px;">4 Halife</button>
+        <button type="button" class="rk-btn" data-cflt="fam" style="font-size:11px;padding:7px 2px;">Porodica</button>
+        <button type="button" class="rk-btn" data-cflt="sah" style="font-size:11px;padding:7px 2px;">Ashabi</button>
+      </div>
+      <div class="cn-map" id="circleMap">
+        <svg class="cn-lines" id="circleLines" viewBox="0 0 320 296" preserveAspectRatio="none"></svg>
+        <div id="circleNodes"></div>
+      </div>
+      <div class="cn-legend">
+        <span class="cn-leg"><i style="background:var(--gold)"></i>Porodica / brak</span>
+        <span class="cn-leg"><i style="background:var(--accent-light)"></i>Halife</span>
+        <span class="cn-leg"><i style="border-top:2px dashed var(--accent-light)"></i>Ashabi / prenosioci</span>
+      </div>
+      <div id="circleDetail"></div>
+    </div>
+  </div>
+
   <div class="dev-hud hidden" id="devHud" title="Dodirni za detalje"></div>
   <div class="toast" id="toast"></div>
 
@@ -4146,6 +4714,7 @@
       patOpacity: 3.3,
       screenMode: "standalone",
       showSeconds: true,
+      showReadMarks: false,
       devHud: false
     };
 
@@ -4326,6 +4895,7 @@
       document.documentElement.classList.toggle("amoled", isAmoled);
       document.documentElement.classList.toggle("ui-bright", isBright);
       document.documentElement.classList.toggle("ui-light", isLight);
+      document.documentElement.classList.toggle("show-read", !!cfg.showReadMarks);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute("content", edgeHex);
 
@@ -4730,6 +5300,16 @@
       }
       document.getElementById("dayNightDur").innerHTML =
         `${ramPostPrefix}Obdanica: <strong>${fmtDurHM(dayMins)}</strong> • Noć: <strong>${fmtDurHM(nightMins)}</strong>`;
+
+      const friRow = document.getElementById("fridayMiniRow");
+      if (friRow) {
+        const isFri = target.getDay() === 5;
+        friRow.classList.toggle("hidden", !isFri);
+        if (isFri) {
+          friRow.innerHTML = `<span>✦ Džuma • El-Kehf • Sahat dove: <strong>${formatHM(times[4].h - 1)}–${formatHM(times[4].h)}</strong></span><span>&#8250;</span>`;
+          friRow.onclick = () => document.getElementById("fridayGuideCard")?.click();
+        }
+      }
 
       // Današnji termini zabrane nafile u Vodiču
       const sunH = times[1].h, dhuhrH = times[2].h, magH = times[4].h;
@@ -5329,6 +5909,7 @@
     const patOpField = document.getElementById("patOpField");
     const screenIn = document.getElementById("screenMode");
     const showSecIn = document.getElementById("showSecToggle");
+    const showReadIn = document.getElementById("showReadToggle");
     const sourceIn = document.getElementById("calcSource");
     const ramIn = document.getElementById("ramadanMode");
     const devHudIn = document.getElementById("devHudToggle");
@@ -5351,6 +5932,7 @@
       patOpField.classList.toggle("is-disabled", cfg.bgPattern === "none");
       screenIn.value = cfg.screenMode || "standalone";
       showSecIn.checked = cfg.showSeconds !== false;
+      showReadIn.checked = !!cfg.showReadMarks;
       sourceIn.value = cfg.calcSource;
       ramIn.value = cfg.ramadanMode;
       devHudIn.checked = !!cfg.devHud;
@@ -5526,9 +6108,23 @@
     enableSubSwipe("guideView", ["rekati", "namaz", "post"], () => activeSubTab, switchGSub);
     enableSubSwipe("knowledgeView", ["tevhid", "menhedz", "ahlak"], () => activeKSubTab, switchKSub);
 
-    // Dnevni Sunnet Vird (resetuje se automatski svaki dan)
+    // Dnevni Sunnet Vird + automatski Džuma mod petkom (resetuje se svaki dan)
     (function initDailyVird() {
       const n = new Date();
+      const vList = document.getElementById("virdList");
+      if (n.getDay() === 5 && vList && !vList.querySelector('[data-vird="kehf"]')) {
+        vList.insertAdjacentHTML("afterbegin", `
+          <div class="vird-row juma-row" data-vird="kehf">
+            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="vird-txt">Sura El-Kehf (Džuma)</span>
+            <span class="vird-meta">Petak</span>
+          </div>`);
+        const vSub = vList.closest(".vird-card")?.querySelector(".vird-sub");
+        if (vSub) {
+          const t = getTodayArrSafe();
+          vSub.textContent = `Džuma mubarek • Sahat dove: ${formatHM(t[4].h - 1)}–${formatHM(t[4].h)}`;
+        }
+      }
       const vKey = `vk_vird_${n.getFullYear()}_${n.getMonth()+1}_${n.getDate()}`;
       let state = {};
       try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
@@ -5560,11 +6156,187 @@
         });
       });
       paintVird();
+      window.markDailyVirdDone = (key) => {
+        if (!key || state[key]) return;
+        state[key] = true;
+        safeSet(vKey, JSON.stringify(state));
+        paintVird();
+      };
     })();
 
     document.getElementById("openHadithFromK")?.addEventListener("click", () => {
       document.getElementById("openHadithBtn")?.click();
     });
+
+    // Kaza brojač propuštenih dana posta
+    (function initKaza() {
+      const valEl = document.getElementById("kazaVal");
+      if (!valEl) return;
+      let count = Math.max(0, parseInt(safeGet("vk_kaza_count") || "0", 10) || 0);
+      const paint = () => { valEl.textContent = String(count); safeSet("vk_kaza_count", String(count)); };
+      paint();
+      document.getElementById("kazaMinus")?.addEventListener("click", () => {
+        if (count <= 0) return;
+        count--;
+        paint();
+        if (count === 0) showNurCelebrate("Elhamdulillah! Dug posta izmiren ✓", valEl);
+        else { tapVib(); showToast(`Kaza • Preostalo ${count}`); }
+      });
+      document.getElementById("kazaPlus")?.addEventListener("click", () => {
+        count = Math.min(365, count + 1);
+        tapVib();
+        paint();
+      });
+    })();
+
+    // Štampanje / PDF mjesečne vaktije
+    document.getElementById("printMonthBtn")?.addEventListener("click", () => {
+      tapVib();
+      window.print();
+    });
+
+    // Automatsko čišćenje starih zapisa namaza (čuva tekući mjesec + zadnjih 7 dana)
+    (function pruneOldPrayerLogs() {
+      try {
+        const now = new Date();
+        const curY = now.getFullYear(), curM = now.getMonth() + 1;
+        const cut = new Date(now); cut.setHours(0, 0, 0, 0); cut.setDate(cut.getDate() - 7);
+        const del = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          const m = k.match(/^vk_prayers_(\d{4})_(\d{1,2})_(\d{1,2})$/);
+          if (!m) continue;
+          const y = +m[1], mo = +m[2], d = +m[3];
+          const dt = new Date(y, mo - 1, d);
+          if (!(y === curY && mo === curM) && dt < cut) del.push(k);
+        }
+        del.forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+    })();
+
+    // === ANIMIRANI GRAFIK NAMAZA (#statsModal — 3 moda + swipe) ===
+    const statsModal = document.getElementById("statsModal");
+    let statsMode = "week";
+    const P_KEYS = ["sabah", "podne", "ikindija", "aksam", "jacija"];
+    const P_NAMES = ["Sabah", "Podne", "Ikindija", "Akšam", "Jacija"];
+
+    function readPrayerDayObj(dt) {
+      try {
+        const raw = safeGet(`vk_prayers_${dt.getFullYear()}_${dt.getMonth()+1}_${dt.getDate()}`);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    function countDayDone(obj) { return P_KEYS.reduce((s, k) => s + (obj[k] ? 1 : 0), 0); }
+
+    function renderStats(mode, dirCls) {
+      statsMode = mode || statsMode;
+      document.querySelectorAll("[data-stmode]").forEach(b => b.classList.toggle("active", b.dataset.stmode === statsMode));
+      const box = document.getElementById("statsBody");
+      const n = new Date(); n.setHours(12, 0, 0, 0);
+      const y = n.getFullYear(), m = n.getMonth(), todayD = n.getDate();
+
+      let html = "";
+      if (statsMode === "week") {
+        const dLbls = ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"];
+        const dow = (n.getDay() + 6) % 7;
+        const mon = new Date(n); mon.setDate(n.getDate() - dow);
+        let tot = 0, fullDays = 0, cols = "";
+        for (let i = 0; i < 7; i++) {
+          const dt = new Date(mon); dt.setDate(mon.getDate() + i);
+          const cnt = countDayDone(readPrayerDayObj(dt));
+          tot += cnt;
+          if (cnt === 5) fullDays++;
+          const pct = (cnt / 5) * 100;
+          cols += `<div class="bar-col ${i === dow ? "today" : ""}">
+            <span class="bar-cnt">${cnt}/5</span>
+            <div class="bar-track"><div class="bar-fill ${cnt === 5 ? "full" : ""}" data-h="${pct}"></div></div>
+            <span class="bar-day">${dLbls[i]}</span>
+          </div>`;
+        }
+        let streak = 0; const cur = new Date(n);
+        if (countDayDone(readPrayerDayObj(cur)) < 5) cur.setDate(cur.getDate() - 1);
+        for (let i = 0; i < 40; i++) { if (countDayDone(readPrayerDayObj(cur)) < 5) break; streak++; cur.setDate(cur.getDate() - 1); }
+
+        html = `<div class="stat-trio">
+            <div class="stat-box"><div class="stat-num">${tot}</div><div class="stat-lbl">Sedmica</div></div>
+            <div class="stat-box"><div class="stat-num gold">${fullDays}</div><div class="stat-lbl">Dana 5/5</div></div>
+            <div class="stat-box"><div class="stat-num">${streak}d</div><div class="stat-lbl">Niz</div></div>
+          </div>
+          <div class="bar-chart">${cols}</div>`;
+      } else if (statsMode === "prayers") {
+        const totals = [0, 0, 0, 0, 0];
+        for (let d = 1; d <= todayD; d++) {
+          const obj = readPrayerDayObj(new Date(y, m, d));
+          P_KEYS.forEach((k, idx) => { if (obj[k]) totals[idx]++; });
+        }
+        const rows = P_KEYS.map((k, idx) => {
+          const pct = Math.round((totals[idx] / Math.max(1, todayD)) * 100);
+          return `<div class="h-bar-row">
+            <div class="h-bar-top"><span>${P_NAMES[idx]}</span><span>${totals[idx]}/${todayD} (${pct}%)</span></div>
+            <div class="h-bar-track"><div class="h-bar-fill" data-w="${pct}"></div></div>
+          </div>`;
+        }).join("");
+        html = `<div class="h-bar-list">${rows}</div>`;
+      } else {
+        const daysInM = new Date(y, m + 1, 0).getDate();
+        const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
+        let cells = "";
+        for (let i = 0; i < firstDow; i++) cells += `<div class="heat-cell empty"></div>`;
+        let mTot = 0, mFull = 0;
+        for (let d = 1; d <= daysInM; d++) {
+          const cnt = countDayDone(readPrayerDayObj(new Date(y, m, d)));
+          mTot += cnt; if (cnt === 5) mFull++;
+          cells += `<div class="heat-cell ${cnt ? "lv" + cnt : ""} ${d === todayD ? "today" : ""}">${d}</div>`;
+        }
+        html = `<div class="stat-trio">
+            <div class="stat-box"><div class="stat-num">${mTot}</div><div class="stat-lbl">Ovaj mj.</div></div>
+            <div class="stat-box"><div class="stat-num gold">${mFull}</div><div class="stat-lbl">Dana 5/5</div></div>
+            <div class="stat-box"><div class="stat-num">${Math.round((mTot / (todayD * 5)) * 100)}%</div><div class="stat-lbl">Prosjek</div></div>
+          </div>
+          <div class="heat-wrap">
+            <div class="heat-head"><span>P</span><span>U</span><span>S</span><span>Č</span><span>P</span><span>S</span><span>N</span></div>
+            <div class="heat-grid">${cells}</div>
+          </div>`;
+      }
+
+      box.className = dirCls || "";
+      box.innerHTML = html;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        box.querySelectorAll(".bar-fill[data-h]").forEach(el => el.style.height = `${el.dataset.h}%`);
+        box.querySelectorAll(".h-bar-fill[data-w]").forEach(el => el.style.width = `${el.dataset.w}%`);
+      }));
+    }
+
+    document.getElementById("openStatsBtn")?.addEventListener("click", () => { tapVib(); renderStats("week"); openModal(statsModal); });
+    document.getElementById("closeStatsBtn").addEventListener("click", () => closeModal(statsModal));
+    statsModal.addEventListener("click", e => { if (e.target === statsModal) closeModal(statsModal); });
+
+    const ST_ORDER = ["week", "prayers", "month"];
+    document.querySelectorAll("[data-stmode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.stmode;
+        if (next === statsMode) return;
+        const anim = ST_ORDER.indexOf(next) > ST_ORDER.indexOf(statsMode) ? "sheet-body-r" : "sheet-body-l";
+        tapVib(); renderStats(next, anim);
+      });
+    });
+    (function initStatsSwipe() {
+      const sb = document.getElementById("statsBody");
+      let sx = 0, sy = 0, st = 0;
+      sb.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+      }, { passive: true });
+      sb.addEventListener("touchend", e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy, dt = Date.now() - st;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.45 && (dt < 550 || Math.abs(dx) > 75)) {
+          const i = ST_ORDER.indexOf(statsMode), ni = dx < 0 ? i + 1 : i - 1;
+          if (ni >= 0 && ni < ST_ORDER.length) document.querySelector(`[data-stmode="${ST_ORDER[ni]}"]`)?.click();
+        }
+      }, { passive: true });
+    })();
 
     // Praćenje 5 dnevnih farz namaza (resetuje se svaki dan)
     (function initDailyPrayers() {
@@ -5646,7 +6418,7 @@
         { title: "Jacija", sub: "Šejh Elvedin Pezić / Sunnet prikaz", url: "https://www.youtube.com/watch?v=3YPqWR4ffvI" }
       ],
       teorija: [
-        { title: "Ispravna akida, temelj vjere)", sub: "Šejh Zijad Ljakić", url: "https://www.youtube.com/watch?v=7KiTp-wRyF0" },
+        { title: "Ispravna akida, temelj vjere", sub: "Šejh Zijad Ljakić", url: "https://www.youtube.com/watch?v=7KiTp-wRyF0" },
         { title: "Kako klanjati namaz - Teoretski dio", sub: "Šejh Elvedin Pezić", url: "https://www.youtube.com/watch?v=eWa7x_3z_jM" },
         { title: "Tevhid rububijjet", sub: "Šejh Zijad Ljakić", url: "https://www.youtube.com/watch?v=yjk846-UqYc" },
         { title: "Tri poglavlja o tevhidu", sub: "Šejh Zijad Ljakić", url: "https://www.youtube.com/watch?v=mZ2uJKYUtCE" }
@@ -5680,6 +6452,131 @@
         return `<div class="yt-card">${media}<div class="yt-info"><div><div class="yt-title">${escapeHtml(v.title)}</div><div class="yt-sub">${escapeHtml(v.sub)}</div></div>${extBtn}</div></div>`;
       }).join("");
       return sw + `<div class="sheet-note">Video se učitava <strong>tek kad ga pokreneš</strong> (0% usporavanja stranice i štedi bateriju/internet).</div><div class="yt-list">${cards}</div>`;
+    }
+
+    function buildSeerahView(tab) {
+      const sw = `<div class="rk-switch" style="gap:4px;">
+        <button type="button" class="rk-btn ${tab==="makkah"?"active":""}" data-tabv="makkah" style="font-size:10.8px;padding:7px 2px;">Mekka (13g)</button>
+        <button type="button" class="rk-btn ${tab==="madinah"?"active":""}" data-tabv="madinah" style="font-size:10.8px;padding:7px 2px;">Medina (10g)</button>
+        <button type="button" class="rk-btn ${tab==="farewell"?"active":""}" data-tabv="farewell" style="font-size:10.8px;padding:7px 2px;">Oprosni hadž</button>
+        <button type="button" class="rk-btn ${tab==="traits"?"active":""}" data-tabv="traits" style="font-size:10.8px;padding:7px 2px;">Osobine &amp; Knjige</button>
+      </div>`;
+
+      const mkBanner = (yr, title, sub, svg) => `
+        <div class="seerah-banner">
+          <div class="seerah-meta">
+            <div class="seerah-year">${yr}</div>
+            <div class="seerah-era">${title}</div>
+            <div class="seerah-sub">${sub}</div>
+          </div>
+          <svg class="seerah-art" viewBox="0 0 80 64" fill="none">${svg}</svg>
+        </div>`;
+
+      if (tab === "makkah") {
+        const art = `<path d="M8 52 Q40 42 72 52" stroke="var(--accent-border)" stroke-width="1.5"/>
+          <rect x="24" y="24" width="30" height="24" rx="2" fill="var(--glass-solid)" stroke="var(--accent-light)" stroke-width="1.4"/>
+          <path d="M24 31 H54" stroke="var(--gold)" stroke-width="2.4"/>
+          <path d="M62 11 A6 6 0 1 0 68 19 A4.8 4.8 0 1 1 62 11 Z" fill="var(--gold)" opacity="0.88"/>
+          <circle cx="16" cy="14" r="1.4" fill="var(--accent-light)" opacity="0.7"/>
+          <circle cx="48" cy="10" r="1.1" fill="var(--gold)" opacity="0.65"/>`;
+        return sw +
+          mkBanner("571. – 622. g.n.e.", "Mekkanski period (13 godina)", "Izgradnja čistog Tevhida, sabura i čvrstog temelja vjere", art) +
+          `<div class="sheet-note"><strong>Najvažnija pouka Mekke:</strong> Poslanik ﷺ je punih <strong>13 godina</strong> pozivao prvenstveno u <strong>Tevhid</strong> i čišćenje srca od kipova — prije propisivanja posta, zekata i džihada. Bez zdravog temelja ništa ne opstaje!</div>` +
+          stepHtml("1. Godina slona i mladost (0–40. god.)", "t-cond", "Es-Sadik el-Emin",
+            "Rođen u Mekki u plemenu Kurejš kao siroče (otac Abdullah preselio prije rođenja, majka Amina u 6. god.). Brigu preuzimaju djed Abdul-Muttalib pa amidža Ebu Talib. Punih 40 godina poznat kao <strong>Istinoljubivi i Povjerljivi</strong>, čuvan od kipova i predislamskih poroka.",
+            "El-Fil, 1–5 • Buhari 3851") +
+          stepHtml("2. Prva objava u pećini Hira (40. god.)", "t-sunnah", "El-'Alek, 1–5",
+            "Melek Džibril a.s. donosi prve ajete: <em>„Čitaj u ime Gospodara tvoga Koji stvara!“</em> Dršćući se vraća <strong>Hatidži r.a.</strong>, koja ga tješi: <em>„Nikad te Allah neće poniziti — održavaš rodbinske veze, pomažeš nemoćne i poštuješ gosta.“</em> Vereka ibn Nevfel potvrđuje da je to isti <em>Namus</em> (Objava) koji je dolazio Musau a.s.",
+            "Buhari 3 • Muslim 160") +
+          stepHtml("3. Tajna (3g) i javna da'va — iskušenja", "t-wajib", "Sabur prvih",
+            "• <strong>Prvi vjernici:</strong> Hatidža r.a., Ebu Bekr es-Siddik, Alija ibn Ebi Talib i Zejd ibn Harise r.a.<br>" +
+            "• <strong>Teška mučenja i bojkot:</strong> Slabiji muslimani trpe bičevanja i žegu (Bilal r.a.: <em>„Ehad, Ehad!“</em>; Sumejja r.a. — prvi šehid islama). Čitav rod Benu Hašim biva 3 godine izolovan u dolini Ebu Taliba.",
+            "Buhari 3851 • El-Muddessir, 1–5") +
+          stepHtml("4. Abesinija, Godina tuge i Ta'if", "t-rukn", "10. god. poslanstva",
+            "Dvije grupe ashaba sele pravednom vladaru Nedžašiju (Abesinija). U 10. god. poslanstva preseljavaju <strong>Hatidža r.a.</strong> i amidža <strong>Ebu Talib</strong> (<em>Godina tuge</em>). U Ta'ifu ga kamenuju dok mu sandale ne natopi krv — melek planina nudi da ih zdrobi, a Poslanik ﷺ kaže: <strong>„Ne, nego se nadam da će Allah iz njihovog potomstva izvesti one koji će samo Njega obožavati!“</strong>",
+            "Buhari 3231 • Muslim 1795") +
+          stepHtml("5. Isra' i Mi'radž & Prisege na Akabi", "t-sunnah", "Propisan namaz",
+            "• <strong>Isra' i Mi'radž:</strong> Noćno putovanje od Mekke do Mesdžidul-Aksaa i uzdignuće iznad sedam nebesa — <strong>5 dnevnih namaza propisano direktno bez posrednika!</strong><br>" +
+            "• <strong>1. i 2. prisega na Akabi:</strong> Prvi muslimani iz Jesriba (Medine) prihvataju islam i obećavaju zaštitu Poslaniku ﷺ.",
+            "El-Isra', 1 • Buhari 349, 3851 • Muslim 162");
+      }
+
+      if (tab === "madinah") {
+        const art = `<path d="M10 52 H70" stroke="var(--accent-border)" stroke-width="1.5"/>
+          <path d="M22 52 V34 Q40 12 58 34 V52" fill="var(--accent-soft)" stroke="var(--accent-light)" stroke-width="1.4"/>
+          <rect x="35" y="39" width="10" height="13" rx="5" fill="var(--glass-solid)" stroke="var(--gold)" stroke-width="1.2"/>
+          <path d="M40 14 V20" stroke="var(--gold)" stroke-width="1.6"/>
+          <circle cx="40" cy="12" r="2.2" fill="var(--gold)"/>
+          <path d="M14 52 V30 M66 52 V30" stroke="var(--accent-light)" stroke-width="2" stroke-linecap="round"/>`;
+        return sw +
+          mkBanner("1. – 9. h.g.", "Medinski period (10 godina)", "Izgradnja ummeta, zakonodavstvo, bitke i pobjeda istine", art) +
+          stepHtml("1. Hidžra, pećina Sevr & Prvi temelji (1. h.g.)", "t-sunnah", "Izgradnja",
+            "• <strong>Pećina Sevr:</strong> Ebu Bekr r.a. strahuje da će ih pronaći, a Poslanik ﷺ ga smiruje: <em>„Ne tuguj, Allah je s nama!“</em> (<em>Et-Tevbe, 40</em>).<br>" +
+            "• <strong>Tri prva koraka u Medini:</strong> <strong>1) gradnja džamije</strong> (srce zajednice), <strong>2) bratimljenje muhadžira i ensarija</strong>, <strong>3) Medinska povelja</strong>. Propisuju se ezan, post Ramazana, zekat i promjena Kible ka Mekki.",
+            "Et-Tevbe, 40 • Buhari 3653, 3851, 3906") +
+          stepHtml("2. Bitka na Bedru (2. h.g. — Jevmul-Furkan)", "t-sunnah", "319 vs 1000",
+            "17. Ramazana 2. h.g. muslimani (~313–319 ashaba) susreću ~1000 opremljenih Kurejšija. Poslanik ﷺ podignutih ruku moli Allaha dok mu ogrtač ne padne s ramena — <strong>Allah šalje meleke u pomoć</strong> i daje jasnu pobjedu istine nad laži.",
+            "El-Enfal, 9–17 • Sahih Muslim 1763") +
+          stepHtml("3. Uhud (3. h.g.) & Hendek (5. h.g.)", "t-wajib", "Velike pouke",
+            "• <strong>Uhud (pouka pokornosti):</strong> 50 strijelaca dobija jasnu naredbu da ne napuštaju brdo. Kad je većina sišla po plijen, tok bitke se okrenuo — 70 šehida (među njima Hamza r.a.) i ranjeni Poslanik ﷺ.<br>" +
+            "• <strong>Hendek (Ahzab):</strong> Na prijedlog <strong>Selmana el-Farisija r.a.</strong> kopaju rov oko Medine. Savez od ~10.000 ljudi opsjeda Medinu dok Allah ne pošalje jak vjetar i vojske nevidljive.",
+            "Ali Imran, 152 • Buhari 3039, 4109 • El-Ahzab, 9–25") +
+          stepHtml("4. Ugovor na Hudejbijji (6. h.g.)", "t-cond", "Fethan mubina",
+            "Prividno „težak“ mirovni ugovor od 10 godina — koji Allah naziva <strong>jasnom pobjedom</strong> (<em>El-Feth, 1</em>). U godinama mira ljudi masovno ulaze u islam više nego tokom svih dotadašnjih godina zajedno.",
+            "El-Feth, 1 • Buhari 2731, 4172") +
+          stepHtml("5. Oslobođenje Mekke (8. h.g. — Fethul-Mekke)", "t-sunnah", "Milost i Tevhid",
+            "10.000 ashaba mirno ulazi u Mekku. Poslanik ﷺ spuštene glave iz poniznosti zahvaljuje Allahu, <strong>ruši 360 kipova oko Kabe</strong> učeći: <em>„Došla je istina, a nestalo je laži!“</em> (<em>El-Isra', 81</em>) i daje opću amnestiju bivšim neprijateljima.",
+            "El-Isra', 81 • Buhari 2478, 4280 • Muslim 1780") +
+          stepHtml("6. Hunejn (8. h.g.) & Tebuk (9. h.g.)", "t-wajib", "Uzdizanje islama",
+            "Na <strong>Hunejnu</strong> (12.000 muslimana) pouka da pobjeda nije u brojnosti nego samo od Allaha (<em>Et-Tevbe, 25–26</em>). Godine 9. h.g. slijedi teški pohod na <strong>Tebuk</strong> i godina delegacija — čitavo Arapsko poluostrvo ulazi u islam.",
+            "Et-Tevbe, 25–26 • Buhari 4315");
+      }
+
+      if (tab === "farewell") {
+        const art = `<path d="M8 52 L34 26 L46 38 L58 28 L72 52 Z" fill="var(--accent-soft)" stroke="var(--accent-light)" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="58" cy="14" r="7" fill="var(--gold)" fill-opacity="0.22" stroke="var(--gold)" stroke-width="1.3"/>
+          <path d="M40 6 V11 M71 14 H67 M49 14 H45" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round"/>`;
+        return sw +
+          mkBanner("10. – 11. h.g.", "Oprosni hadž i Preseljenje", "Upotpunjenje vjere, Oprosna hutba i zadnji savjeti", art) +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Upotpunjenje vjere na Arefatu (10. h.g.)</div><span class="s-tag t-rukn">El-Ma'ide, 3</span></div>` +
+          `<div class="ar-line">الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا</div>` +
+          `<div class="s-step-body">Objavljeno petkom na Arefatu pred preko 100.000 ashaba. Vjera je ovim zauvijek <strong>upotpunjena i zapečaćena</strong> — niko nakon ovog nema pravo uvoditi novotarije niti oduzimati od Šerijata.<span class="s-src">El-Ma'ide, 3 • Sahih Buhari 45</span></div></div>` +
+          stepHtml("2. Oprosna hutba (Vječna oporuka)", "t-sunnah", "Muslim 1218",
+            "• <strong>Svetost života, časti i imetka:</strong> kao svetost tog dana, mjeseca i Mekke.<br>" +
+            "• <strong>Ukidanje kamate i osvete</strong> iz doba neznanja.<br>" +
+            "• <strong>Prava žena:</strong> <em>„Bojte se Allaha u pogledu žena!“</em><br>" +
+            "• <strong>Jednakost ljudi:</strong> prednost je samo u bogobojaznosti (<em>takva</em>).<br>" +
+            "• <strong>Sidro spasa:</strong> <em>„Ostavio sam vam Allahovu Knjigu — ako je se budete držali, nikad nećete zalutati!“</em>",
+            "Sahih Muslim 1218 • Buhari 1739") +
+          stepHtml("3. Zadnji dani & opomena o kaburovima", "t-rukn", "Čuvanje Tevhida",
+            "Čak u smrtnoj bolesti Poslanik ﷺ opominje svoj ummet: <em>„Allah prokleo židove i kršćane — uzeli su grobove svojih vjerovjesnika za bogomolje!“</em> (čuvajući nas od širk-turbeta). Zadnje riječi: <strong>„Namaz, namaz, i oni koje posjedujete!“</strong>",
+            "Buhari 435, 1390 • Muslim 531 • Ebu Davud 5156 (sahih)") +
+          stepHtml("4. Preseljenje u 63. godini (11. h.g.)", "t-cond", "12. rebiul-evvel",
+            "Preselio u sobi Aiše r.a. u Medini. Ne ostavi ni dinara ni dirhema (<em>Muslim 1635</em>). Dok su ashabi bili u šoku, <strong>Ebu Bekr es-Siddik r.a.</strong> izađe i prouči:<br>" +
+            "<strong>„Ko je obožavao Muhammeda — Muhammed je zaista umro; a ko obožava Allaha — Allah je Živ i ne umire!“</strong> (<em>Ali Imran, 144</em>).",
+            "Ali Imran, 144 • Buhari 3668, 3851 • Muslim 1635");
+      }
+
+      const art = `<g transform="translate(40,32)">
+        <rect x="-15" y="-15" width="30" height="30" stroke="var(--accent-light)" stroke-width="1.3" fill="var(--accent-soft)"/>
+        <rect x="-15" y="-15" width="30" height="30" transform="rotate(45)" stroke="var(--gold)" stroke-width="1.3" fill="rgba(251,191,36,0.10)"/>
+        <circle r="4.5" fill="var(--gold)"/>
+      </g>`;
+      return sw +
+        mkBanner("Uzor ummeta ﷺ", "Osobine & Preporučene knjige", "Karakter Poslanika ﷺ, naš dug i pouzdana literatura", art) +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Ahlak i skromnost Poslanika ﷺ</div><span class="s-tag t-sunnah">El-Kalem, 4</span></div>` +
+        `<div class="ar-line">وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ</div>` +
+        `<div class="s-step-body">• <strong>U kući:</strong> Aiša r.a. reče da mu je ahlak bio Kur'an (<em>Muslim 746</em>); služio je svoju porodicu, krpio odjeću i sandale, a kad nastupi namaz izlazio bi u džemat (<em>Buhari 676</em>).<br>` +
+        `• <strong>Blagost:</strong> Nikad nije udario ženu niti slugu (<em>Muslim 2328</em>), niti se ikad svetio radi sebe lično (<em>Buhari 3560</em>).<span class="s-src">El-Kalem, 4 • Buhari 676, 3560 • Muslim 746, 2328</span></div></div>` +
+        stepHtml("2. Četiri prava & Ljubav bez novotarija", "t-wajib", "El-Usul es-Selase",
+          "• <strong>4 prava:</strong> pokornost naredbama, vjerovanje vijestima, ostavljanje zabrana i ibadet isključivo po njegovom Sunnetu (<em>El-Hašr, 7</em>).<br>" +
+          "• <strong>Prava ljubav:</strong> voljeti ga više od roditelja, djece i svih ljudi (<em>Buhari 15 • Muslim 44</em>), donositi salavat (1 salavat → 10 Allahovih blagoslova — <em>Muslim 408</em>), bez pretjerivanja/guluwa (<em>Buhari 3445</em>).",
+          "El-Hašr, 7 • Buhari 15, 3445 • Muslim 44, 408") +
+        `<div class="sec-head" style="margin:12px 4px 8px;"><span>Preporučene knjige za Siru</span><span class="sec-meta">Po Selefu</span></div>` +
+        `<div class="book-item"><span class="book-num">1</span><div class="book-body"><div class="book-top"><div class="book-name">Fusul fi siretir-Resul</div><span class="book-step">Početak</span></div><div class="book-auth">Hafiz Ibn Kesir (رحمه الله)</div><div class="book-sh">Kratak, čvrst i pregledan uvod u Siru iz pera velikog selefijskog učenjaka.</div></div></div>` +
+        `<div class="book-item"><span class="book-num">2</span><div class="book-body"><div class="book-top"><div class="book-name">Er-Rahikul-Mahtum (Zapečaćeni džennetski nektar)</div><span class="book-step">Klasik</span></div><div class="book-auth">Safijjurrahman el-Mubarekfuri (رحمه الله)</div><div class="book-sh">Najpoznatija cjelovita Sira za svakog muslimana — nagrađena i prevedena na bosanski.</div></div></div>` +
+        `<div class="book-item"><span class="book-num">3</span><div class="book-body"><div class="book-top"><div class="book-name">Es-Siretun-Nebevijje es-sahiha</div><span class="book-step">Sahih</span></div><div class="book-auth">Dr. Ekrem Dija' el-Umeri</div><div class="book-sh">Strogo filtrirana Sira po pravilima hadiskih učenjaka (samo sahih i hasen predaje).</div></div></div>` +
+        `<div class="book-item"><span class="book-num">4</span><div class="book-body"><div class="book-top"><div class="book-name">Zadul-me'ad fi hedji hajril-'ibad</div><span class="book-step">Dublje</span></div><div class="book-auth">Imam Ibnul-Kajjim el-Dževzijje (رحمه الله)</div><div class="book-sh">Fikh Sire: kako je Poslanik ﷺ klanjao, liječio, putovao, vodio dom i donosio odluke.</div></div></div>`;
     }
 
     function buildBosniaBidahView(tab) {
@@ -6291,15 +7188,23 @@
         sub: "Tačan redoslijed poslije selama (dodirni za brojač)",
         render: () => buildCounterAdhkar([
           {
-            title: "1. Istigfar (3×) i Allahumme entes-selam",
+            title: "1. Istigfar odmah poslije selama",
             count: 3,
-            ar: "أَسْتَغْفِرُ اللَّهَ (٣×) • اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
-            tr: "Estagfirullah (3×). Allahumme entes-selamu ve minkes-selam, tebarekte ja zel-dželali vel-ikram.",
-            mean: "Tražim oprost od Allaha (3×). Allahu, Ti si Mir i od Tebe je mir, uzvišen si Ti, Posjedniče veličine i plemenitosti.",
+            ar: "أَسْتَغْفِرُ اللَّهَ",
+            tr: "Estagfirullah (3×)",
+            mean: "Tražim oprost od Allaha (uči se 3 puta odmah nakon selama).",
             src: "Sahih Muslim 591"
           },
           {
-            title: "2. Tehlil i predavanje Allahu",
+            title: "2. Allahumme entes-selam",
+            count: 1,
+            ar: "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+            tr: "Allahumme entes-selamu ve minkes-selam, tebarekte ja zel-dželali vel-ikram.",
+            mean: "Allahu, Ti si Mir i od Tebe je mir, uzvišen si Ti, Posjedniče veličine i plemenitosti.",
+            src: "Sahih Muslim 591"
+          },
+          {
+            title: "3. Tehlil i predavanje Allahu",
             count: 1,
             ar: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
             tr: "La ilahe illallahu vahdehu la šerike leh, lehul-mulku ve lehul-hamdu ve huve 'ala kulli šej'in kadir. Allahumme la mani'a lima e'atajte ve la mu'tije lima mene'te ve la jenfe'u zel-džeddi minkel-džedd.",
@@ -6307,7 +7212,7 @@
             src: "Buhari 844 • Muslim 593"
           },
           {
-            title: "3. SubhanAllah",
+            title: "4. SubhanAllah",
             count: 33,
             ar: "سُبْحَانَ اللَّهِ",
             tr: "SubhanAllah",
@@ -6315,7 +7220,7 @@
             src: "Sahih Muslim 597"
           },
           {
-            title: "4. Elhamdulillah",
+            title: "5. Elhamdulillah",
             count: 33,
             ar: "الْحَمْدُ لِلَّهِ",
             tr: "Elhamdulillah",
@@ -6323,7 +7228,7 @@
             src: "Sahih Muslim 597"
           },
           {
-            title: "5. Allahu Ekber",
+            title: "6. Allahu Ekber",
             count: 33,
             ar: "اللَّهُ أَكْبَرُ",
             tr: "Allahu Ekber",
@@ -6331,7 +7236,7 @@
             src: "Sahih Muslim 597"
           },
           {
-            title: "6. Za upotpunjenje 100 (brisanjе grijeha)",
+            title: "7. Za upotpunjenje 100 (brisanjе grijeha)",
             count: 1,
             ar: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
             tr: "La ilahe illallahu vahdehu la šerike leh, lehul-mulku ve lehul-hamdu ve huve 'ala kulli šej'in kadir.",
@@ -6339,7 +7244,7 @@
             src: "Sahih Muslim 597"
           },
           {
-            title: "7. Ajetul-Kursija (El-Bekare, 255)",
+            title: "8. Ajetul-Kursija (El-Bekare, 255)",
             count: 1,
             ar: "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ",
             tr: "Allahu la ilahe illa huvel-Hajjul-Kajjum...",
@@ -6347,7 +7252,7 @@
             src: "Nesai el-Kubra 9848 (sahih po Albaniju)"
           },
           {
-            title: "8. El-Ihlas, El-Felek i En-Nas",
+            title: "9. El-Ihlas, El-Felek i En-Nas",
             count: 1,
             ar: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
             tr: "1× poslije svakog farza (a 3× poslije Sabaha i Akšama).",
@@ -6355,7 +7260,7 @@
             src: "Ebu Davud 1523 • Tirmizi 2903 (sahih)"
           },
           {
-            title: "9. Samo poslije Sabaha (nakon selama)",
+            title: "10. Samo poslije Sabaha (nakon selama)",
             count: 1,
             ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
             tr: "Allahumme inni es'eluke 'ilmen nafi'a, ve rizkan tajjiba, ve 'amelen mutekabbela.",
@@ -6437,6 +7342,50 @@
           stepHtml("Sunneti na putu", "t-wajib", "Izuzetak",
             "Poslanik ﷺ je na putu ostavljao redovne sunnete (<em>revatib</em>), <strong>osim sabahskih sunneta (2 rekata) i vitra</strong>.",
             "Buhari 1000, 1101")
+      },
+      eid_prayer: {
+        title: "Bajram namaz",
+        sub: "2 rekata • 7+5 tekbira, bez ezana i bez ikameta",
+        render: () =>
+          `<div class="sheet-note">Klanjaju se <strong>2 rekata naglas</strong>, <strong>prije hutbe</strong>, bez ezana, bez ikameta i bez nafile prije ili poslije na musalli (<strong>Buhari 963, 964 • Muslim 885, 886, 887</strong>).</div>` +
+          stepHtml("1. Dodatni tekbiri (7 + 5) & Slijeđenje imama", "t-cond", "2 rekata",
+            "• <strong>Po jačem sunnetu:</strong> Na 1. rekatu <strong>7 tekbira</strong> (pored početnog ili s njim po dijelu uleme) i na 2. rekatu <strong>5 tekbira</strong> prije učenja.<br>" +
+            "• <strong>Ako imam slijedi drugi priznati stav</strong> (npr. 3+3 hanefijski): <strong>slijedi svog imama</strong> bez cijepanja džemata (Ibn Baz, Ibn Usejmin).",
+            "Ebu Davud 1149 (sahih) • Tirmizi 536 (hasen/sahih)") +
+          stepHtml("2. Sure & Adabi Bajrama", "t-sunnah", "Sunnet",
+            "• <strong>Sure (Sunnet):</strong> <em>El-E'ala</em> i <em>El-Gašije</em> (Muslim 878), ili <em>Kaf</em> i <em>El-Kamer</em> (Muslim 891).<br>" +
+            "• <strong>Prije Ramazanskog bajrama:</strong> pojesti neparan broj hurmi (<em>Buhari 953</em>). Na Bajram ići jednim, a vratiti se drugim putem (<em>Buhari 986</em>).",
+            "Sahih Muslim 878, 891 • Buhari 953, 986")
+      },
+      signs_hour: {
+        title: "10 Velikih predznaka Sudnjeg dana",
+        sub: "Po sahih hadisu Huzejfe ibn Usejda r.a.",
+        render: () =>
+          `<div class="sheet-note">Kada nastupi Čas zna <strong>isključivo Allah</strong> (<em>El-A'raf, 187 • Muslim 8</em>). Vjernik ne nagađa datume niti bez dokaza označava događaje.</div>` +
+          buildNumList([
+            ["Dim (Ed-Duhan)", "Vidljivi dim koji će prekriti ljude (Ed-Duhan, 10–11)"],
+            ["Pojava Dedždžala", "Najveća fitna od stvaranja Adema a.s."],
+            ["Silazak Isaa ibn Merjeme a.s.", "Spustit će se pravedni sudija i ubiti Dedždžala"],
+            ["Pojava Je'džudža i Me'džudža", "Narodi koji će provaliti pregradu"],
+            ["Životinja iz zemlje (Ed-Dabbe)", "Progovorit će ljudima (En-Neml, 82)"],
+            ["Izlazak sunca sa zapada", "Nakon toga se vrata tevbe zatvaraju (Buhari 4635)"],
+            ["3 velika propadanja zemlje", "Na istoku, na zapadu i na Arapskom poluostrvu"],
+            ["Vatra iz Jemena (Adena)", "Zadnji predznak — tjera ljude na mjesto okupljanja"]
+          ], "cond") + `<div class="s-src" style="margin-top:8px;">Sahih Muslim 2901 • Buhari 4635</div>`
+      },
+      deviant_sects: {
+        title: "Glavna zastranjivanja (Sekte ukratko)",
+        sub: "Srednji put Ehli-sunneta bez krajnosti",
+        render: () =>
+          stepHtml("1. Haridžije (Krajnost u tekfiru)", "t-rukn", "Pretjerivanje",
+            "Tekfire muslimane zbog velikih grijeha (mimo širka), uzimaju ajete o nevjernicima protiv vjernika (<em>Buhari 6531</em>) i dižu pobune protiv muslimanskih vladara. Alija r.a. im reče za parolu <em>„Sud pripada samo Allahu“</em>: <strong>„Riječ istine kojom se cilja neistina!“</strong>",
+            "Buhari 6531 • Sahih Muslim 1066") +
+          stepHtml("2. Murdžije (Nemar u djelima)", "t-wajib", "Suprotna krajnost",
+            "Izbacuju djela iz suštine imana i tvrde da grijeh ne šteti imanu — suprotno Kur'anu (<em>El-Enfal, 2</em>) i konsenzusu selefa da iman raste pokornošću, a opada grijehom.",
+           "El-Enfal, 2 • Ibn Tejmijje (Medžmu'ul-fetava 7/195, 7/507–508)") +
+          stepHtml("3. Ekstremni sufizam & Pretjerivanje u evlijama", "t-rukn", "Guluw",
+            "Dozivanje mrtvih/evlija na turbetima, tvrdnje o jedinstvu postojanja (<em>vahdetul-vudžud</em>) i izmišljena ideja da „dostizanjem spoznaje prestaje obaveza namaza“ — sve to direktno ruši Tevhid i Šerijat (<em>El-Hidžr, 99</em>).",
+            "El-Ma'ide, 72 • El-Hidžr, 99")
       },
       janazah: {
         title: "Dženaza namaz",
@@ -6996,7 +7945,7 @@
             "• <strong>Zabluda o snovima:</strong> Ne moraš sanjati nikakav san niti vidjeti zelenu/bijelu boju! Poslije Istihare kreni u djelo — ako je dobro, Allah će ti ga olakšati; ako nije, okrenut će ga od tebe.",
             "Buhari 1166, 6382, 7390 • Tirmizi 480 • Ebu Davud 1538") +
           `<div class="s-step"><div class="s-step-head"><div class="s-step-title">2. Dova Istihare (Sahih Buhari)</div><span class="s-tag t-sunnah">100% Sahih</span></div>` +
-          `<div class="ar-line">اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْتَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ</div>` +
+          `<div class="ar-line">اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ</div>` +
           `<div class="tr-line">Allāhumme innī estehīruke bi 'ilmike, ve estakdiruke bi kudretike, ve es'eluke min fadlikel-'azīm, fe inneke takdiru ve lā akdir, ve ta'lemu ve lā a'lem, ve ente 'allāmul-gujūb...</div>` +
           `<div class="s-step-body">Kod riječi <strong>hāzel-emr</strong> (ova stvar) spomeni svoju odluku u srcu ili riječima (npr. posao, brak, putovanje).<span class="s-src">Sahih Buhari 6382</span></div></div>`
       },
@@ -7051,7 +8000,7 @@
           `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Jasna zabrana u Hadisu i Kur'anu</div><span class="s-tag t-rukn">Haram</span></div>` +
           `<div class="ar-line">لَيَكُونَنَّ مِنْ أُمَّتِي أَقْوَامٌ يَسْتَحِلُّونَ الْحِرَ وَالْحَرِيرَ وَالْخَمْرَ وَالْمَعَازِفَ</div>` +
           `<div class="s-step-body">Poslanik ﷺ je rekao: <strong>„Bit će u mom ummetu ljudi koji će dozvoljavati blud, svilu (muškarcima), alkohol i muzičke instrumente (me'azif)!“</strong> Samo stavljanje uz blud i alkohol i riječ <em>„dozvoljavat će“</em> dokazuje da su u osnovi haram.<br>` +
-          `• <strong>Kur'an (Lukman, 6):</strong> Abdullah ibn Mes'ud r.a. se zakleo Allahom tri puta da je <em>„lehvel-hadis“</em> (prazan govor koji odvraća od Allahova puta) — upravo pjesma/muzika.<span class="s-src">Sahih Buhari 5590 • El-Hakim 3541 / Tefsir Ibn Kesira (sahih od Ibn Mes'uda)</span></div></div>` +
+          `• <strong>Kur'an (Lukman, 6):</strong> Abdullah ibn Mes'ud r.a. se zakleo Allahom tri puta da je <em>„lehvel-hadis“</em> (prazan govor koji odvraća od Allahova puta) — upravo pjesma/muzika.<span class="s-src">Sahih Buhari 5590 • Tefsir Et-Taberi (20/127) • Tefsir Ibn Kesir (6/330) • El-Hakim (4326, sahih)</span></div></div>` +
           stepHtml("2. Stav sva 4 imama (Idžma' mezheba)", "t-wajib", "4 Mezheba",
             "• <strong>Imam Ebu Hanife i hanefije:</strong> slušanje muzičkih instrumenata je grijeh i odbija se svjedočenje onoga ko to čini.<br>" +
             "• <strong>Imam Malik:</strong> upitan o muzici u Medini, reče: <em>„Kod nas to čine samo grješnici (fasici)!“</em><br>" +
@@ -7116,6 +8065,11 @@
         title: "Usul: Izvori, Sunnet, Bid'at i Hilaf",
         sub: "Kako razumijevati vjeru po Selefu",
         render: () => buildUsulSunnahView("sources")
+      },
+      seerah_summary: {
+        title: "Život Poslanika ﷺ (Sira u 4 epohe)",
+        sub: "Hronologija misije i ključne pouke po Selefu",
+        render: () => buildSeerahView("makkah")
       },
       sahabah_ummah: {
         title: "Ashabi, Ulema i Džemat",
@@ -7191,7 +8145,10 @@
             "• „Nećete ući u Džennet dok ne budete vjerovali, a nećete vjerovati dok se ne budete voljeli — <strong>širite selam među sobom!</strong>“<br>" +
             "• <strong>Traženje dozvole:</strong> Kuca se ili naziva selam do 3 puta; ako nema odgovora, vraća se bez ljutnje.",
             "Muslim 54, 2153 • Buhari 6245") +
-          stepHtml("3. Čistoća, miris i desna strana", "t-sunnah", "Adab",
+          stepHtml("3. Šest prava muslimana nad muslimanom", "t-wajib", "Bratstvo",
+            "1. Kad ga sretneš — <strong>nazovi mu selam</strong> • 2. Kad te pozove — <strong>odazovi se</strong> • 3. Kad zatraži savjet — <strong>iskreno ga posavjetuj</strong> • 4. Kad kihne pa kaže <em>Elhamdulillah</em> — reci mu <strong>Jerhamukellah</strong> • 5. Kad se razboli — <strong>posjeti ga</strong> • 6. Kad umre — <strong>isprati mu dženazu</strong>.",
+            "Sahih Muslim 2162 • Buhari 1240") +
+          stepHtml("4. Čistoća, miris i desna strana", "t-sunnah", "Adab",
             "Poslanik ﷺ je volio počinjati s <strong>desne strane</strong> pri obuvanju, češljanju, uzimanju abdesta i u svim plemenitim poslovima, te je podsticao na čistoću i lijep miris.",
             "Buhari 168, 880 • Muslim 268")
       },
@@ -7391,6 +8348,10 @@
           stepHtml("Kada je obavezan (Nisab & Hawl)", "t-wajib", "2.5%",
             "Kada novac/ušteđevina, zlato ili trgovačka roba dostignu <strong>nisab</strong> (vrijednost <strong>85 g zlata</strong> ili <strong>595 g srebra</strong>) i preko toga pređe <strong>1 hidžretska godina</strong> (354 dana), daje se <strong>2.5%</strong>.<br><em>(Za novac i štednju mnogi učenjaci — poput Ibn Baza i Stalne komisije — savjetuju niže mjerilo srebra [595 g] jer je sigurnije za vjeru i korisnije za siromašne.)</em>",
             "El-Bekare, 43 • Buhari 1405 • Ebu Davud 1573") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Brzi kalkulator zekata (2.5%)</div><span class="s-tag t-sunnah">1/40</span></div>` +
+          `<div class="s-step-body">Unesi ukupan iznos ušteđevine / robe koja stoji punu hidžretsku godinu (iznad aktuelnog nisaba):` +
+          `<div class="zk-calc-row"><input type="number" inputmode="decimal" min="0" step="any" class="zk-in" id="zkAmtInput" placeholder="Iznos (npr. 10000)" /><span class="zk-out" id="zkOutVal">0.00</span></div>` +
+          `<span class="s-src">Zekat = iznos ÷ 40 (2.5%) • Uvijek provjeri aktuelnu cijenu 595 g srebra / 85 g zlata</span></div></div>` +
           `<div class="s-step"><div class="s-step-head"><div class="s-step-title">8 kategorija primalaca zekata</div><span class="s-tag t-cond">Et-Tevbe, 60</span></div>` +
           `<div class="ar-line">إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ</div>` +
           `<div class="s-step-body">Siromasi (fukara), bijednici (mesakin), sakupljači zekata, pridobijanje srca, otkup robova, prezaduženi, na Allahovom putu i putnik namjernik.<span class="s-src">Et-Tevbe, 60</span></div></div>`;
@@ -8181,7 +9142,8 @@
       book_roadmap: v => buildBookRoadmapView(v),
       video_guides: v => buildVideoLibraryView(v),
       akida_traps: v => buildAkidaTrapsView(v),
-      faq_bidah_bosnia: v => buildBosniaBidahView(v)
+      faq_bidah_bosnia: v => buildBosniaBidahView(v),
+      seerah_summary: v => buildSeerahView(v)
     };
     function formatGuideCards(root) {
       root.querySelectorAll(".s-step-body").forEach(body => {
@@ -8236,6 +9198,14 @@
         closeModal(guideModal);
         setTimeout(() => openCoach(4), 180);
       });
+      const zkIn = document.getElementById("zkAmtInput");
+      const zkOut = document.getElementById("zkOutVal");
+      if (zkIn && zkOut) {
+        zkIn.addEventListener("input", () => {
+          const v = Math.max(0, parseFloat(zkIn.value) || 0);
+          zkOut.textContent = (v * 0.025).toFixed(2);
+        });
+      }
       document.querySelectorAll("#guideModalText .yt-media[data-ytid]").forEach(box => {
         box.addEventListener("click", () => {
           const id = box.dataset.ytid;
@@ -8279,9 +9249,12 @@
               btn.textContent = `✓ ${target}/${target}`;
               btn.classList.add("done");
               card.classList.add("done");
+              const allBtns = [...document.querySelectorAll("#guideModalText .adhkar-count-btn")];
+              const allDone = sKey === "adhkar_daily" && allBtns.length > 0 && allBtns.every(b => b.classList.contains("done"));
+              if (allDone && window.markDailyVirdDone) window.markDailyVirdDone("adhkar");
               if (navigator.vibrate) navigator.vibrate([18, 35, 18]);
-            showNurCelebrate("Tekabbelallah! • Zikr završen", btn);
-          } else {
+              showNurCelebrate(allDone ? "MašaAllah! Zikr upisan u Dnevni Vird ✓" : "Tekabbelallah! • Zikr završen", btn);
+            } else {
               btn.textContent = `${cur} / ${target}`;
               if (navigator.vibrate) navigator.vibrate(10);
             }
@@ -8307,6 +9280,34 @@
       });
     });
 
+    let readTopics = {};
+    try { readTopics = JSON.parse(safeGet("vk_read_topics") || "{}"); } catch (e) {}
+    function paintReadMarks() {
+      const seen = new Set();
+      let done = 0;
+      document.querySelectorAll("#knowledgeView .acc-card[data-salah]").forEach(el => {
+        const k = el.dataset.salah;
+        const isR = !!readTopics[k];
+        el.classList.toggle("is-read", isR);
+        if (k && !seen.has(k)) {
+          seen.add(k);
+          if (isR) done++;
+        }
+      });
+      const total = seen.size;
+      const pTxt = document.getElementById("kProgTxt");
+      const pFill = document.getElementById("kProgFill");
+      if (pTxt) pTxt.textContent = `${done} / ${total}`;
+      if (pFill && total > 0) pFill.style.width = `${Math.round((done / total) * 100)}%`;
+    }
+    function markTopicRead(k) {
+      if (!k || readTopics[k]) return;
+      readTopics[k] = 1;
+      safeSet("vk_read_topics", JSON.stringify(readTopics));
+      paintReadMarks();
+    }
+    paintReadMarks();
+
     document.querySelectorAll(".acc-card").forEach(card => {
       card.addEventListener("click", () => {
         const titleMap = {
@@ -8329,6 +9330,7 @@
           gTxt.classList.remove("plain");
           gTxt.innerHTML = item.render();
           attachSheetTabs(sKey);
+          if (card.closest("#knowledgeView")) markTopicRead(sKey);
         } else {
           document.getElementById("guideModalTitle").textContent = tText;
           document.getElementById("guideModalSub").textContent = card.querySelector(".acc-sub").textContent;
@@ -8363,12 +9365,13 @@
       }, { passive: true });
     })();
 
-    // Pametna pretraga svih tema u Znanju i Vodiču
+    // Pametna pretraga svih tema, Kruga Poslanika ﷺ i keširanih hadisa
     (function initKnowledgeSearch() {
       const inp = document.getElementById("kSearchInput");
       const clr = document.getElementById("kSearchClr");
       const resBox = document.getElementById("kSearchRes");
       const tabsBar = document.getElementById("kSubTabs");
+      const progStrip = document.getElementById("kProgStrip");
       const panels = ["ksubTevhid", "ksubMenhedz", "ksubAhlak"].map(id => document.getElementById(id));
       if (!inp) return;
 
@@ -8376,11 +9379,33 @@
         .replace(/[čć]/g, "c").replace(/[ž]/g, "z").replace(/[š]/g, "s").replace(/đ/g, "dj");
 
       const INDEX = Object.entries(SALAH_DATA).map(([k, item]) => ({
+        kind: "salah",
         key: k,
         title: item.title,
         sub: item.sub,
         hay: norm(`${item.title} ${item.sub} ${item.render().replace(/<[^>]+>/g, " ")}`)
       }));
+
+      function getDynamicHits(q) {
+        const extra = [];
+        if (typeof CIRCLE_PEOPLE === "object") {
+          Object.entries(CIRCLE_PEOPLE).forEach(([k, p]) => {
+            const hay = norm(`${p.name} ${p.tag} ${p.rel} ${p.bio}`);
+            if (hay.includes(q)) extra.push({ kind: "circle", key: k, title: p.name, sub: `Krug Poslanika ﷺ • ${p.tag}` });
+          });
+        }
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const lsKey = localStorage.key(i);
+            if (!lsKey || !lsKey.startsWith("vk_he_one_")) continue;
+            const it = JSON.parse(localStorage.getItem(lsKey) || "null");
+            if (it && norm(`${it.title} ${it.body} ${it.explanation || ""}`).includes(q)) {
+              extra.push({ kind: "hadith", key: String(it.id), title: it.title, sub: `${it.catLabel || "Hadis"} • Keširano` });
+            }
+          }
+        } catch (e) {}
+        return extra;
+      }
 
       function runSearch() {
         const q = norm(inp.value.trim());
@@ -8388,19 +9413,20 @@
         const active = q.length >= 2;
         resBox.classList.toggle("hidden", !active);
         tabsBar.classList.toggle("hidden", active);
+        if (progStrip) progStrip.classList.toggle("hidden", active);
         panels.forEach(p => {
           if (active) p.classList.add("hidden");
           else p.classList.toggle("hidden", p.id !== KSUB_PANELS[activeKSubTab]);
         });
         if (!active) { resBox.innerHTML = ""; return; }
 
-        const hits = INDEX.filter(it => it.hay.includes(q)).slice(0, 14);
+        const hits = [...getDynamicHits(q), ...INDEX.filter(it => it.hay.includes(q))].slice(0, 16);
         if (!hits.length) {
           resBox.innerHTML = `<div class="k-empty-res">Nema pronađenih tema za „${escapeHtml(inp.value.trim())}“.</div>`;
           return;
         }
         resBox.innerHTML = `<div class="acc-list">` + hits.map(h => `
-          <div class="glass k-shortcut" data-searchkey="${h.key}">
+          <div class="glass k-shortcut" data-skind="${h.kind}" data-skey="${escapeHtml(h.key)}">
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
@@ -8410,9 +9436,29 @@
             </div>
           </div>`).join("") + `</div>`;
 
-        resBox.querySelectorAll("[data-searchkey]").forEach(el => {
+        resBox.querySelectorAll("[data-skey]").forEach(el => {
           el.addEventListener("click", () => {
-            const k = el.dataset.searchkey;
+            const kind = el.dataset.skind;
+            const k = el.dataset.skey;
+            if (kind === "circle") {
+              circleState.filter = CIRCLE_LAYOUTS.all.nodes[k] ? "all" : (CIRCLE_PEOPLE[k]?.cat || "all");
+              circleState.selected = k;
+              document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b.dataset.cflt === circleState.filter));
+              renderCircleMap();
+              openModal(circleModal);
+              return;
+            }
+            if (kind === "hadith") {
+              try {
+                const it = JSON.parse(safeGet(`vk_he_one_${k}`) || "null");
+                if (it) {
+                  swapKCard(document.getElementById("kCard"), renderKnowledgeMarkup(it));
+                  openModal(hadithModal);
+                  if (!kState.loaded) ensureKnowledgeLoaded(null, true);
+                }
+              } catch (e) {}
+              return;
+            }
             const item = SALAH_DATA[k];
             if (!item) return;
             document.getElementById("guideModalTitle").textContent = item.title;
@@ -8731,6 +9777,319 @@
       renderQuizStep();
     });
 
+    // === KRUG POSLANIKA ﷺ (Interaktivna mapa porodice, halifa i ashaba) ===
+    const circleModal = document.getElementById("circleModal");
+    const CIRCLE_PEOPLE = {
+      prophet: {
+        name: "Muhammed ﷺ", short: "ﷺ", cat: "core", tag: "Pečat poslanika",
+        rel: "Centralna ličnost • Poslan čitavom čovječanstvu kao milost",
+        bio: "Posljednji Allahov poslanik i najodabranije stvorenje. Sve ostale ličnosti na ovoj mapi dobile su svoju čast i veličinu preko vjere, ljubavi i slijeđenja njegovog Sunneta.",
+        virtue: "„Nismo te poslali osim kao milost svjetovima.“ (El-Enbija', 107)",
+        src: "El-Enbija', 107 • El-Ahzab, 40 • Buhari 3851",
+        links: ["ebubekr", "omer", "osman", "alija", "hatidza", "aisa", "hafsa", "fatima", "hasan", "ibnmesud", "ibnabbas", "ebuhurejre"]
+      },
+      ebubekr: {
+        name: "Ebu Bekr es-Siddik r.a.", short: "Ebu Bekr", cat: "halifa", tag: "1. Halifa",
+        rel: "Najprisniji prijatelj • Saputnik u pećini Sevr • Otac Aiše r.a. (tast ﷺ)",
+        bio: "Prvi slobodni odrasli muškarac koji je prihvatio islam. Oslobodio je mnoge mučene robove (među njima Bilala r.a.), dao sav imetak na Allahovom putu i kao 1. halifa (11–13. h.g.) sačuvao jedinstvo ummeta i započeo sakupljanje Mushafa.",
+        virtue: "„Kad bih uzimao prisnog prijatelja mimo Gospodara, uzeo bih Ebu Bekra.“",
+        src: "Et-Tevbe, 40 • Buhari 3653, 3654, 4986",
+        links: ["prophet", "aisa", "bilal"]
+      },
+      omer: {
+        name: "Omer ibn el-Hattab r.a.", short: "Omer", cat: "halifa", tag: "2. Halifa",
+        rel: "El-Faruk • Otac Hafse r.a. (tast ﷺ) • Otac Abdullaha ibn Omera r.a.",
+        bio: "Njegovim prelaskom na islam muslimani su javno klanjali kod Kabe. Drugi halifa (13–23. h.g.) — simbol pravde, snage i čuvanja granica vjere. U njegovom vremenu oslobođeni su Kuds, Šam, Irak i Egipat.",
+        virtue: "„Kad god te šejtan sretne na nekom putu, skrene na drugi put!“",
+        src: "Buhari 3683, 3684 • Sahih Muslim 2396",
+        links: ["prophet", "hafsa", "ibnomer", "ibnabbas", "huzejfe"]
+      },
+      osman: {
+        name: "Osman ibn Affan r.a.", short: "Osman", cat: "halifa", tag: "3. Halifa • Zet ﷺ",
+        rel: "Zet Poslanika ﷺ (Zun-nurejn) • Oženio dvije kćeri ﷺ (Rukajju i Ummu Kulsum r.a.)",
+        bio: "Treći halifa (23–35. h.g.) i zet Poslanika ﷺ — nakon smrti Rukajje r.a. oženio je i Ummu Kulsum r.a. Poznat po dubokom stidu i darežljivosti (opremio vojsku Tebuka i kupio bunar Ruma). Na podsticaj Huzejfe ibn el-Jemana, od Hafsinih listova objedinio je ummet na jednom Mushafu.",
+        virtue: "„Zar da se ne stidim čovjeka kojeg se i meleki stide?“",
+        src: "Sahih Muslim 2401 • Buhari 2778, 3698, 4987",
+        links: ["prophet", "hafsa", "huzejfe"]
+      },
+      alija: {
+        name: "Alija ibn Ebi Talib r.a.", short: "Alija", cat: "halifa", tag: "4. Halifa • Amidžić i zet",
+        rel: "Amidžić i zet Poslanika ﷺ • Suprug Fatime r.a. • Otac Hasana i Husejna r.a.",
+        bio: "Sin amidže Ebu Taliba, prvi dječak koji je prihvatio islam i odrastao u kući Poslanika ﷺ. Četvrti halifa (35–40. h.g.), poznat po hrabrosti (nosilac bajraka na Hajberu), dubokom znanju fikha i čvrstom stavu protiv haridžija.",
+        virtue: "„Zar nisi zadovoljan da mi budeš kao Harun Musau, osim što poslije mene nema poslanika?“",
+        src: "Buhari 2942, 3706 • Sahih Muslim 2404, 2406",
+        links: ["prophet", "fatima", "hasan"]
+      },
+      hatidza: {
+        name: "Hatidža bint Huvejlid r.a.", short: "Hatidža", cat: "fam", tag: "Majka vjernika",
+        rel: "Prva supruga Poslanika ﷺ • Majka Fatime, Zejneb, Rukajje, Ummu Kulsum, Kasima i Abdullaha",
+        bio: "Prva osoba na svijetu koja je povjerovala u Objavu. Tješila je i podržala Poslanika ﷺ svim imetkom i srcem u najtežim godinama Mekke. Majka je sve djece Poslanika ﷺ osim Ibrahima (čija je majka Marija r.a.).",
+        virtue: "Džibril joj je prenio selam od Allaha i muštuluk dvorca od bisera u Džennetu bez buke i umora.",
+        src: "Buhari 3818, 3820 • Sahih Muslim 2432",
+        links: ["prophet", "fatima"]
+      },
+      aisa: {
+        name: "Aiša bint Ebi Bekr r.a.", short: "Aiša", cat: "fam", tag: "Majka vjernika",
+        rel: "Najdraža supruga ﷺ poslije Hatidže • Kćerka Ebu Bekra r.a.",
+        bio: "Jedna od najvećih učenjakinja u historiji islama — stariji ashabi su se njoj obraćali kod teških pitanja. Prenijela je oko 2.210 hadisa, posebno o namazu, postu i životu Poslanika ﷺ u kući.",
+        virtue: "Allah ju je Svojim ajetima (En-Nur, 11–20) opravdao od potvore licemjera s nebesa.",
+        src: "En-Nur, 11–20 • Buhari 3662, 4141 • Sahih Muslim 2438",
+        links: ["prophet", "ebubekr"]
+      },
+      hafsa: {
+        name: "Hafsa bint Omer r.a.", short: "Hafsa", cat: "fam", tag: "Majka vjernika",
+        rel: "Supruga Poslanika ﷺ • Kćerka Omera r.a. • Sestra Abdullaha ibn Omera r.a.",
+        bio: "Pobožna i učena supruga Poslanika ﷺ. Imala je historijsku čast da čuva <strong>originalne listove (suhufe) Kur'ana</strong> sakupljene u vremenu Ebu Bekra r.a., na osnovu kojih je Osman r.a. umnožio Mushaf.",
+        virtue: "Čuvarica prvog pisanog primjerka Allahove Knjige.",
+        src: "Buhari 4986, 4987",
+        links: ["prophet", "omer", "osman", "ibnomer"]
+      },
+      fatima: {
+        name: "Fatima bint Muhammed r.a.", short: "Fatima", cat: "fam", tag: "Ehli-bejt",
+        rel: "Najmlađa kćerka Poslanika ﷺ i Hatidže r.a. • Supruga Alije r.a. • Majka Hasana i Husejna r.a.",
+        bio: "Bila je najsličnija Poslaniku ﷺ po hodu i govoru. Poznata po skromnosti i strpljenju (dobila Tesbih Fatime: 33•33•34) te je prva iz porodice koja je preselila za Poslanikom ﷺ (6 mjeseci kasnije).",
+        virtue: "„Zar nisi zadovoljna da budeš prvakinja žena Dženneta (ili vjernica)?“",
+        src: "Buhari 3623, 3624, 3705 • Muslim 2450",
+        links: ["prophet", "hatidza", "alija", "hasan"]
+      },
+      hasan: {
+        name: "Hasan i Husejn r.a.", short: "Hasan / Husejn", cat: "fam", tag: "Unuci ﷺ",
+        rel: "Sinovi Alije i Fatime r.a. • Voljeni unuci Poslanika ﷺ (Ehli-bejt)",
+        bio: "Poslanik ﷺ ih je nosio na ramenima i dovio Allahu da ih voli. <strong>Hasan r.a.</strong> je svojom mudrošću 41. h.g. predao vlast Muaviji r.a. kako bi zaustavio krvoproliće (<em>Godina zajedništva</em>), a oba su uzor časti i imana.",
+        virtue: "„Hasan i Husejn su prvaci mladića Dženneta.“",
+        src: "Tirmizi 3768 (sahih) • Buhari 2704, 3747",
+        links: ["prophet", "fatima", "alija"]
+      },
+      ibnmesud: {
+        name: "Abdullah ibn Mes'ud r.a.", short: "Ibn Mes'ud", cat: "sah", tag: "Učitelj Kur'ana",
+        rel: "Direktni ashab Poslanika ﷺ • Jedan od prvih muslimana • Prvi od 4 preporučena učitelja Kur'ana",
+        bio: "Skromnog porijekla, ali ogroman u znanju — naučio je preko 70 sura direktno od Poslanika ﷺ. Učitelj Kufe čije je razumijevanje Kur'ana i Sunneta oblikovalo čitavu generaciju tabi'ina.",
+        virtue: "„Učite Kur'an od četverice: Ibn Mes'uda, Salima, Muaza i Ubejja.“",
+        src: "Buhari 3758 • Sahih Muslim 2464",
+        links: ["prophet"]
+      },
+      ibnabbas: {
+        name: "Abdullah ibn Abbas r.a.", short: "Ibn Abbas", cat: "sah", tag: "Amidžić ﷺ • Mufessir",
+        rel: "Amidžić Poslanika ﷺ (sin Abbasa r.a.) • Veliki mufessir ummeta (Terdžumanul-Kur'an)",
+        bio: "Bliski rođak Poslanika ﷺ koji je još kao dječak dobio njegovu dovu za duboko razumijevanje vjere i tumačenje Kur'ana. Omer r.a. ga je pozivao u vijeće najstarijih učesnika Bedra zbog njegove mudrosti u tefsiru.",
+        virtue: "„Allahu, poduči ga Knjizi i daj mu duboko razumijevanje vjere!“",
+        src: "Buhari 75, 143, 4294 • Sahih Muslim 2477",
+        links: ["prophet", "omer"]
+      },
+      ebuhurejre: {
+        name: "Ebu Hurejre r.a.", short: "Ebu Hurejre", cat: "sah", tag: "Prenosilac #1",
+        rel: "Direktni ashab Poslanika ﷺ (Ehlus-suffa, od 7. h.g.) • Najveći prenosilac (~5.374 hadisa)",
+        bio: "Abdurrahman ibn Sahr ed-Devsi r.a. — primio je islam i došao direktno Poslaniku ﷺ u vrijeme Hajbera (7. h.g.). Ostavio je trgovinu i stalno boravio uz Poslanika ﷺ u džamijskoj sofi, te je zahvaljujući dovi za pamćenje očuvao ogroman dio Sunneta.",
+        virtue: "Poslanik ﷺ mu reče da raširi ogrtač pa ga prigrli — „nakon toga ništa nisam zaboravio.“",
+        src: "Buhari 118, 119 • Sahih Muslim 2492",
+        links: ["prophet"]
+      },
+      ibnomer: {
+        name: "Abdullah ibn Omer r.a.", short: "Ibn Omer", cat: "sah", tag: "Sljedbenik Sunneta",
+        rel: "Sin Omera r.a. • Brat Hafse r.a. • Drugi najveći prenosilac (~2.630 hadisa)",
+        bio: "Čuven po nevjerovatnoj preciznosti u slijeđenju Sunneta čak i u najsitnijim detaljima. Nakon sna koji je ispričao Poslaniku ﷺ preko sestre Hafse, redovno je klanjao noćni namaz i uvijek se čuvao fitni i sukoba.",
+        virtue: "Prenio ključna svjedočenja o odnosu ashaba prema sabahu i jaciji.",
+        src: "Buhari 3738, 3740 • El-Hakim 764 (sahih)",
+        links: ["prophet", "omer", "hafsa"]
+      },
+      bilal: {
+        name: "Bilal ibn Rebah r.a.", short: "Bilal", cat: "sah", tag: "Mujezin ﷺ",
+        rel: "Prvi mujezin islama • Oslobođen od Ebu Bekra es-Siddika r.a.",
+        bio: "Podnosio je užareni pijesak i kamenje na prsima ponavljajući <em>„Ehad, Ehad!“</em>. Njegov glas pozvao je na prvi ezan u Medini i na Kabi pri Oslobođenju Mekke — dokaz da je u islamu prednost samo u takvaluku.",
+        virtue: "Poslanik ﷺ mu reče da je čuo zvuk njegovih papuča u Džennetu zbog ustrajnosti u namazu poslije abdesta.",
+        src: "Buhari 1149 • Sahih Muslim 2458",
+        links: ["prophet", "ebubekr"]
+      },
+      huzejfe: {
+        name: "Huzejfe ibn el-Jeman r.a.", short: "Huzejfe", cat: "sah", tag: "Čuvar tajne ﷺ",
+        rel: "Sahibus-sirr (Čuvar tajne Poslanika ﷺ) • Podstakao Osmana r.a. na objedinjavanje Mushafa",
+        bio: "Njemu je Poslanik ﷺ povjerio imena medinskih licemjera, pa je čak i Omer r.a. kod njega provjeravao svoju iskrenost. Prenosio je ključne hadise o iskušenjima (<em>fiten</em>) i upozorio Osmana r.a. na razlike u učenju Kur'ana. (Napomena: 10 velikih predznaka Sudnjeg dana u Muslimu 2901 prenio je drugi ashab, Huzejfe ibn Usejd r.a.)",
+        virtue: "„Ljudi su pitali o dobru, a ja sam pitao o zlu iz straha da me ne zadesi.“",
+        src: "Buhari 3606, 4987 • Sahih Muslim 1847",
+        links: ["prophet", "omer", "osman"]
+      }
+    };
+
+    const CIRCLE_LAYOUTS = {
+      all: {
+        nodes: {
+          prophet: [160, 148],
+          hatidza: [160, 26], aisa: [78, 42], hafsa: [242, 42],
+          ebubekr: [68, 96], omer: [248, 96],
+          fatima: [46, 148], ibnabbas: [274, 148],
+          alija: [78, 198], osman: [242, 198],
+          hasan: [72, 254], ibnmesud: [164, 270], ebuhurejre: [252, 256]
+        },
+        edges: [
+          ["prophet","ebubekr","halifa"], ["prophet","omer","halifa"],
+          ["prophet","osman","halifa"], ["prophet","osman","fam"],
+          ["prophet","alija","halifa"], ["prophet","alija","fam"],
+          ["prophet","hatidza","fam"], ["prophet","aisa","fam"], ["prophet","hafsa","fam"],
+          ["prophet","fatima","fam"], ["prophet","hasan","fam"],
+          ["prophet","ibnabbas","fam"], ["prophet","ibnabbas","sah"],
+          ["prophet","ibnmesud","sah"], ["prophet","ebuhurejre","sah"],
+          ["ebubekr","aisa","fam"], ["omer","hafsa","fam"],
+          ["alija","fatima","fam"], ["alija","hasan","fam"], ["fatima","hasan","fam",28]
+        ]
+      },
+      halifa: {
+        nodes: {
+          prophet: [160, 148],
+          ebubekr: [80, 76], omer: [240, 76], osman: [240, 220], alija: [80, 220]
+        },
+        edges: [
+          ["prophet","ebubekr","halifa"], ["prophet","omer","halifa"],
+          ["prophet","osman","halifa"], ["prophet","osman","fam"],
+          ["prophet","alija","halifa"], ["prophet","alija","fam"],
+          ["ebubekr","omer","sah"], ["omer","osman","sah"], ["osman","alija","sah"]
+        ]
+      },
+      fam: {
+        nodes: {
+          prophet: [160, 148],
+          hatidza: [160, 32], hafsa: [252, 56], osman: [272, 144],
+          ibnabbas: [244, 228], hasan: [160, 264], alija: [76, 228],
+          fatima: [48, 144], aisa: [68, 56]
+        },
+        edges: [
+          ["prophet","hatidza","fam"], ["prophet","aisa","fam"], ["prophet","hafsa","fam"],
+          ["prophet","osman","fam"], ["prophet","ibnabbas","fam"], ["prophet","hasan","fam"],
+          ["prophet","alija","fam"], ["prophet","fatima","fam"],
+          ["hatidza","fatima","fam",-18], ["alija","fatima","fam"], ["alija","hasan","fam"], ["fatima","hasan","fam",-18]
+        ]
+      },
+      sah: {
+        nodes: {
+          prophet: [160, 148],
+          ibnmesud: [74, 68], ibnabbas: [246, 68], bilal: [46, 152],
+          huzejfe: [274, 152], ebuhurejre: [86, 240], ibnomer: [234, 240]
+        },
+        edges: [
+          ["prophet","ibnmesud","sah"], ["prophet","ibnabbas","sah"], ["prophet","ibnabbas","fam"],
+          ["prophet","bilal","sah"], ["prophet","huzejfe","sah"],
+          ["prophet","ebuhurejre","sah"], ["prophet","ibnomer","sah"]
+        ]
+      }
+    };
+
+    let circleState = { filter: "all", selected: "prophet" };
+
+    function renderCircleDetail(id, dirCls) {
+      const p = CIRCLE_PEOPLE[id] || CIRCLE_PEOPLE.prophet;
+      const dEl = document.getElementById("circleDetail");
+      const chips = (p.links || []).filter(k => CIRCLE_PEOPLE[k]).map(k =>
+        `<button type="button" class="cn-chip" data-cjump="${k}">${escapeHtml(CIRCLE_PEOPLE[k].short)}</button>`
+      ).join("");
+      dEl.className = dirCls || "";
+      dEl.innerHTML = `
+        <div class="s-step" style="margin-bottom:0;">
+          <div class="s-step-head">
+            <div class="s-step-title">${escapeHtml(p.name)}</div>
+            <span class="s-tag ${p.cat==="fam"||p.cat==="core"?"t-wajib":p.cat==="halifa"?"t-cond":"t-sunnah"}">${escapeHtml(p.tag)}</span>
+          </div>
+          <div class="cn-rel">&#128279; ${escapeHtml(p.rel)}</div>
+          <div class="s-step-body">${p.bio}<br><em style="color:var(--text);">${escapeHtml(p.virtue)}</em><span class="s-src">${escapeHtml(p.src)}</span></div>
+          ${chips ? `<div class="cn-links">${chips}</div>` : ""}
+        </div>`;
+
+      dEl.querySelectorAll("[data-cjump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.cjump;
+          if (!CIRCLE_LAYOUTS[circleState.filter].nodes[target]) {
+            circleState.filter = CIRCLE_LAYOUTS.all.nodes[target] ? "all" : (CIRCLE_PEOPLE[target]?.cat || "all");
+            document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b.dataset.cflt === circleState.filter));
+          }
+          circleState.selected = target;
+          tapVib();
+          renderCircleMap("sheet-body-r");
+        });
+      });
+    }
+
+    function renderCircleMap(dirCls) {
+      const lay = CIRCLE_LAYOUTS[circleState.filter] || CIRCLE_LAYOUTS.all;
+      if (!lay.nodes[circleState.selected]) circleState.selected = "prophet";
+      const sel = circleState.selected;
+
+      const connected = new Set([sel]);
+      lay.edges.forEach(([a, b]) => {
+        if (a === sel) connected.add(b);
+        if (b === sel) connected.add(a);
+      });
+
+      const pairTotals = {};
+      lay.edges.forEach(([a, b]) => {
+        const key = a < b ? `${a}|${b}` : `${b}|${a}`;
+        pairTotals[key] = (pairTotals[key] || 0) + 1;
+      });
+      const pairSeen = {};
+
+      const svg = document.getElementById("circleLines");
+      const pathsHtml = lay.edges.map(([a, b, cls, customBias]) => {
+        const p1 = lay.nodes[a], p2 = lay.nodes[b];
+        if (!p1 || !p2) return "";
+        const isLit = a === sel || b === sel;
+        const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+        const key = a < b ? `${a}|${b}` : `${b}|${a}`;
+        const idx = pairSeen[key] || 0;
+        pairSeen[key] = idx + 1;
+
+        let cx, cy;
+        if (typeof customBias === "number") {
+          const dx = p2[0] - p1[0], dy = p2[1] - p1[1], len = Math.hypot(dx, dy) || 1;
+          cx = mx + (-dy / len) * customBias;
+          cy = my + (dx / len) * customBias;
+        } else if (pairTotals[key] > 1) {
+          const dx = p2[0] - p1[0], dy = p2[1] - p1[1], len = Math.hypot(dx, dy) || 1;
+          const off = idx === 0 ? 12 : -12;
+          cx = mx + (-dy / len) * off;
+          cy = my + (dx / len) * off;
+        } else {
+          cx = mx + (160 - mx) * 0.12;
+          cy = my + (148 - my) * 0.12;
+        }
+        return `<path class="cn-edge ${cls} ${isLit ? "lit" : "dim"}" d="M ${p1[0]} ${p1[1]} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p2[0]} ${p2[1]}"/>`;
+      }).join("");
+      svg.innerHTML = `<defs><mask id="coreHaloMask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="296"><rect x="0" y="0" width="320" height="296" fill="#fff"/><circle cx="160" cy="148" r="34" fill="#000"/></mask></defs><circle cx="160" cy="148" r="33.5" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1"/><g mask="url(#coreHaloMask)">${pathsHtml}</g>`;
+
+      const box = document.getElementById("circleNodes");
+      box.innerHTML = Object.entries(lay.nodes).map(([id, [x, y]]) => {
+        const p = CIRCLE_PEOPLE[id];
+        const left = ((x / 320) * 100).toFixed(2);
+        const top = ((y / 296) * 100).toFixed(2);
+        const stateCls = id === sel ? "selected" : (connected.has(id) ? "linked" : "dim");
+        return `<button type="button" class="cn-node ${id==="prophet"?"core":"cat-"+p.cat} ${stateCls}" style="left:${left}%;top:${top}%;" data-cid="${id}">${escapeHtml(p.short)}</button>`;
+      }).join("");
+
+      box.querySelectorAll("[data-cid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          circleState.selected = btn.dataset.cid;
+          tapVib();
+          renderCircleMap("sheet-body-r");
+        });
+      });
+
+      renderCircleDetail(sel, dirCls);
+    }
+
+    document.getElementById("openCircleBanner")?.addEventListener("click", () => {
+      circleState = { filter: "all", selected: "prophet" };
+      document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b.dataset.cflt === "all"));
+      renderCircleMap();
+      openModal(circleModal);
+    });
+    document.getElementById("closeCircleBtn").addEventListener("click", () => closeModal(circleModal));
+    circleModal.addEventListener("click", e => { if (e.target === circleModal) closeModal(circleModal); });
+
+    document.querySelectorAll("[data-cflt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        circleState.filter = btn.dataset.cflt;
+        document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b === btn));
+        tapVib();
+        renderCircleMap("sheet-body-r");
+      });
+    });
+
     document.getElementById("closeGuideBtn").addEventListener("click", () => closeModal(guideModal));
     guideModal.addEventListener("click", e => { if (e.target === guideModal) closeModal(guideModal); });
 
@@ -8985,6 +10344,11 @@
       cfg.showSeconds = showSecIn.checked;
       safeSaveCfg();
       updateClockAndCountdown();
+    });
+    showReadIn.addEventListener("change", () => {
+      cfg.showReadMarks = showReadIn.checked;
+      safeSaveCfg();
+      document.documentElement.classList.toggle("show-read", !!cfg.showReadMarks);
     });
     document.getElementById("resetCfgBtn")?.addEventListener("click", () => {
       if (!confirm("Vratiti sve postavke na zadane vrijednosti?")) return;

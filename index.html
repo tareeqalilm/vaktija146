@@ -723,10 +723,31 @@
       overflow: hidden;
     }
     .month-table-wrap {
-      height: 66vh;
+      height: clamp(290px, 55vh, 480px);
       overflow-y: auto;
       overflow-x: hidden;
     }
+    .w-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-left: 4px;
+      vertical-align: middle;
+      opacity: 0.9;
+    }
+    .month-insight {
+      margin-top: 9px;
+      border-radius: 18px;
+      padding: 9px 10px 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .month-insight .st-val { font-size: 19px; color: var(--text); }
+    .month-insight .st-val.gold { color: var(--gold); }
+    .month-insight .st-col[data-jump] { cursor: pointer; }
     table.month-tbl {
       width: 100%;
       table-layout: fixed;
@@ -2768,6 +2789,18 @@
           </table>
         </div>
       </div>
+
+      <div class="glass month-insight">
+        <div class="st-col">
+          <div class="st-lbl" id="mDayDeltaLbl">Promjena dana</div>
+          <div class="st-val" id="mDayDeltaVal">--</div>
+        </div>
+        <div class="st-col right" id="mWhiteJump" data-jump="1">
+          <div class="st-lbl">Bijeli dani (13–15.)</div>
+          <div class="st-val gold" id="mWhiteVal">--</div>
+        </div>
+        <div class="night-dur-row" id="mShiftSummary">Zora: --:-- → --:-- • Akšam: --:-- → --:--</div>
+      </div>
     </div>
 
     <!-- 3. VODIČ PO SUNNETU / SELEFU -->
@@ -4664,14 +4697,18 @@
 
       function paintMonthRows(dayHoursMatrix) {
         let html = "";
+        const whiteDays = [];
         for (let d = 1; d <= daysInMonth; d++) {
           const dt = new Date(year, month, d);
           const dow = dt.getDay();
           const hArr = dayHoursMatrix[d - 1];
+          const hInfo = getHijriInfo(dt, cfg.hijriAdj);
+          const isWhite = hInfo.day >= 13 && hInfo.day <= 15 && hInfo.month !== 9 && !(hInfo.month === 12 && hInfo.day === 13);
+          if (isWhite) whiteDays.push(d);
           const isToday = (year === todayY && month === todayM && d === todayD);
-          const cls = [isToday ? "today-row" : "", dow === 5 ? "fri-row" : ""].filter(Boolean).join(" ");
+          const cls = [isToday ? "today-row" : "", dow === 5 ? "fri-row" : "", isWhite ? "white-row" : ""].filter(Boolean).join(" ");
           html += `<tr class="${cls}" data-day="${d}" data-month="${month}" data-year="${year}">
-            <td>${d}. ${shortDays[dow]}</td><td>${formatHM(hArr[0])}</td><td>${formatHM(hArr[1])}</td><td>${formatHM(hArr[2])}</td>
+            <td>${d}. ${shortDays[dow]}${isWhite ? '<span class="w-dot"></span>' : ''}</td><td>${formatHM(hArr[0])}</td><td>${formatHM(hArr[1])}</td><td>${formatHM(hArr[2])}</td>
             <td>${formatHM(hArr[3])}</td><td>${formatHM(hArr[4])}</td><td>${formatHM(hArr[5])}</td>
           </tr>`;
         }
@@ -4682,6 +4719,38 @@
           const wrap = tbody.closest(".month-table-wrap");
           if (wrap) wrap.scrollTo({ top: Math.max(0, todayRow.offsetTop - wrap.clientHeight / 2 + 18), behavior: "smooth" });
         }
+
+        // Mjesečni sažetak (promjena obdanice, Bijeli dani, pomjeranje Zore i Akšama)
+        const first = dayHoursMatrix[0], last = dayHoursMatrix[daysInMonth - 1];
+        const m1 = Math.round((first[4] - first[1]) * 60);
+        const m2 = Math.round((last[4] - last[1]) * 60);
+        const diffM = m2 - m1;
+        const sign = diffM >= 0 ? "+" : "-";
+        const absM = Math.abs(diffM);
+        const diffStr = absM >= 60 ? `${sign}${Math.floor(absM / 60)}h ${absM % 60}m` : `${sign}${absM}m`;
+        document.getElementById("mDayDeltaVal").textContent = isNaN(diffM) ? "--" : diffStr;
+
+        const mmStr = String(month + 1).padStart(2, "0");
+        let wTxt = "Nema u mj.";
+        if (whiteDays.length === 1) wTxt = `${whiteDays[0]}.${mmStr}.`;
+        else if (whiteDays.length > 1) {
+          const isContig = whiteDays[whiteDays.length - 1] - whiteDays[0] === whiteDays.length - 1;
+          wTxt = isContig
+            ? `${whiteDays[0]}. – ${whiteDays[whiteDays.length - 1]}.${mmStr}.`
+            : whiteDays.map(d => `${d}.`).join(" ");
+        }
+        document.getElementById("mWhiteVal").textContent = wTxt;
+        document.getElementById("mShiftSummary").innerHTML =
+          `Zora: <strong>${formatHM(first[0])} → ${formatHM(last[0])}</strong> • Akšam: <strong>${formatHM(first[4])} → ${formatHM(last[4])}</strong>`;
+
+        document.getElementById("mWhiteJump").onclick = () => {
+          const wRow = tbody.querySelector(".white-row");
+          const wrap = tbody.closest(".month-table-wrap");
+          if (wRow && wrap) {
+            tapVib();
+            wrap.scrollTo({ top: Math.max(0, wRow.offsetTop - wrap.clientHeight / 2 + 18), behavior: "smooth" });
+          }
+        };
         tbody.querySelectorAll("tr").forEach(tr => {
           tr.addEventListener("click", () => {
             const clicked = new Date(Number(tr.dataset.year), Number(tr.dataset.month), Number(tr.dataset.day));

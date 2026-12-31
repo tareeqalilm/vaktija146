@@ -309,8 +309,9 @@
 
     /* Hero Glass Kartica - sat + U toku | Sljedeci u jednoj cistoj kartici */
     .hero {
+      position: relative;
       border-radius: 22px;
-      padding: 16px 16px 13px;
+      padding: 23px 16px 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -320,6 +321,72 @@
       background: linear-gradient(180deg, var(--accent-soft) 0%, var(--glass) 84%);
       cursor: pointer;
       transition: transform 0.14s var(--ease);
+    }
+    .hero-fast-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-light);
+      opacity: 0.88;
+      cursor: pointer;
+      z-index: 2;
+      transition: transform 0.16s var(--ease), opacity 0.2s, background 0.2s;
+    }
+    .hero-fast-badge.show { display: inline-flex; }
+    .hero-fast-badge:active {
+      transform: scale(0.86);
+      background: var(--accent-soft);
+      opacity: 1;
+    }
+    .hero-fast-badge.gold {
+      color: var(--gold);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, transparent 70%);
+    }
+    .hero-fast-badge.gold:active { background: rgba(251, 191, 36, 0.16); }
+    .hero-fast-badge::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: fastBreathe 2.6s ease-in-out infinite;
+    }
+    @keyframes fastBreathe {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .dock-btn.has-dot:not(.active)::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      right: 17px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      box-shadow: 0 0 6px var(--accent-soft);
+    }
+    .dock-btn.has-dot.gold:not(.active)::after {
+      background: var(--gold);
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.4);
+    }
+    .fast-flash {
+      animation: fastFlash 1.4s var(--ease);
+    }
+    @keyframes fastFlash {
+      0%, 100% { box-shadow: none; }
+      25%, 55% { box-shadow: inset 0 0 0 1.5px var(--accent-border), 0 0 18px var(--accent-soft); }
     }
     .hero:active { transform: scale(0.986); }
     .date-stack {
@@ -369,8 +436,8 @@
 
     .hero-split {
       width: 100%;
-      margin-top: 10px;
-      padding-top: 9px;
+      margin-top: 15px;
+      padding-top: 11px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -781,10 +848,28 @@
       font-size: 11.5px;
       color: var(--muted);
       line-height: 1.45;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease);
     }
-    .guide-wrap.show-muakkadah .hadith-note {
+    .hadith-note:active { transform: scale(0.988); }
+    .hadith-note.show {
       display: block;
       animation: fadeSlide 0.16s ease-out;
+    }
+    .hadith-note strong { color: var(--text); }
+    .hadith-note.note-fard strong { color: #fca5a5; }
+    .hadith-note.note-muakkadah strong { color: #6ee7b7; }
+    .hadith-note.note-extra strong { color: #fcd34d; }
+    .hadith-note.note-witr strong { color: #c4b5fd; }
+    html.ui-light .hadith-note.note-fard strong { color: #b91c1c; }
+    html.ui-light .hadith-note.note-muakkadah strong { color: #047857; }
+    html.ui-light .hadith-note.note-extra strong { color: #b45309; }
+    html.ui-light .hadith-note.note-witr strong { color: #6d28d9; }
+    .hn-more {
+      color: var(--accent-light);
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: 4px;
     }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(-4px); }
@@ -1906,6 +1991,9 @@
     <!-- 1. DNEVNI PRIKAZ -->
     <div id="dailyView" class="view">
       <div class="glass hero" id="heroCard">
+        <button type="button" class="hero-fast-badge" id="heroFastBadge" aria-label="Post / Ramazan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <div class="clock" id="clock">--:--:--</div>
         <div id="statusPills"></div>
         <div class="hero-split">
@@ -2040,9 +2128,7 @@
             </table>
           </div>
 
-          <div class="hadith-note">
-            <strong>12 potvrđenih sunneta (Mu'ekkede):</strong> „Ko u toku dana i noći klanja 12 rekata mimo farza, Allah će mu sagraditi kuću u Džennetu.“ (Muslim)
-          </div>
+          <div class="hadith-note" id="guideNote"></div>
 
           <div class="sec-head">Dobrovoljni namazi i propisi</div>
           <div class="acc-list">
@@ -3620,33 +3706,33 @@
       const dow = checkDate.getDay();
       const m = hInfo.month, d = hInfo.day;
 
-      let label = "";
+      let label = "", sel = "";
       const blocked = (m === 9) || (m === 10 && d === 1) || (m === 12 && d >= 10 && d <= 13);
       if (!blocked) {
         const prefix = afterMaghrib ? "Sutra post" : "Sunnet post";
-        if (m === 12 && d === 9) label = `${afterMaghrib ? "Sutra" : "Danas"} • Dan Arefata (post)`;
-        else if (m === 1 && d === 10) label = `${afterMaghrib ? "Sutra" : "Danas"} • Dan Ašure (10. Muharrem)`;
-        else if (m === 1 && d === 9) label = `${afterMaghrib ? "Sutra" : "Danas"} • Tašu'a (9. Muharrem)`;
-        else if (m === 12 && d >= 1 && d <= 8) label = `${afterMaghrib ? "Sutra" : "Danas"} • Zul-hidždže (${d}/9)`;
-        else if (d >= 13 && d <= 15) label = `${afterMaghrib ? "Sutra" : "Danas"} • Bijeli dan (${d}.)`;
-        else if (dow === 1) label = `${prefix} • Ponedjeljak`;
-        else if (dow === 4) label = `${prefix} • Četvrtak`;
+        if (m === 12 && d === 9) { label = `${afterMaghrib ? "Sutra" : "Danas"} • Dan Arefata (post)`; sel = "#postSubArefat"; }
+        else if (m === 1 && d === 10) { label = `${afterMaghrib ? "Sutra" : "Danas"} • Dan Ašure (10. Muharrem)`; sel = "#postSubAshura"; }
+        else if (m === 1 && d === 9) { label = `${afterMaghrib ? "Sutra" : "Danas"} • Tašu'a (9. Muharrem)`; sel = "#postSubAshura"; }
+        else if (m === 12 && d >= 1 && d <= 8) { label = `${afterMaghrib ? "Sutra" : "Danas"} • Zul-hidždže (${d}/9)`; sel = "#postSubArefat"; }
+        else if (d >= 13 && d <= 15) { label = `${afterMaghrib ? "Sutra" : "Danas"} • Bijeli dan (${d}.)`; sel = "#postSubWhite"; }
+        else if (dow === 1) { label = `${prefix} • Ponedjeljak`; sel = "#postSubMonThu"; }
+        else if (dow === 4) { label = `${prefix} • Četvrtak`; sel = "#postSubMonThu"; }
       }
 
       // Pametna najava unaprijed (kad danas/sutra nema posta)
       if (!label) {
         if (sched.arefat && sched.arefat.i >= 2 && sched.arefat.i <= 7) {
-          label = `Za ${sched.arefat.i} dana • Dan Arefata`;
+          label = `Za ${sched.arefat.i} dana • Dan Arefata`; sel = "#postSubArefat";
         } else if (sched.ramadan && sched.ramadan.i >= 2 && sched.ramadan.i <= 7) {
-          label = `Za ${sched.ramadan.i} dana • Ramazan`;
+          label = `Za ${sched.ramadan.i} dana • Ramazan`; sel = "#postSubShawwal";
         } else if (sched.ashura && sched.ashura.i >= 2 && sched.ashura.i <= 5) {
-          label = `Za ${sched.ashura.i} dana • Ašura (9–10. Muh.)`;
+          label = `Za ${sched.ashura.i} dana • Ašura (9–10. Muh.)`; sel = "#postSubAshura";
         } else if (sched.white && sched.white.i === 2) {
-          label = `Za 2 dana • Bijeli dani (13–15.)`;
+          label = `Za 2 dana • Bijeli dani (13–15.)`; sel = "#postSubWhite";
         }
       }
 
-      return label ? `<button type="button" class="status-pill accent" id="sunnahFastBtn" style="cursor:pointer;">${label} &#8250;</button>` : "";
+      return label ? { label, sel } : null;
     }
 
     function updateClockAndCountdown() {
@@ -3793,8 +3879,8 @@
           pills.push(`<button type="button" class="status-pill gold" id="fridayAdabBtn" style="cursor:pointer;">${isLastHour ? "Petak • Sahat primanja dove" : "Džuma • Adabi petka"} &#8250;</button>`);
         }
 
-        const fastPill = getSunnahFastPill(now, nowH, mH);
-        if (fastPill && !isRamadan) pills.push(fastPill);
+        const fastInfo = getSunnahFastPill(now, nowH, mH);
+        let badgeMsg = "", badgeSel = "", badgeGold = false;
 
         if (isRamadan) {
           const fajrSec = Math.round(fixHour(todayTimes[0].h) * 3600);
@@ -3811,26 +3897,48 @@
               dayBadge: hNow.month === 9 ? `${hNow.day}. Ramazan` : "Ramazan"
             };
           }
+          const fMin = nowSec >= magSec
+            ? window._ramAdjCache.tomFastMin
+            : Math.round((todayTimes[4].h - todayTimes[0].h) * 60);
 
-          if (nowSec >= fajrSec && nowSec < magSec && next.key !== "maghrib") {
+          if (nowSec >= fajrSec && nowSec < magSec) {
             const rDiff = magSec - nowSec;
             const rh = String(Math.floor(rDiff / 3600)).padStart(2, "0");
             const rm = String(Math.floor((rDiff % 3600) / 60)).padStart(2, "0");
             const rs = String(rDiff % 60).padStart(2, "0");
-            pills.push(`<div class="status-pill gold">Iftar za ${rh}:${rm}:${rs}</div>`);
-          } else if (nowSec >= magSec && next.key === "isha") {
-            const rDiff = (86400 - nowSec) + window._ramAdjCache.tomFajrSec;
+            badgeMsg = `${window._ramAdjCache.dayBadge} • Iftar za ${rh}:${rm}:${rs}`;
+          } else {
+            const rDiff = nowSec < fajrSec
+              ? (fajrSec - nowSec)
+              : ((86400 - nowSec) + window._ramAdjCache.tomFajrSec);
             const rh = String(Math.floor(rDiff / 3600)).padStart(2, "0");
             const rm = String(Math.floor((rDiff % 3600) / 60)).padStart(2, "0");
             const rs = String(rDiff % 60).padStart(2, "0");
-            pills.push(`<div class="status-pill gold">Sehur za ${rh}:${rm}:${rs}</div>`);
-          } else {
-            const fMin = nowSec >= magSec
-              ? window._ramAdjCache.tomFastMin
-              : Math.round((todayTimes[4].h - todayTimes[0].h) * 60);
-            pills.push(`<div class="status-pill gold">${window._ramAdjCache.dayBadge} • Post ${Math.floor(fMin / 60)}h ${fMin % 60}m</div>`);
+            badgeMsg = `${window._ramAdjCache.dayBadge} • Sehur za ${rh}:${rm}:${rs} • Post ${Math.floor(fMin / 60)}h ${fMin % 60}m`;
           }
+          badgeSel = '[data-salah="ram_during"]';
+          badgeGold = true;
+        } else if (fastInfo) {
+          badgeMsg = fastInfo.label;
+          badgeSel = fastInfo.sel;
         }
+
+        const fbEl = document.getElementById("heroFastBadge");
+        const guideDockBtn = document.querySelector('.dock-btn[data-tab="guide"]');
+        if (fbEl) {
+          fbEl.classList.toggle("show", !!badgeMsg);
+          fbEl.classList.toggle("gold", badgeGold);
+          fbEl.dataset.fastMsg = badgeMsg;
+          fbEl.dataset.fastSel = badgeSel;
+          if (badgeMsg) fbEl.title = badgeMsg;
+        }
+        if (guideDockBtn) {
+          guideDockBtn.classList.toggle("has-dot", !!badgeMsg);
+          guideDockBtn.classList.toggle("gold", badgeGold);
+        }
+      } else {
+        const fbEl = document.getElementById("heroFastBadge");
+        if (fbEl) fbEl.classList.remove("show");
       }
 
       const pillsHtml = pills.join("");
@@ -3922,9 +4030,62 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    const GUIDE_NOTES = {
+      fard: {
+        cls: "note-fard",
+        sKey: "note_fard",
+        html: `<strong>Farz (17 rekata — stroga obaveza):</strong> „Namaz je vjernicima propisan u određeno vrijeme.“ (En-Nisa', 103). Ostavljanje namaza jedino je djelo koje su ashabi smatrali kufrom (Muslim 82 • Tirmizi 2622). <span class="hn-more">Detaljnije &#8250;</span>`
+      },
+      muakkadah: {
+        cls: "note-muakkadah",
+        sKey: "note_muakkadah",
+        html: `<strong>12 potvrđenih sunneta (Mu'ekkede):</strong> „Ko u toku dana i noći klanja 12 rekata mimo farza, Allah će mu sagraditi kuću u Džennetu.“ (Muslim 728 • Tirmizi 415). <span class="hn-more">Detaljnije &#8250;</span>`
+      },
+      extra: {
+        cls: "note-extra",
+        sKey: "note_extra",
+        html: `<strong>Nafile (put ka Allahovoj ljubavi):</strong> „Moj rob Mi se približava nafilama sve dok ga ne zavolim“ (Buhari 6502) — i na Sudnjem danu dopunjuju farzove (Ebu Davud 864). <span class="hn-more">Detaljnije &#8250;</span>`
+      },
+      witr: {
+        cls: "note-witr",
+        sKey: "note_witr",
+        html: `<strong>Vitr namaz (pečat noći):</strong> „Allah je Vitr i voli vitr, zato klanjajte vitr!“ (Ebu Davud 1416 • Tirmizi 453). Poslanik ﷺ ga nije ostavljao ni na putu (Buhari 999). <span class="hn-more">Detaljnije &#8250;</span>`
+      }
+    };
+
     const guideWrap = document.getElementById("guideWrap");
     const guideBtns = document.querySelectorAll(".g-toggle");
     const allBtn = document.querySelector('.g-toggle[data-filter="all"]');
+    const guideNoteEl = document.getElementById("guideNote");
+
+    function updateGuideNote(filterKey) {
+      const data = filterKey && GUIDE_NOTES[filterKey];
+      if (!data) {
+        guideNoteEl.className = "hadith-note";
+        guideNoteEl.innerHTML = "";
+        delete guideNoteEl.dataset.skey;
+        return;
+      }
+      guideNoteEl.className = "hadith-note " + data.cls;
+      guideNoteEl.innerHTML = data.html;
+      guideNoteEl.dataset.skey = data.sKey;
+      void guideNoteEl.offsetWidth;
+      guideNoteEl.classList.add("show");
+    }
+
+    guideNoteEl.addEventListener("click", () => {
+      const item = SALAH_DATA[guideNoteEl.dataset.skey];
+      if (!item) return;
+      document.getElementById("guideModalTitle").textContent = item.title;
+      document.getElementById("guideModalSub").textContent = item.sub;
+      document.getElementById("guideModalBadge").innerHTML = "";
+      const gTxt = document.getElementById("guideModalText");
+      gTxt.classList.remove("plain");
+      gTxt.innerHTML = item.render();
+      attachSheetTabs(guideNoteEl.dataset.skey);
+      guideModal.querySelector(".sheet").scrollTop = 0;
+      openModal(guideModal);
+    });
 
     guideBtns.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -3933,15 +4094,20 @@
           guideBtns.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           guideWrap.className = "guide-wrap";
+          updateGuideNote(null);
         } else {
           allBtn.classList.remove("active");
+          const turningOn = !btn.classList.contains("active");
           btn.classList.toggle("active");
           guideWrap.className = "guide-wrap";
           const actives = [...document.querySelectorAll('.g-toggle:not([data-filter="all"]).active')];
-          if (actives.length === 0) allBtn.classList.add("active");
-          else {
+          if (actives.length === 0) {
+            allBtn.classList.add("active");
+            updateGuideNote(null);
+          } else {
             guideWrap.classList.add("is-filtered");
             actives.forEach(a => guideWrap.classList.add("show-" + a.dataset.filter));
+            updateGuideNote(turningOn ? f : actives[actives.length - 1].dataset.filter);
           }
         }
       });
@@ -4402,7 +4568,7 @@
           `<div class="sheet-note">Većina učenjaka (Ibn Baz) navodi <strong>~80 km</strong> kao udaljenost putovanja, dok šejh Ibn Usejmin ističe da je mjerilo <strong>običaj ljudi ('urf)</strong>.</div>` +
           stepHtml("Skraćivanje (Kasr)", "t-sunnah", "4 → 2 rekata",
             "Podne, Ikindija i Jacija skraćuju se na <strong>2 rekata</strong>. Sabah ostaje 2, a Akšam ostaje 3 rekata.",
-            "Buhari 1086 • Muslim 686") +
+            "Buhari 1089, 1090 • Muslim 685, 686") +
           stepHtml("Spajanje (Džem')", "t-cond", "Po potrebi",
             "Dozvoljeno je spojiti <strong>Podne + Ikindiju</strong> (na podnevu ili ikindiji) i <strong>Akšam + Jaciju</strong> (na akšamu ili jaciji).",
             "Buhari 1107 • Muslim 704") +
@@ -4426,17 +4592,92 @@
           `<div class="s-step-body">Allahu, oprosti mu, smiluj mu se, podari mu spas i pređi preko njegovih grijeha.<span class="s-src">Sahih Muslim 963</span></div></div>`
       },
       // Uredjene kartice za sub-tab Rekati
+      note_fard: {
+        title: "Farz namaz (17 rekata dnevno)",
+        sub: "Drugi rukn islama • Stroga obaveza po Kur'anu i Sunnetu",
+        render: () =>
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Kur'anska naredba i vrijeme</div><span class="s-tag t-rukn">Farz</span></div>` +
+          `<div class="ar-line">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</div>` +
+          `<div class="s-step-body">„Namaz je vjernicima propisan u određeno vrijeme.“ Svaki farz se mora obaviti u svom vaktu.<span class="s-src">En-Nisa', 103</span></div></div>` +
+          stepHtml("2. Granica obaveznog i ugovor za Džennet", "t-rukn", "Sahih",
+            "• Kad je beduin upitao je li šta obavezno mimo 5 dnevnih namaza, Poslanik ﷺ je rekao: <strong>„Ne, osim ako dobrovoljno klanjaš.“</strong><br>" +
+            "• Ko čuva 5 propisanih namaza u njihovo vrijeme, <strong>ima Allahov ugovor da ga uvede u Džennet</strong>.",
+            "Buhari 46 • Muslim 11 • Ebu Davud 1420 (sahih)") +
+          stepHtml("3. Težina ostavljanja namaza kod Selefa", "t-rukn", "Upozorenje",
+            "• <em>„Između čovjeka i širka i kufra jeste ostavljanje namaza.“</em><br>" +
+            "• Prenosi se od ashaba Poslanika ﷺ (Abdullah ibn Šekik): <strong>„Ashabi nisu smatrali kufrom ostavljanje ijednog djela osim namaza.“</strong>",
+            "Sahih Muslim 82 • Tirmizi 2622 (sahih)")
+      },
+      note_muakkadah: {
+        title: "12 potvrđenih sunneta (Revatib)",
+        sub: "Svakodnevna zaštita i kuća u Džennetu",
+        render: () =>
+          stepHtml("1. Raspored 12 rekata (Mu'ekkede)", "t-sunnah", "Kuća u Džennetu",
+            "„Ko u toku dana i noći klanja <strong>12 rekata mimo farza</strong>, Allah će mu sagraditi kuću u Džennetu“:<br>" +
+            "• <strong>2 prije sabaha</strong><br>• <strong>4 (2+2) prije i 2 poslije podneva</strong><br>• <strong>2 poslije akšama</strong><br>• <strong>2 poslije jacije</strong><br><em>(Buhari 1180 bilježi i kraću praksu od 10 rekata: 2 prije podneva.)</em>",
+            "Sahih Muslim 728 • Tirmizi 415 (sahih) • Buhari 1180") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">2. Sabahski sunnet (najvrjedniji)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+          `<div class="ar-line">رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا</div>` +
+          `<div class="s-step-body">„Dva rekata sabaha bolja su od dunjaluka i svega što je na njemu.“ Poslanik ﷺ nijednoj nafili nije bio revnosniji od njih, čak ni na putu.<span class="s-src">Buhari 1163 • Muslim 724, 725, 681</span></div></div>` +
+          stepHtml("3. Štit od Vatre (4+4 kod podneva)", "t-sunnah", "Dodatna nagrada",
+            "„Ko bude ustrajan na 4 rekata prije podneva i 4 rekata poslije podneva, Allah će ga učiniti haramom Džehennemu.“",
+            "Ebu Davud 1269 • Tirmizi 428 (sahih)")
+      },
+      note_extra: {
+        title: "Nafile (dobrovoljni namazi)",
+        sub: "Približavanje Allahu i dopuna manjkavosti",
+        render: () =>
+          stepHtml("1. Put ka Allahovoj ljubavi", "t-wajib", "Kudsi hadis",
+            "Uzvišeni Allah kaže: <strong>„Moj rob Mi se neprestano približava nafilama sve dok ga ne zavolim.“</strong>",
+            "Sahih Buhari 6502") +
+          stepHtml("2. Dopuna farzova na Sudnjem danu", "t-wajib", "Velika korist",
+            "Prvo za šta će čovjek polagati račun je namaz — ako u farzovima bude manjkavosti, Allah kaže melekima: <strong>„Pogledajte ima li Moj rob dobrovoljnih namaza pa njima upotpunite farzove.“</strong>",
+            "Ebu Davud 864 • Tirmizi 413 (sahih)") +
+          stepHtml("3. Preporučene nafile uz namaze", "t-sunnah", "Ikindija • Akšam • Jacija",
+            "• <strong>4 (2+2) prije ikindije:</strong> „Allah se smilovao čovjeku koji klanja 4 rekata prije ikindije.“<br>" +
+            "• <strong>2 prije akšama i 2 prije jacije:</strong> „Između svaka dva ezana (ezana i ikameta) je namaz — za onoga ko hoće.“",
+            "Ebu Davud 1271 • Tirmizi 430 (hasen) • Buhari 627, 1183 • Muslim 838")
+      },
+      note_witr: {
+        title: "Vitr namaz (detaljni propisi)",
+        sub: "Pečat noćnog namaza po Sunnetu i Selefu",
+        render: () =>
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Allah voli Vitr</div><span class="s-tag t-cond">Naredba</span></div>` +
+          `<div class="ar-line">إِنَّ اللَّهَ وِتْرٌ يُحِبُّ الْوِتْرَ فَأَوْتِرُوا يَا أَهْلَ الْقُرْآنِ</div>` +
+          `<div class="s-step-body">„Allah je Vitr (Jedan/Neparan) i voli vitr, zato klanjajte vitr, o sljedbenici Kur'ana!“ I: <em>„Učinite zadnji namaz noći neparnim.“</em><span class="s-src">Ebu Davud 1416 (sahih) • Tirmizi 453 (hasen/sahih) • Buhari 998 • Muslim 751</span></div></div>` +
+          stepHtml("2. Pravni status po Selefu", "t-wajib", "Džumhur vs Hanefi",
+            "• <strong>Džumhur (Malik, Šafi'i, Ahmed, Ibn Baz, Ibn Usejmin):</strong> strogo potvrđeni <em>sunnet mu'ekkeda</em> — Poslanik ﷺ ga nikad nije ostavljao ni na putovanju ni kod kuće.<br>" +
+            "• <strong>Imam Ebu Hanife:</strong> <em>vadžib</em> (obavezan, stepen ispod farza).",
+            "Buhari 999, 1000 • Sahih Muslim 755") +
+          stepHtml("3. Broj rekata i vrijeme", "t-sunnah", "1, 3, 5, 7, 9",
+            "Klanja se od jacije sve do pojave prave zore. Može 1 rekat sam, ili 3 (2+1 sa dva selama, ili 3 spojena bez prvog sjedenja kako ne bi ličio akšamu), ili više neparnih rekata.",
+            "Buhari 990 • Muslim 749, 755 • Nesai 1699, 1701")
+      },
       witr: {
         title: "Vitr namaz",
-        sub: "Od jacije do pojave zore",
+        sub: "Kako se klanja, Kunut dova i zikr nakon selama",
         render: () =>
-          `<div class="sheet-note">„Učinite zadnji namaz noći neparnim (vitr).“ (<strong>Buhari 998 • Muslim 751</strong>)</div>` +
-          stepHtml("Vrijeme klanjanja", "t-sunnah", "Sunnet mu'ekkeda",
-            "Klanja se <strong>od jacije do pojave prave zore (sabaha)</strong>. Ko se nada da će ustati krajem noći, bolje je ostaviti ga za kraj noći.",
-            "Sahih Muslim 755") +
-          stepHtml("Broj i način", "t-cond", "1, 3, 5, 7, 9",
-            "Može <strong>1 rekat</strong> sam, ili <strong>3 rekata</strong> (2+1 sa dva selama, ili 3 spojena bez prvog sjedenja kako ne bi ličio akšamu), ili više neparnih rekata.",
-            "Buhari 990 • Muslim 749 • Nesai 1697")
+          `<div class="sheet-note">„Učinite zadnji namaz noći neparnim (vitr).“ (<strong>Buhari 998 • Muslim 751</strong>) — Klanja se od jacije do zore; ko se nada ustati krajem noći, bolje ga je ostaviti za kraj noći (<em>Muslim 755</em>).</div>` +
+          stepHtml("1. Broj rekata, način i sure", "t-cond", "1, 3, 5, 7, 9",
+            "• <strong>Broj rekata:</strong> Može <strong>1 rekat</strong> sam, ili <strong>3 rekata</strong> — kao <strong>2+1</strong> sa dva selama (praksa Ibn Omera r.a.), ili <strong>3 spojena sa jednim selamom</strong> na kraju (bez prvog sjedenja da ne liči akšamu).<br>" +
+            "• <strong>Sure na 3 rekata (Sunnet):</strong> 1. rekat <em>El-E'ala</em> (Sebbihisme), 2. rekat <em>El-Kafirun</em>, 3. rekat <em>El-Ihlas</em> (na 1 rekatu: Fatiha + El-Ihlas ili druga sura).",
+            "Buhari 990, 991 • Muslim 749 • Nesai 1698, 1699, 1700 (sahih)") +
+          stepHtml("2. Kako se uči Kunut (Prije / Poslije ruku'a)", "t-wajib", "Po Selefu",
+            "• <strong>Status Kunuta:</strong> Nije obavezan (vadžib) — Poslanik ﷺ ga je nekad učio, a nekad izostavljao; redovniji je u Ramazanu (Ibn Tejmijje, Ibn Baz, Ibn Usejmin).<br>" +
+            "• <strong>Poslije ruku'a (pretežnije):</strong> Na zadnjem rekatu učiniš ruku' → digneš se uz <em>Semi'allahu limen hamideh</em> i <em>Rabbena ve lekel-hamd</em> → podigneš ruke i proučiš Kunut → ideš na sedždu.<br>" +
+            "• <strong>Prije ruku'a (dozvoljeno):</strong> Nakon sure ostaneš stojeći, podigneš ruke i proučiš Kunut → zatim kažeš <em>Allahu Ekber</em> i ideš na ruku'.<br>" +
+            "• <strong>Dodatni „Allahu Ekber“ i lice:</strong> Po Sunnetu <strong>nema dodatnog tekbira pred Kunut</strong> niti ponovnog vezanja ruku (Ibn Baz, Ibn Usejmin, Albani). Ruke se podignu u visini prsa dlanovima ka nebu (<em>Bejheki 2/210, sahih</em>), a poslije dove se samo spuste — bez potiranja lica.",
+            "Ibn Usejmin (Eš-Šerhul-Mumti' 4/64) • Bejheki 2/210") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">3. Vjerodostojna Kunut dova Poslanika ﷺ</div><span class="s-tag t-sunnah">100% Sahih</span></div>` +
+          `<div class="ar-line">اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ</div>` +
+          `<div class="tr-line">Allāhummehdinī fīmen hedejt, ve 'āfinī fīmen 'āfejt, ve tevellenī fīmen tevellejt, ve bārik lī fīmā e'atajt, ve kinī šerre mā kadejt, inneke takdī ve lā jukdā 'alejk, ve innehu lā jezillu men vālejt, ve lā je'izzu men 'ādejt, tebārekte Rabbenā ve te'ālejt.</div>` +
+          `<div class="s-step-body">Allahu, uputi me među one koje si uputio, podari mi zdravlje i zaštitu među onima kojima si je podario, preuzmi brigu o meni među onima o kojima si preuzeo brigu, blagoslovi mi ono što si mi dao i sačuvaj me zla onoga što si odredio. Zaista Ti određuješ, a niko nad Tobom ne može odrediti; neće biti ponižen onaj koga Ti za prijatelja uzmeš, niti uzdignut onaj kome si neprijatelj. Blagoslovljen si, Gospodaru naš, i Uzvišen.<br>` +
+          `• <strong>Završetak Kunuta po Sunnetu:</strong> Sama dova Poslanika ﷺ završava riječima <strong>Tebārekte Rabbenā ve te'ālejt</strong>. Predaja kod Nesaija (1746) sa salavatom na kraju je slaba (<em>da'if</em>), ali je potvrđeno od ashaba <strong>Ubejja ibn Ka'ba r.a.</strong> (<em>Ibn Huzejme 1100</em>) da je u Ramazanu na kraju donosio salavat na Poslanika ﷺ, pa ga je lijepo ponekad dodati.<span class="s-src">Ebu Davud 1425 (sahih) • Tirmizi 464 (hasen/sahih) • Nesai 1745 (sahih) • Ibn Madže 1178</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">4. Dova na kraju Vitra &amp; Zikr poslije selama</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+          `<div class="ar-line">اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ، وَأَعُوذُ بِكَ مِنْكَ، لَا أُحْصِي ثَنَاءً عَلَيْكَ، أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ</div>` +
+          `<div class="tr-line">Allāhumme innī e'ūzu bi ridāke min sehatik, ve bi mu'āfātike min 'ukūbetik, ve e'ūzu bike mink, lā uhsī senā'en 'alejk, ente kemā esnejte 'alā nefsik.</div>` +
+          `<div class="s-step-body"><em>(Dova Alije r.a. na kraju Vitra — u kunutu ili pred selam):</em> Allahu, utječem se Tvojim zadovoljstvom od Tvoje srdžbe, Tvojim oprostom od Tvoje kazne, i utječem se Tobom od Tebe. Ne mogu nabrojati hvalu Tebi; Ti si onakav kako si Sam Sebe pohvalio.<br>` +
+          `• <strong>Zikr NAKON selama (3×):</strong> Odmah poslije selama Vitra kaže se 3 puta <strong>Subhānel-Melikil-Kuddūs</strong> (<em>سُبْحَانَ الْمَلِكِ الْقُدُّوسِ</em> — Slavljen neka je Vladar, Sveti), a treći put se glas podigne i produži.<span class="s-src">Ebu Davud 1427, 1430 (sahih) • Tirmizi 3566 • Nesai 1699, 1733, 1747 (sahih)</span></div></div>`
       },
       tahajjud: {
         title: "Tehedžud (Noćni namaz)",
@@ -5514,9 +5755,33 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
     }
 
+    document.getElementById("heroFastBadge").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const btn = e.currentTarget;
+      const msg = btn.dataset.fastMsg;
+      const sel = btn.dataset.fastSel;
+      if (navigator.vibrate) navigator.vibrate(10);
+      switchTab("guide");
+      document.querySelector('.sub-tab[data-gsub="post"]')?.click();
+      if (msg) showToast(msg);
+      if (sel) {
+        setTimeout(() => {
+          const el = document.querySelector(sel);
+          const card = el?.closest(".acc-card") || el;
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.remove("fast-flash");
+            void card.offsetWidth;
+            card.classList.add("fast-flash");
+            setTimeout(() => card.classList.remove("fast-flash"), 1500);
+          }
+        }, 120);
+      }
+    });
+
     // Prečica na klik sata: Astronomska (14.6°) <-> Takvim IZBiH
     document.getElementById("heroCard").addEventListener("click", (e) => {
-      if (e.target.closest(".hero-split")) return;
+      if (e.target.closest(".hero-split") || e.target.closest("#heroFastBadge")) return;
       if (CITIES[cfg.cityIndex]?.custom) {
         showToast(`Za GPS lokaciju koristi se ${cfg.fajrAngle}°`);
         return;

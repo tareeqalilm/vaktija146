@@ -3503,7 +3503,7 @@
           </div>
         </div>
 
-        <div class="sec-head"><span>Propisi i ispravke</span><span class="sec-meta">5 tema</span></div>
+        <div class="sec-head"><span>Propisi i ispravke</span><span class="sec-meta">8 tema</span></div>
         <div class="acc-list">
           <div class="glass acc-card salah-card" data-salah="conditions">
             <div class="acc-top">
@@ -3550,6 +3550,36 @@
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
                 <div><div class="acc-title">Sehvi-sedžda i kvaritelji</div><div class="acc-sub">Prije / poslije selama • Šta kvari</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="missed_prayers">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div><div class="acc-title">Propušteni namazi (Kaza)</div><div class="acc-sub">Prespavan namaz vs namjerno ostavljeni u prošlosti</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="women_purif">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+                <div><div class="acc-title">Ženska čistoća (Hajz, Nifas, Istihada)</div><div class="acc-sub">Namaz, post, Kur'an, gusul i razlika od istihade</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="adhan_mosque">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11c0-4 3.5-7 8-9 4.5 2 8 5 8 9v9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg></span>
+                <div><div class="acc-title">Ezan i adabi džamije</div><div class="acc-sub">Odgovor mujezinu, dova za Vesilu i ulazak/izlazak</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -4401,6 +4431,11 @@
       <div class="dev-note">
         Prikazuje FPS, frame ms, GPU čip, JS memoriju i bateriju %. Dodirni okvir u donjem uglu za detalje. (mAh i °C preglednik ne izlaže.)
       </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+        <button type="button" class="coach-btn primary" id="exportBackupBtn" style="padding:10px;">Izvezi Backup</button>
+        <button type="button" class="coach-btn" id="importBackupBtn" style="padding:10px;">Uvezi Backup</button>
+      </div>
+      <input type="file" id="importBackupFile" accept=".json,application/json" style="display:none;" />
       <button type="button" class="reset-btn" id="resetCfgBtn">Vrati na zadane postavke</button>
     </div>
   </div>
@@ -4683,16 +4718,16 @@
 
   <script>
     const CITIES = [
-      { name: "Sarajevo", lat: 43.8563, lng: 18.4131, izId: 77 },
-      { name: "Zenica", lat: 44.2017, lng: 17.9040, izId: 103 },
-      { name: "Tuzla", lat: 44.5384, lng: 18.6671, izId: 93 },
-      { name: "Mostar", lat: 43.3438, lng: 17.8078, izId: 58 },
-      { name: "Banja Luka", lat: 44.7722, lng: 17.1910, izId: 1 },
-      { name: "Bihać", lat: 44.8120, lng: 15.8686, izId: 2 },
-      { name: "Travnik", lat: 44.2264, lng: 17.6658, izId: 90 },
-      { name: "Goražde", lat: 43.6680, lng: 18.9756, izId: 33 },
-      { name: "Brčko", lat: 44.8728, lng: 18.8083, izId: 14 },
-      { name: "Novi Pazar", lat: 43.1367, lng: 20.5122, izId: 111 },
+      { name: "Sarajevo", lat: 43.8563, lng: 18.4131, izId: 77, tzName: "Europe/Sarajevo" },
+      { name: "Zenica", lat: 44.2017, lng: 17.9040, izId: 103, tzName: "Europe/Sarajevo" },
+      { name: "Tuzla", lat: 44.5384, lng: 18.6671, izId: 93, tzName: "Europe/Sarajevo" },
+      { name: "Mostar", lat: 43.3438, lng: 17.8078, izId: 58, tzName: "Europe/Sarajevo" },
+      { name: "Banja Luka", lat: 44.7722, lng: 17.1910, izId: 1, tzName: "Europe/Sarajevo" },
+      { name: "Bihać", lat: 44.8120, lng: 15.8686, izId: 2, tzName: "Europe/Sarajevo" },
+      { name: "Travnik", lat: 44.2264, lng: 17.6658, izId: 90, tzName: "Europe/Sarajevo" },
+      { name: "Goražde", lat: 43.6680, lng: 18.9756, izId: 33, tzName: "Europe/Sarajevo" },
+      { name: "Brčko", lat: 44.8728, lng: 18.8083, izId: 14, tzName: "Europe/Sarajevo" },
+      { name: "Novi Pazar", lat: 43.1367, lng: 20.5122, izId: 111, tzName: "Europe/Belgrade" },
       { name: "Prilagođeno (GPS)", lat: 43.8563, lng: 18.4131, custom: true }
     ];
 
@@ -4736,6 +4771,7 @@
     let lastNextName = "";
     let lastRenderedTimes = null;
     let currentHijriMonth = 0;
+    let todayHijriMonth = 0;
     let lastSkyKey = "";
 	
 	function hslToHex(h, s, l) {
@@ -4934,8 +4970,26 @@
       return { decl: asinD(sinD(e) * sinD(L)), eqt };
     }
 
+    function getCityTzOffset(dateObj) {
+      const city = CITIES[cfg.cityIndex];
+      if (!city || city.custom) return -dateObj.getTimezoneOffset() / 60;
+      const tzName = city.tzName || "Europe/Sarajevo";
+      try {
+        const ref = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 12, 0, 0));
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: tzName, year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).formatToParts(ref);
+        const get = t => parseInt(parts.find(p => p.type === t).value, 10);
+        const asUtc = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour") % 24, get("minute"), get("second"));
+        return (asUtc - ref.getTime()) / 3600000;
+      } catch (e) {
+        return -dateObj.getTimezoneOffset() / 60;
+      }
+    }
+
     function getSunAzimuthAndAlt(dateObj, lat, lng) {
-      const tz = -dateObj.getTimezoneOffset() / 60;
+      const tz = getCityTzOffset(dateObj);
       const nowH = dateObj.getHours() + dateObj.getMinutes() / 60 + dateObj.getSeconds() / 3600;
       const jd = julianDate(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate()) + (nowH - tz) / 24.0;
       const { decl, eqt } = sunPosition(jd);
@@ -4997,7 +5051,7 @@
     }
 
     function computeAstroHours(dateObj) {
-      const tz = -dateObj.getTimezoneOffset() / 60;
+      const tz = getCityTzOffset(dateObj);
       const jd0 = julianDate(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate());
       return [
         sunAngleTime(jd0, cfg.lat, cfg.lng, tz, cfg.fajrAngle, false),
@@ -5136,11 +5190,11 @@
       return { day: id, month: im, year: iy, text: `${id}. ${HIJRI_MONTHS[im - 1]} ${iy}. h.g.` };
     }
 
-    function computeNightMarkers(targetDate, todayTimes) {
+    function computeNightMarkers(targetDate, todayTimes, isLiveToday) {
       const now = new Date();
       const nowH = now.getHours() + now.getMinutes() / 60;
       let maghribH, fajrNextH;
-      if (dayOffset === 0 && nowH < todayTimes[0].h) {
+      if ((isLiveToday || dayOffset === 0) && nowH < todayTimes[0].h) {
         const yest = new Date(targetDate); yest.setDate(yest.getDate() - 1);
         maghribH = computeTimesSync(yest).list[4].h;
         fajrNextH = todayTimes[0].h;
@@ -5186,6 +5240,7 @@
 
       const hijri = getHijriInfo(target, cfg.hijriAdj);
       currentHijriMonth = hijri.month;
+      todayHijriMonth = getHijriInfo(new Date(), cfg.hijriAdj).month;
       const shortHijri = `${hijri.day}. ${HIJRI_MONTHS[hijri.month - 1]}`;
       const hb = document.getElementById("hijriBadge");
       hb.dataset.hijri = shortHijri;
@@ -5251,7 +5306,8 @@
       lastRenderedOngoingIdx = ongoing.idx;
 
       const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
-      document.getElementById("heroCard").classList.toggle("ramadan-on", isRamadan);
+      const isRamadanLive = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && (todayHijriMonth || currentHijriMonth) === 9);
+      document.getElementById("heroCard").classList.toggle("ramadan-on", isRamadanLive);
 
       document.getElementById("prayerList").innerHTML = times.map((t, idx) => {
         const isNext = idx === nextIdx;
@@ -5432,7 +5488,7 @@
       }
 
       const astroMatrix = [];
-      for (let d = 1; d <= daysInMonth; d++) astroMatrix.push(computeAstroHours(new Date(year, month, d)));
+      for (let d = 1; d <= daysInMonth; d++) astroMatrix.push(computeAstroHours(new Date(year, month, d, 12, 0, 0)));
       paintMonthRows(astroMatrix);
 
       if (cfg.calcSource === "izbih" && !CITIES[cfg.cityIndex]?.custom) {
@@ -5673,7 +5729,7 @@
         diffSec = (24 * 3600 - nowSec) + Math.round(fixHour(next.h) * 3600);
       }
 
-      const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && currentHijriMonth === 9);
+      const isRamadan = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && (todayHijriMonth || currentHijriMonth) === 9);
       const isSabahExpiring = next.key === "sunrise" && diffSec <= 1500;
       const nextDisplayName = isRamadan
         ? (next.key === "fajr" ? "Sehur" : (next.key === "maghrib" ? "Iftar" : next.name))
@@ -5746,7 +5802,7 @@
       } else {
         const midKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${mH}-${cfg.cityIndex}-${cfg.fajrAngle}`;
         if (!window._midCache || window._midCache.key !== midKey) {
-          window._midCache = { key: midKey, mid: computeNightMarkers(now, todayTimes).midNight };
+          window._midCache = { key: midKey, mid: computeNightMarkers(now, todayTimes, true).midNight };
         }
         const midH = window._midCache.mid;
         const diffMid = nowH >= iH
@@ -6551,7 +6607,7 @@
           stepHtml("3. Zadnji dani & opomena o kaburovima", "t-rukn", "Čuvanje Tevhida",
             "Čak u smrtnoj bolesti Poslanik ﷺ opominje svoj ummet: <em>„Allah prokleo židove i kršćane — uzeli su grobove svojih vjerovjesnika za bogomolje!“</em> (čuvajući nas od širk-turbeta). Zadnje riječi: <strong>„Namaz, namaz, i oni koje posjedujete!“</strong>",
             "Buhari 435, 1390 • Muslim 531 • Ebu Davud 5156 (sahih)") +
-          stepHtml("4. Preseljenje u 63. godini (11. h.g.)", "t-cond", "12. rebiul-evvel",
+          stepHtml("4. Preseljenje u 63. godini (11. h.g.)", "t-cond", "Ponedjeljak, Rebiul-evvel",
             "Preselio u sobi Aiše r.a. u Medini. Ne ostavi ni dinara ni dirhema (<em>Muslim 1635</em>). Dok su ashabi bili u šoku, <strong>Ebu Bekr es-Siddik r.a.</strong> izađe i prouči:<br>" +
             "<strong>„Ko je obožavao Muhammeda — Muhammed je zaista umro; a ko obožava Allaha — Allah je Živ i ne umire!“</strong> (<em>Ali Imran, 144</em>).",
             "Ali Imran, 144 • Buhari 3668, 3851 • Muslim 1635");
@@ -6591,7 +6647,7 @@
           stepHtml("1. Sedmina, Četeresnica, Godišnjica i „Tevhid“", "t-rukn", "Bid'at",
             "• Okupljanje u kući na određene dane (7., 40. dan, pola godine, godišnjica) uz jelo i zajedničko učenje <strong>nema nikakve osnove u Sunnetu niti praksi ashaba</strong>.<br>" +
             "• <strong>Džerir ibn Abdullah r.a.:</strong> <em>„Smatrali smo okupljanje kod porodice umrlog i pravljenje hrane nakon ukopa vrstom naricanja (nijaha)!“</em>",
-            "Ibn Madže 1612 (sahih po Albaniju i Busiriju) • Ahmed 6905 • Buhari 2697") +
+            "Ahmed 6905 (sahih) • Ibn Madže 1612 (isnad kod Ahmeda sahih po Albaniju i Busiriju) • Buhari 2697") +
           stepHtml("2. Učenje Kur'ana za novac & „Poklanjanje Jasina“", "t-rukn", "Zabranjeno",
             "• <strong>Kur'an se ne naplaćuje:</strong> „Učite Kur'an i ne jedite njime!“ (<em>Ahmed 15529 — sahih</em>). Unajmljivati nekoga da za pare uči hatme ili Jasine umrlom je novotarija od koje umrli nema koristi.<br>" +
             "• <strong>Šta stvarno koristi umrlom (100% Sahih):</strong> Iskrena <strong>dova za oprost</strong> svakog muslimana (Posebno djeteta), <strong>sadaka / trajno dobro (vakuf)</strong> u njegovo ime, <strong>vraćanje njegovog duga</strong>, i <strong>hadž/umra ili propušteni post zavjeta</strong> za njega.",
@@ -6621,7 +6677,7 @@
         return sw +
           `<div class="sheet-note">Mnogi ljudi izgovore ili učine ove stvari u ljutnji ili „šali“, ne znajući da one <strong>ruše samu osnovu islama</strong>.</div>` +
           stepHtml("1. Psovanje Allaha, vjere ili Poslanika ﷺ", "t-rukn", "Veliki kufr",
-            "Psovati Boga, vjeru, namaz, meleke ili Poslanika ﷺ — <strong>makar u ljutnji ili „šali“</strong> — je jasan kufr po Kur'anu i konsenzusu svih učenjaka (Ibn Tejmijje, Ibn Baz, El-Fevzan). Ko to učini mora se odmah pokajati, okupati i ponovo izgovoriti šehadet.",
+            "Psovati Boga, vjeru, namaz, meleke ili Poslanika ﷺ — <strong>makar u ljutnji ili „šali“</strong> — je jasan kufr po Kur'anu i konsenzusu svih učenjaka (Ibn Tejmijje, Ibn Baz, El-Fevzan). Ko to učini mora se odmah iskreno pokajati i ponovo izgovoriti šehadet (a po hanbelijskom stavu i iz predostrožnosti uzeti gusul).",
             "Et-Tevbe, 65–66") +
           stepHtml("2. Ismijavanje šerijatskih propisa", "t-rukn", "Veliki kufr",
             "Rugati se hidžabu, bradi, ezanu, namazu ili samom propisu vjere (npr. <em>„zaostali zakoni“</em>). Ako se čovjek ismijava sa samom vjerom, izlazi iz islama.",
@@ -7577,7 +7633,7 @@
           `<div class="ar-line">اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ، وَأَعُوذُ بِكَ مِنْكَ، لَا أُحْصِي ثَنَاءً عَلَيْكَ، أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ</div>` +
           `<div class="tr-line">Allāhumme innī e'ūzu bi ridāke min sehatik, ve bi mu'āfātike min 'ukūbetik, ve e'ūzu bike mink, lā uhsī senā'en 'alejk, ente kemā esnejte 'alā nefsik.</div>` +
           `<div class="s-step-body"><em>(Dova Alije r.a. na kraju Vitra — u kunutu ili pred selam):</em> Allahu, utječem se Tvojim zadovoljstvom od Tvoje srdžbe, Tvojim oprostom od Tvoje kazne, i utječem se Tobom od Tebe. Ne mogu nabrojati hvalu Tebi; Ti si onakav kako si Sam Sebe pohvalio.<br>` +
-          `• <strong>Zikr NAKON selama (3×):</strong> Odmah poslije selama Vitra kaže se 3 puta <strong>Subhānel-Melikil-Kuddūs</strong> (<em>سُبْحَانَ الْمَلِكِ الْقُدُّوسِ</em> — Slavljen neka je Vladar, Sveti), a treći put se glas podigne i produži.<span class="s-src">Ebu Davud 1427, 1430 (sahih) • Tirmizi 3566 • Nesai 1699, 1733, 1747 (sahih)</span></div></div>`
+          `• <strong>Zikr NAKON selama (3×):</strong> Odmah poslije selama Vitra kaže se 3 puta <strong>Subhānel-Melikil-Kuddūs</strong> (<em>سُبْحَانَ الْمَلِكِ الْقُدُّوسِ</em> — Slavljen neka je Vladar, Sveti), a treći put se glas podigne i produži.<span class="s-src">Ebu Davud 1427, 1430 (sahih) • Tirmizi 3566 • Nesai 1699, 1732, 1747 (sahih)</span></div></div>`
       },
       tahajjud: {
         title: "Tehedžud (Noćni namaz)",
@@ -7621,7 +7677,10 @@
           stepHtml("3. Kako se klanjaju 4 rekata sunneta?", "t-sunnah", "2 + 2",
             "Dnevni i noćni dobrovoljni namazi klanjaju se <strong>dva po dva rekata sa selamom</strong> (npr. 2+2 prije podneva ili ikindije).",
             "Ebu Davud 1295 • Tirmizi 597 (sahih)") +
-          stepHtml("4. Najbolje mjesto za sunnet", "t-sunnah", "Kod kuće",
+          stepHtml("4. Položaj ruku na kijamu (Praktična napomena)", "t-cond", "Adab hilafa",
+            "Čista praksa je staviti <strong>desnu ruku preko lijeve</strong> (<em>Buhari 740</em>). Stavljanje na prsa (<em>Ibn Huzejme 479 — autentično po Albaniju; Ebu Davud 759</em>) je odabir većine selefijske uleme, dok je stavljanje iznad ili ispod pupka (kod hanefija i dijela hanbelija) dozvoljeni fikhski hilaf oko kojeg se ne dijeli džemat.",
+            "Buhari 740 • Ibn Huzejme 479 • Ebu Davud 759") +
+          stepHtml("5. Najbolje mjesto za sunnet", "t-sunnah", "Kod kuće",
             "Najvrednije je klanjati sunnete i nafile <strong>kod kuće</strong>. Ako ih klanjaš u džamiji, razdvoji ih od farza govorom ili pomjeranjem za korak.",
             "Buhari 731 • Muslim 781, 883")
       },
@@ -7705,7 +7764,7 @@
           `<div class="tr-line">Allahumme inneke 'afuvvun tuhibbul-'afve fa'fu 'anni.</div>` +
           `<div class="s-step-body">Allahu, Ti si Taj Koji oprašta i briše grijehe, voliš praštanje, pa mi oprosti.<span class="s-src">Tirmizi 3513 • Ibn Madže 3850 (sahih)</span></div></div>` +
           stepHtml("3. Zekatul-fitr (Sadekatul-fitr)", "t-wajib", "Vadžib",
-            "• <strong>Kome je obavezan:</strong> Svakom muslimanu (muškarcu, ženi, djetetu) koji ima viška hrane za dan i noć Bajrama.<br>• <strong>Iznos:</strong> 1 sa' (~2.5–3 kg osnovne hrane u zemlji: pšenica, riža, datule...).<br>• <strong>Vrijeme:</strong> Dozvoljeno dan-dva prije Bajrama, a obavezno <strong>prije Bajram-namaza</strong>; ko zakasni poslije namaza, računa se kao obična sadaka.",
+            "• <strong>Kome je obavezan:</strong> Svakom muslimanu (muškarcu, ženi, djetetu) koji ima viška hrane za dan i noć Bajrama.<br>• <strong>Iznos i vrsta:</strong> 1 sa' (~2.5–3 kg osnovne hrane u zemlji: pšenica, brašno, riža, datule...) — <strong>po jačem stavu Sunneta daje se u hrani, ne u novcu</strong> (Ibn Baz, Ibn Usejmin).<br>• <strong>Vrijeme:</strong> Dozvoljeno dan-dva prije Bajrama, a obavezno <strong>prije Bajram-namaza</strong>; ko zakasni poslije namaza, računa se kao obična sadaka.",
             "Buhari 1503 • Muslim 984 • Ebu Davud 1609 (sahih)")
       },
       ram_after: {
@@ -7739,7 +7798,7 @@
             "Onaj za koga nema nade u ozdravljenje ili je izrazito star ne posti, nego za svaki propušteni dan daje <strong>fidju</strong>: nahrani jednog siromaha (~1.5 kg osnovne hrane, bez napaštanja).",
             "El-Bekare, 184 • Enes r.a. kod Darekutnija / Buharija") +
           stepHtml("4. Trudnica i dojilja", "t-cond", "Kaza",
-            "Ako se boje štete po sebe ili dijete, prekidaju post i po najjačem stavu (Ibn Baz, Ibn Usejmin) <strong>napaštaju dane (kazu)</strong> poput bolesnika (dio selefa je dodavao i fidju kad je strah samo za dijete).",
+            "Ako se boje štete po sebe ili dijete, prekidaju post i po najjačem stavu (Ibn Baz, Ibn Usejmin) <strong>napaštaju dane (kazu)</strong> poput bolesnika (Ibn Abbas i Ibn Omer r.a. su davali olakšicu samo uz fidju bez napaštanja, dok su Šafi'i i Ahmed kod straha isključivo za dijete spajali kazu i fidju).",
             "Nesai 2274 (sahih) • Ibn Baz • Ibn Usejmin") +
           stepHtml("5. Spolni odnos u toku dana (Kefaret)", "t-rukn", "Težak prijestup",
             "Ko namjerno ima spolni odnos danju u Ramazanu (dok je dužan postiti), obavezan je uz tevbu i napaštanje dati <strong>kefaret</strong> redom: osloboditi roba → ako nema, <strong>postiti 2 mjeseca uzastopno</strong> → ako ne može, <strong>nahraniti 60 siromaha</strong>.",
@@ -7769,21 +7828,55 @@
       },
       asma_sifat: {
         title: "Allahova Imena i Svojstva",
-        sub: "El-Akidetul-Vasitijje & El-Kava'idul-Musla",
+        sub: "El-Vasitijje, El-Kava'idul-Musla & Esma'ul-Husna",
+        render: () => buildAsmaSifatView("rules")
+      },
+      missed_prayers: {
+        title: "Propušteni namazi (Kaza)",
+        sub: "Zaborav i san vs namjerno ostavljeni namazi u prošlosti",
         render: () =>
-          `<div class="sheet-note">Temeljno pravilo Ehli-sunneta vel-džemata: potvrđujemo Allahu sve čime je On Sebe opisao u Kur'anu i što je potvrdio Poslanik ﷺ u vjerodostojnom Sunnetu — <strong>onako kako dolikuje Njegovoj Uzvišenosti</strong>.</div>` +
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Kur'ansko mjerilo (Potvrda bez poređenja)</div><span class="s-tag t-rukn">Temelj</span></div>` +
-          `<div class="ar-line">لَيْسَ كَمِثْلِهِ شَيْءٌ ۖ وَهُوَ السَّمِيعُ الْبَصِيرُ</div>` +
-          `<div class="s-step-body">„Ničemu On nije sličan, i On sve čuje i sve vidi.“ Drugi dio ajeta potvrđuje svojstva (<em>Sem' i Beser</em>), a prvi negira svaku sličnost sa stvorenjima.<span class="s-src">Eš-Šura, 11 • El-A'raf, 180</span></div></div>` +
-          stepHtml("4 zabranjena odstupanja kod Svojstava", "t-wajib", "Metodologija",
-            "1. <strong>Bez tahrifa:</strong> ne iskrivljavati riječi ni značenje teksta.<br>" +
-            "2. <strong>Bez ta'tila:</strong> ne negirati Allahova svojstva niti ih prazniti od značenja.<br>" +
-            "3. <strong>Bez tekjifa:</strong> ne pitati ni zamišljati <em>„kako“</em> (kakvoću poznaje samo Allah).<br>" +
-            "4. <strong>Bez temsila:</strong> ne porediti Allahova svojstva sa svojstvima stvorenja.",
-            "Ibn Tejmijje (El-Vasitijje) • Ibn Usejmin (El-Kava'idul-Musla)") +
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Primjer: Uzvišenost iznad Arša (El-Uluv)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
-          `<div class="ar-line">الرَّحْمَٰنُ عَلَى الْعَرْشِ اسْتَوَىٰ</div>` +
-          `<div class="s-step-body">„Milostivi se iznad Arša uzvisio.“ Imam Malik je upitan o <em>Istiva'</em> pa je rekao: <em>„Istiva' je poznat (u jeziku), kakvoća je nepoznata, vjerovanje u to je vadžib, a pitanje o kakvoći je bid'at.“</em><span class="s-src">Ta-Ha, 5 • El-Mulk, 16 • Sahih Muslim 537 • Šerhul-Lalika'i</span></div></div>`
+          stepHtml("1. Prespavan ili zaboravljen namaz", "t-rukn", "Obavezno odmah",
+            "Ko prespava namaz ili ga nenamjerno zaboravi, <strong>dužan je klanjati ga čim se sjeti ili probudi</strong> — bez čekanja sljedećeg vakta (čak i u vremenima zabrane nafile).<br>" +
+            "• Ako ih je više iz istog dana (npr. podne i ikindija), klanjaju se <strong>po redu</strong>.",
+            "Sahih Buhari 597 • Sahih Muslim 684") +
+          stepHtml("2. Namjerno ostavljeni namazi iz prošlosti", "t-wajib", "Stav Selefa vs većine",
+            "• <strong>Jači stav Selefa (Ibn Tejmijje, Ibnul-Kajjim, Ibn Baz, Ibn Usejmin):</strong> Namaz koji je godinama namjerno ostavljan ne može se naknadno klanjati mimo svog propisanog vakta (<em>En-Nisa', 103</em>), nego se čini <strong>iskrena tevba</strong>, strogo se čuvaju sadašnjih 5 farzova i <strong>povećavaju nafile/sunneti</strong> kako bi na Sudnjem danu dopunili manjkavosti (<em>Ebu Davud 864</em>).<br>" +
+            "• <strong>Stav većine (4 mezheba):</strong> Klanjati kazu za propuštene godine koliko se može, bez zapostavljanja redovnih farzova i bez određenih izmišljenih „umrija“.",
+            "En-Nisa', 103 • Ebu Davud 864 (sahih) • Ibn Tejmijje (Medžmu'ul-fetava 22/40)")
+      },
+      women_purif: {
+        title: "Ženska čistoća (Hajz, Nifas, Istihada)",
+        sub: "Namaz, post, Kur'an, gusul i vanredno krvarenje",
+        render: () =>
+          `<div class="sheet-note"><strong>Zlatno pravilo Aiše r.a.:</strong> „U vrijeme Poslanika ﷺ kad bismo imale hajz, bilo nam je naređeno da <strong>napostimo post, a nije nam bilo naređeno da klanjamo propuštene namaze</strong>.“ (<em>Buhari 304 • Muslim 335</em>)</div>` +
+          stepHtml("1. Hajz (mjesečnica) & Nifas (postporođajno)", "t-rukn", "Zabrane & Olakšice",
+            "• <strong>Zabranjeno tokom hajza/nifasa:</strong> namaz (ne napašta se), post (napašta se kasnije), tavaf oko Kabe (ostali obredi hadža su dozvoljeni — <em>Buhari 305 • Muslim 1211</em>) i spolni odnos (svi ostali vidovi bliskosti su dozvoljeni — <em>Buhari 298 • Muslim 302</em>).<br>" +
+            "• <strong>Kur'an & Zikr:</strong> Zikr, dove, istigfar i slušanje Kur'ana su uvijek dozvoljeni. Učenje Kur'ana napamet ili s telefona/ekrana (bez direktnog dodira arapskog teksta fizičkog Mushafa) dozvoljeno je po jačem stavu (Ibn Tejmijje, Ibn Baz, Ibn Usejmin) posebno radi potrebe i da se ne zaboravi.",
+            "Buhari 298, 304, 305, 320 • Muslim 302, 335, 1211") +
+          stepHtml("2. Kada završava & Gusul", "t-sunnah", "Čistoća",
+            "Čim prestane krvarenje (pojavi se bijeli iscjedak ili potpuna suhoća), obavezan je <strong>gusul</strong> (<em>Buhari 320 • Muslim 333</em>) i namaz se nastavlja — pletenice se ne moraju rasplitati ako voda dopre do korijena kose (<em>Muslim 330</em>). Kod nifasa je maksimalno trajanje 40 dana (ako prestane ranije, okupa se i klanja).",
+            "Buhari 320 • Sahih Muslim 330, 333") +
+          stepHtml("3. Istihada (produženo / vanredno krvarenje)", "t-cond", "Klanja & Posti",
+            "Krvarenje izvan redovnog ciklusa (bolest/vena) <strong>nije hajz</strong>: žena u istihadi je čista — <strong>klanja, posti i dozvoljen je bračni odnos</strong>. Opere se, stavi uložak i uzme <strong>novi abdest za svaki namaz</strong> nakon nastupanja vakta.",
+            "Buhari 228, 306 • Muslim 333 • Ebu Davud 297 (sahih)")
+      },
+      adhan_mosque: {
+        title: "Ezan i adabi džamije",
+        sub: "Šta učiti dok mujezin uči i pri ulasku u džamiju",
+        render: () =>
+          stepHtml("1. Odgovor na ezan (5 puta dnevno)", "t-sunnah", "Buhari / Muslim",
+            "Ponavljaj tiho za mujezinom sve riječi, osim kod <em>Hajje 'ales-salah</em> i <em>Hajje 'alel-felah</em>, gdje kažeš: <strong>Lā havle ve lā kuvvete illā billāh</strong> (<em>Muslim 385</em>).<br>" +
+            "• Nakon šehadeta u ezanu reci: <em>Radītu billāhi Rabben, ve bi Muhammedin resūlen, ve bil-islāmi dīna</em> (opraštaju se grijesi — <em>Muslim 386</em>).<br>" +
+            "• Zatim donesi <strong>salavat</strong> na Poslanika ﷺ (<em>Muslim 384</em>), prouči dovu za <strong>El-Vesilu</strong>, pa uputi ličnu dovu (<em>Tirmizi 212</em>).",
+            "Buhari 611, 614 • Sahih Muslim 383, 384, 385, 386") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">2. Dova poslije ezana (Šefaat Poslanika ﷺ)</div><span class="s-tag t-sunnah">Buhari 614</span></div>` +
+          `<div class="ar-line">اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ</div>` +
+          `<div class="tr-line">Allāhumme Rabbe hāzihid-da'vetit-tāmmeh, ves-salātil-kā'imeh, āti Muhammedenil-vesīlete vel-fadīleh, veb'ashu mekāmen mahmūdenillezi ve'adteh.</div>` +
+          `<div class="s-step-body"><em>(Napomena: poznati dodatak „inneke lā tuhlifu'l-mī'ād“ nije potvrđen u Buharijinoj predaji.)</em><span class="s-src">Sahih Buhari 614</span></div></div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">3. Ulazak i izlazak iz džamije</div><span class="s-tag t-cond">Muslim 713</span></div>` +
+          `<div class="ar-line">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ</div>` +
+          `<div class="tr-line">Ulaz (desna noga + salavat): Allāhummeftah lī ebvābe rahmetik. • Izlaz (lijeva noga): Allāhumme innī es'eluke min fadlik.</div>` +
+          `<div class="s-step-body">Po ulasku ne sjedaš dok ne klanjaš 2 rekata <em>Tehijjetul-mesdžida</em> (<em>Buhari 444 • Muslim 714</em>).<span class="s-src">Sahih Muslim 713, 714 • Buhari 444</span></div></div>`
       },
       nullifiers_10: {
         title: "10 Poništavača i Pravila Tekfira",
@@ -7961,7 +8054,7 @@
           stepHtml("2. Poznavanje Gajba & Zakonodavstvo", "t-rukn", "Pravo Allaha",
             "• <strong>Skriveno znanje (Gajb):</strong> „Reci: Niko ni na nebesima ni na Zemlji ne zna gajb osim Allaha!“ Ni evlije ni zvijezde, pa čak ni Poslanik ﷺ mimo onoga što mu je Allah objavio (<em>El-En'am, 50 • El-A'raf, 188</em>).<br>" +
             "• <strong>Pravo propisivanja halala i harama:</strong> Sud i zakonodavstvo pripadaju samo Allahu (<em>Jusuf, 40</em>). Kad je Adijj ibn Hatim r.a. čuo ajet <em>Et-Tevbe, 31</em>, Poslanik ﷺ mu objasni da su prijašnji narodi svoje svećenike uzeli za gospodare kad su im <strong>zabranjivali halal i dozvoljavali haram, pa su ih u tome slijedili</strong>.",
-            "En-Neml, 65 • El-A'raf, 188 • Et-Tevbe, 31 • Tirmizi 3095 (hasen)") +
+            "En-Neml, 65 • El-A'raf, 188 • Et-Tevbe, 31 • Tirmizi 3095 (hasen po Albaniju; slab po dijelu muhaddisa)") +
           stepHtml("3. Veliki i Mali Nifak (Licemjerstvo)", "t-wajib", "Čisto srce",
             "• <strong>Veliki nifak (izvodi iz vjere):</strong> skrivati nevjerstvo u srcu, a javno se predstavljati kao musliman (<em>El-Bekare, 8–14 • En-Nisa', 145</em>).<br>" +
             "• <strong>Mali nifak (grijeh u djelima):</strong> kad govori — laže; kad obeća — iznevjeri; kad mu se povjeri — pronevjeri; kad se svađa — prelazi granicu. Ne izvodi iz islama, ali je opasan put ka propasti.",
@@ -8000,7 +8093,7 @@
           `<div class="s-step"><div class="s-step-head"><div class="s-step-title">1. Jasna zabrana u Hadisu i Kur'anu</div><span class="s-tag t-rukn">Haram</span></div>` +
           `<div class="ar-line">لَيَكُونَنَّ مِنْ أُمَّتِي أَقْوَامٌ يَسْتَحِلُّونَ الْحِرَ وَالْحَرِيرَ وَالْخَمْرَ وَالْمَعَازِفَ</div>` +
           `<div class="s-step-body">Poslanik ﷺ je rekao: <strong>„Bit će u mom ummetu ljudi koji će dozvoljavati blud, svilu (muškarcima), alkohol i muzičke instrumente (me'azif)!“</strong> Samo stavljanje uz blud i alkohol i riječ <em>„dozvoljavat će“</em> dokazuje da su u osnovi haram.<br>` +
-          `• <strong>Kur'an (Lukman, 6):</strong> Abdullah ibn Mes'ud r.a. se zakleo Allahom tri puta da je <em>„lehvel-hadis“</em> (prazan govor koji odvraća od Allahova puta) — upravo pjesma/muzika.<span class="s-src">Sahih Buhari 5590 • Tefsir Et-Taberi (20/127) • Tefsir Ibn Kesir (6/330) • El-Hakim (4326, sahih)</span></div></div>` +
+          `• <strong>Kur'an (Lukman, 6):</strong> Abdullah ibn Mes'ud r.a. se zakleo Allahom tri puta da je <em>„lehvel-hadis“</em> (prazan govor koji odvraća od Allahova puta) — upravo pjesma/muzika.<span class="s-src">Sahih Buhari 5590 • El-Hakim (2/411, sahih) • Tefsir Et-Taberi (20/127) • Tefsir Ibn Kesira</span></div></div>` +
           stepHtml("2. Stav sva 4 imama (Idžma' mezheba)", "t-wajib", "4 Mezheba",
             "• <strong>Imam Ebu Hanife i hanefije:</strong> slušanje muzičkih instrumenata je grijeh i odbija se svjedočenje onoga ko to čini.<br>" +
             "• <strong>Imam Malik:</strong> upitan o muzici u Medini, reče: <em>„Kod nas to čine samo grješnici (fasici)!“</em><br>" +
@@ -8097,7 +8190,7 @@
         render: () =>
           `<div class="sheet-note">Jedini zaštitnik i Liječnik je Allah. Svaka zaštita traži se isključivo putem Kur'ana, zikra i dozvoljene medicine — nikad preko zapisa, vračara i čvorova.</div>` +
           stepHtml("1. Šta je strogo zabranjeno (Haram / Širk)", "t-rukn", "Zabrana",
-            "• <strong>Amajlije, zapisi i „olovo“:</strong> „Ko okači amajliju (temimu), učinio je širk“ (bilo oko vrata, u autu, na djetetu ili u kući).<br>" +
+            "• <strong>Amajlije, zapisi i „olovo“:</strong> „Ko okači amajliju (temimu), učinio je širk“ (bilo oko vrata, u autu, na djetetu ili u kući). Po jačem stavu selefa (Ibn Mes'ud r.a., Ibrahim en-Neha'i, Ibn Baz, Ibn Usejmin), <strong>zabranjeno je nositi čak i zapise s kur'anskim ajetima</strong> kako bi se zatvorila vrata širku i ponižavanju Kur'ana.<br>" +
             "• <strong>Odlazak vračarima / „otvaračima zvijezda“ / horoskop:</strong> Ko pita vračara za nešto, namaz mu nije primljen 40 noći; a ko povjeruje da zna gajb — zanijekao je objavu Muhammeda ﷺ.",
             "Muslim 2230 • Ebu Davud 3883, 3904 (sahih) • Ahmed 17422 (sahih)") +
           stepHtml("2. Šerijatska rukja (Dozvoljeno i Sunnet)", "t-sunnah", "Lijek",
@@ -8249,7 +8342,7 @@
               ["Na sedždi u namazu", "„Rob je najbliži svome Gospodaru dok je na sedždi, pa tu puno dovite.“ (Sahih Muslim 482)"],
               ["Između ezana i ikameta", "„Dova između ezana i ikameta se ne odbija.“ (Tirmizi 212 — hasen/sahih)"],
               ["Pred selam u namazu (nakon salavata)", "Poslanik ﷺ je učio da vjernik nakon tešehhuda i salavata izabere dovu koju želi (Buhari 835 • Muslim 402)."],
-              ["Kiša, put, post, nepravda & Zemzem", "Dova postača, putnika i mazluma (Ebu Davud 1536 • Tirmizi 3598), pri padanju kiše (Ebu Davud 2540 — sahih) i prilikom pijenja Zemzema (Ibn Madže 3062 — hasen)."]
+              ["Kiša, put, post, nepravda & Zemzem", "Dova postača, putnika i mazluma (Ebu Davud 1536 • Tirmizi 3598 — hasen u dijelu izdanja, kod Albanija podržan drugim predajama), pri kiši (Ebu Davud 2540 — sahih) i pijenju Zemzema (Ibn Madže 3062 — sahih po Albaniju; slab po dijelu muhaddisa)."]
             ], "cond") +
             stepHtml("Ne požuruj odgovor!", "t-wajib", "Savjet",
               "„Svakome od vas dova će biti uslišana sve dok ne požuri pa kaže: <em>Dovio sam, ali mi se ne uslišava</em>.“ Allah daje ili ono što si tražio, ili sačuva neko zlo, ili ti to ostavi za ahiret.",
@@ -8271,6 +8364,40 @@
         `).join("")
       }
     };
+
+    function buildAsmaSifatView(mode) {
+      const isR = mode === "rules";
+      const sw = `<div class="rk-switch">
+        <button type="button" class="rk-btn ${isR?"active":""}" data-tabv="rules">Pravila Svojstava</button>
+        <button type="button" class="rk-btn ${!isR?"active":""}" data-tabv="names">Lijepa Imena &amp; Dova</button>
+      </div>`;
+      if (isR) {
+        return sw +
+          `<div class="sheet-note">Temeljno pravilo Ehli-sunneta vel-džemata: potvrđujemo Allahu sve čime je On Sebe opisao u Kur'anu i što je potvrdio Poslanik ﷺ u vjerodostojnom Sunnetu — <strong>onako kako dolikuje Njegovoj Uzvišenosti</strong>.</div>` +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Kur'ansko mjerilo (Potvrda bez poređenja)</div><span class="s-tag t-rukn">Temelj</span></div>` +
+          `<div class="ar-line">لَيْسَ كَمِثْلِهِ شَيْءٌ ۖ وَهُوَ السَّمِيعُ الْبَصِيرُ</div>` +
+          `<div class="s-step-body">„Ničemu On nije sličan, i On sve čuje i sve vidi.“ Drugi dio ajeta potvrđuje svojstva (<em>Sem' i Beser</em>), a prvi negira svaku sličnost sa stvorenjima.<span class="s-src">Eš-Šura, 11 • El-A'raf, 180</span></div></div>` +
+          stepHtml("4 zabranjena odstupanja kod Svojstava", "t-wajib", "Metodologija",
+            "1. <strong>Bez tahrifa:</strong> ne iskrivljavati riječi ni značenje teksta.<br>" +
+            "2. <strong>Bez ta'tila:</strong> ne negirati Allahova svojstva niti ih prazniti od značenja.<br>" +
+            "3. <strong>Bez tekjifa:</strong> ne pitati ni zamišljati <em>„kako“</em> (kakvoću poznaje samo Allah).<br>" +
+            "4. <strong>Bez temsila:</strong> ne porediti Allahova svojstva sa svojstvima stvorenja.",
+            "Ibn Tejmijje (El-Vasitijje) • Ibn Usejmin (El-Kava'idul-Musla)") +
+          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Primjer: Uzvišenost iznad Arša (El-Uluv)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+          `<div class="ar-line">الرَّحْمَٰنُ عَلَى الْعَرْشِ اسْتَوَىٰ</div>` +
+          `<div class="s-step-body">„Milostivi se iznad Arša uzvisio.“ Imam Malik je upitan o <em>Istiva'</em> pa je rekao: <em>„Istiva' je poznat (u jeziku), kakvoća je nepoznata, vjerovanje u to je vadžib, a pitanje o kakvoći je bid'at.“</em><span class="s-src">Ta-Ha, 5 • El-Mulk, 16 • Sahih Muslim 537 • Šerhul-Lalika'i</span></div></div>`;
+      }
+      return sw +
+        `<div class="sheet-note">„Allah ima <strong>99 imena</strong> — ko ih spozna, razumije, po njima živi i Njime dovi (<em>ahsaha</em>), ući će u Džennet.“ (<strong>Buhari 2736, 7392 • Muslim 2677</strong>).<br><em>(Napomena: poznati spisak od 99 imena na kraju Tirmizija 3507 po ulemi je slab umetak; prava imena uzimaju se direktno iz Kur'ana i sahih Sunneta.)</em></div>` +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Kako doviti Allahovim Imenima</div><span class="s-tag t-sunnah">El-A'raf, 180</span></div>` +
+        `<div class="ar-line">وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا</div>` +
+        `<div class="s-step-body">` +
+        `• <strong>Kad tražiš oprost:</strong> <em>El-Gafur</em> (Koji mnogo prašta), <em>El-Gaffar</em>, <em>Et-Tevvab</em> (Koji prima pokajanje), <em>El-'Afuvv</em> (Koji briše grijehe).<br>` +
+        `• <strong>Kad tražiš opskrbu i izlaz:</strong> <em>Er-Rezzak</em> (Opskrbitelj), <em>El-Fettah</em> (Koji otvara vrata dobra), <em>El-Kerim</em> (Plemeniti), <em>El-Latif</em> (Blagi i Sveznajući u suptilnostima).<br>` +
+        `• <strong>U strahu, brizi i samoći:</strong> <em>El-Vedud</em> (Koji voli vjernike), <em>El-Karib</em> (Bliski), <em>El-Mudžib</em> (Koji se odaziva), <em>El-Hafiz</em> (Čuvar), <em>El-Vekil</em> (Zaštitnik i Skrbnik).<br>` +
+        `• <strong>Kod nepravde i slabosti:</strong> <em>El-Kavijj</em> (Snažni), <em>El-'Aziz</em> (Silni), <em>El-Hakem</em> i <em>El-'Adl</em> (Pravedni Sudija), <em>Eš-Šafi</em> (Iscjelitelj).` +
+        `<span class="s-src">El-A'raf, 180 • El-Hašr, 22–24 • Buhari 2736, 7392 • Muslim 2677</span></div></div>`;
+    }
 
     function buildWalaQadarView(mode) {
       const isW = mode === "wala";
@@ -8460,8 +8587,9 @@
         `<div class="sheet-note"><strong>Pravilo Ehli-sunneta bez murdžijskog nemara i haridžijskog pretjerivanja</strong> (Ibn Tejmijje, Muhammed ibn Abdul-Vehhab, Ibn Baz, El-Fevzan): postoji jasna razlika između očiglednog velikog širka/kufra i skrivenih pitanja.</div>` +
         stepHtml("1. Jasan vanjski veliki kufr / širk (Osnova vjere)", "t-rukn", "Odmah kufr",
           "Ko dobrovoljno učini <strong>sedždu idolu/kipu</strong>, prinese žrtvu mimo Allaha, opsuje Allaha ili Poslanika ﷺ, ili pogazi Mushaf — <strong>to je jasan kufr sam po sebi</strong> koji ruši osnovu islama i tu nema izgovora „nisam mislio srcem“.<br>" +
-          "• <strong>Jedino opravdanje ovdje:</strong> stvarna <strong>prisila pod prijetnjom smrću</strong> dok je srce smireno u imanu (<em>En-Nahl, 106</em>) ili potpuni gubitak razuma.",
-          "En-Nahl, 106 • Et-Tevbe, 65–66 • Ibn Tejmijje • El-Fevzan") +
+          "• <strong>Jedino opravdanje ovdje:</strong> stvarna <strong>prisila pod prijetnjom smrću</strong> dok je srce smireno u imanu (<em>En-Nahl, 106</em>) ili potpuni gubitak razuma.<br>" +
+          "• <strong>8. poništavač (pomaganje nevjernika):</strong> Ulema (Ibn Baz, El-Fevzan) razlikuje <em>tevelli</em> (pomaganje protiv muslimana iz ljubavi prema kufru = veliki kufr) od pomaganja iz dunjalučkog straha ili koristi uz mržnju prema kufru — poput slučaja Hatiba ibn Ebi Belte'a r.a. (<em>Buhari 3007</em> = veliki grijeh, ne otpadništvo).",
+          "En-Nahl, 106 • Et-Tevbe, 65–66 • Buhari 3007 • Ibn Tejmijje • El-Fevzan") +
         stepHtml("2. Skrivena pitanja (Hafijje) & Zabrana haridžizma", "t-wajib", "Ulema / Dokaz",
           "• <strong>Veliki grijesi nisu kufr:</strong> Počinilac bluda, krađe ili alkohola (mimo širka) je griješni vjernik, nije nevjernik.<br>" +
           "• <strong>Sporna i skrivena pitanja:</strong> U pitanjima koja nisu nužno poznata svakome (ili kod pogrešnog tumačenja — <em>te'vil</em>), dokaz uspostavlja <strong>ulema / kadija</strong>. Obični musliman ne smije iz strasti bratu reći „kafire!“",
@@ -8481,7 +8609,7 @@
           `<div class="tr-line">Allahumme ehillehu 'alejna bil-jumni vel-imani, ves-selameti vel-islami, Rabbi ve Rabbukellah.</div>` +
           `<div class="s-step-body">Allahu, učini da nam ovaj mlađak nastupi s bereketom, imanom, sigurnošću i islamom. Moj i tvoj Gospodar je Allah.<span class="s-src">Tirmizi 3451 (hasen po Tirmiziju/Albaniju; dio muhaddisa ga ocjenjuje slabijim)</span></div></div>` +
           stepHtml("2. Nijet noću i zabluda o „Imsaku”", "t-wajib", "Uslov",
-            "• <strong>Nijet:</strong> donosi se srcem u noći prije zore (<em>Ebu Davud 2454, sahih</em>).<br>• <strong>Granica je zora, ne „Imsak”:</strong> Prestanak jela je pri pojavi prave zore (<em>El-Bekare, 187</em>); izmišljanje „imsaka” 10–15 min ranije nema osnove u Sunnetu (Ibn Baz). Ako ti je čaša već u ruci kad začuješ ezan pred zoru (ili nisi siguran da je zora nastupila), popij je (<em>Ebu Davud 2350, hasen-sahih po Albaniju</em>).",
+            "• <strong>Nijet:</strong> donosi se srcem u noći prije zore (<em>Ebu Davud 2454, sahih</em>).<br>• <strong>Granica je zora, ne „Imsak”:</strong> Prestanak jela je pri pojavi prave zore (<em>El-Bekare, 187</em>); izmišljanje „imsaka” 10–15 min ranije nema osnove u Sunnetu (Ibn Baz). Predaja <em>Ebu Davuda (2350 — hasen-sahih po Albaniju; Ebu Hatim je kritikovao)</em> da se popije čaša iz ruke na zvuk ezana važi <strong>isključivo ako mujezin uči prije prave zore ili nisi siguran da je zora nastupila</strong> — kad si siguran da je prava zora nastupila, zabranjeno je jesti i piti.",
             "El-Bekare, 187 • Buhari 1919 • Ebu Davud 2350, 2454") +
           stepHtml("3. Sehur – bereket i odgađanje", "t-sunnah", "Zaboravljeno",
             "„Ustajte na sehur, jer je u sehuru bereket!“ (<em>Buhari 1923, Muslim 1095</em>) — makar gutljaj vode. Sunnet je <strong>odgoditi sehur do pred samu zoru</strong> (razmak oko 50 ajeta, <em>Buhari 1921</em>).",
@@ -8600,7 +8728,7 @@
           ar: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",
           tr: "Allahumme 'afini fi bedeni, Allahumme 'afini fi sem'i, Allahumme 'afini fi besari, la ilahe illa ente. Allahumme inni e'uzu bike minel-kufri vel-fakr, ve e'uzu bike min 'azabil-kabr, la ilahe illa ente.",
           mean: "Traženje zdravlja tijela, sluha i vida, te zaštite od nevjerstva, siromaštva i kaburske kazne.",
-          src: "Ebu Davud 5090 (hasen)"
+          src: "Ebu Davud 5090 (hasen po Albaniju; dio muhaddisa ga ocjenjuje slabijim)"
         },
         {
           title: "10. Oporuka Fatimi r.a. (Ja Hajju ja Kajjum)",
@@ -9139,6 +9267,7 @@
       wala_qadar: v => buildWalaQadarView(v),
       usul_sunnah: v => buildUsulSunnahView(v),
       zakat_hajj: v => buildZakatHajjView(v),
+      asma_sifat: v => buildAsmaSifatView(v),
       book_roadmap: v => buildBookRoadmapView(v),
       video_guides: v => buildVideoLibraryView(v),
       akida_traps: v => buildAkidaTrapsView(v),
@@ -9692,6 +9821,146 @@
         ans: 2,
         expl: "El-Fudajl ibn Ijad kaže za El-Mulk, 2: ako je djelo iskreno a nije po Sunnetu — ne prima se; i ako je po Sunnetu a nije iskreno — ne prima se.",
         src: "El-Kehf, 110 • El-Mulk, 2 • Buhari 2697"
+      },
+      {
+        q: "Šta čini žena koja ima hajz (mjesečnicu) u pogledu namaza i posta?",
+        opts: ["Napašta i namaze i post", "Ne klanja i ne napašta namaze, a napašta samo dane posta", "Klanja namaze sjedeći"],
+        ans: 1,
+        expl: "Aiša r.a. prenosi da im je bilo naređeno da naposte propuštene dane posta, a nije im bilo naređeno da napaštaju namaze.",
+        src: "Buhari 304 • Sahih Muslim 335"
+      },
+      {
+        q: "Šta radi žena u istihadi (vanredno krvarenje izvan redovnog ciklusa)?",
+        opts: ["Ostavlja namaz dok potpuno ne prestane", "Klanja i posti normalno, uz novi abdest za svaki namaz", "Klanja samo podne i ikindiju"],
+        ans: 1,
+        expl: "Poslanik ﷺ je rekao Fatimi bint Ebi Hubejš: „To je samo vena, nije hajz“ — pa joj naredio da se abdesti za svaki namaz i klanja.",
+        src: "Buhari 228, 306 • Muslim 333 • Ebu Davud 297"
+      },
+      {
+        q: "Šta treba učiniti ako prespavaš namaz ili ga nenamjerno zaboraviš?",
+        opts: ["Čekaš sutra isti vakat", "Klanjaš ga odmah čim se probudiš ili sjetiš", "Moraš klanjati duplo"],
+        ans: 1,
+        expl: "„Ko zaboravi namaz ili ga prespava, neka ga klanja čim se sjeti — za njega nema drugog iskupa osim toga.“",
+        src: "Sahih Buhari 597 • Sahih Muslim 684"
+      },
+      {
+        q: "Šta se izgovara kad mujezin u ezanu prouči „Hajje 'ales-salah“ i „Hajje 'alel-felah“?",
+        opts: ["Ponavlja se isto „Hajje 'ales-salah“", "Kaže se „Lā havle ve lā kuvvete illā billāh“", "Šuti se do kraja ezana"],
+        ans: 1,
+        expl: "Po hadisu u Sahih Muslimu, za svaku frazu se ponavlja isto, osim kod poziva na namaz i spas gdje se kaže „La havle ve la kuvvete illa billah“.",
+        src: "Sahih Muslim 385"
+      },
+      {
+        q: "Koji je jači stav uleme Selefa o vješalima / zapisima koji sadrže kur'anske ajete?",
+        opts: ["Dozvoljeno ih je nositi oko vrata kao zaštitu", "Zabranjeno je radi zatvaranja vrata širku i poštovanja Kur'ana", "Obavezno za djecu"],
+        ans: 1,
+        expl: "Ibn Mes'ud r.a., Ibrahim en-Neha'i, Ibn Baz i Ibn Usejmin zabranjuju i zapise sa kur'anskim ajetima; Kur'an se uči kao rukja, a ne vješa.",
+        src: "Ebu Davud 3883 • Fetve Ibn Baza i Ibn Usejmina"
+      },
+      {
+        q: "Kako Ehli-sunnet vel-džemat definiše Iman?",
+        opts: ["Samo potvrda u srcu, djela nisu dio imana", "Uvjerenje srca, govor jezika i djela organa; raste i opada", "Ko počini veliki grijeh postaje kafir"],
+        ans: 1,
+        expl: "Iman obuhvata srce, jezik i djela — povećava se pokornošću (El-Enfal, 2), a smanjuje grijehom, čime se čuva sredina između haridžija i murdžija.",
+        src: "El-Enfal, 2 • Buhari 9 • Muslim 35"
+      },
+      {
+        q: "Šta znači pravilo Ehli-sunneta o Allahovim Svojstvima: „Bez tahrifa, ta'tila, tekjifa i temsila“?",
+        opts: ["Negirati svojstva kako se ne bi poredila sa ljudima", "Potvrditi ih kako dolikuje Allahu, bez iskrivljavanja i poređenja", "Tumačiti ih metaforički"],
+        ans: 1,
+        expl: "„Ničemu On nije sličan, i On sve čuje i sve vidi“ (Eš-Šura, 11) — potvrda svojstava bez poređenja sa stvorenjima.",
+        src: "Eš-Šura, 11 • Ibn Tejmijje (El-Vasitijje)"
+      },
+      {
+        q: "Koja su dva stuba šehadeta „Lā ilāhe illallāh“?",
+        opts: ["Znanje i namaz", "Negacija svih lažnih božanstava (Lā ilāhe) i potvrda ibadeta samo Allahu (illallāh)", "Dova i sadaka"],
+        ans: 1,
+        expl: "Šehadet nije potpun bez odbacivanja taguta i izdvajanja isključivo Allaha u svakom ibadetu.",
+        src: "El-Bekare, 256 • Ez-Zuhruf, 26–27"
+      },
+      {
+        q: "Dokle traje osnovno vrijeme jacije-namaza po Sahih Muslimu (612)?",
+        opts: ["Do pojave zore bez ograničenja", "Do polovine noći (sredina između akšama i zore)", "Samo jedan sat nakon akšama"],
+        ans: 1,
+        expl: "„Vrijeme jacije traje do polovine noći“ (Sahih Muslim 612) — bez opravdanja je ne treba odgađati poslije ponoći.",
+        src: "Sahih Muslim 612"
+      },
+      {
+        q: "Šta radi musafir koji klanja za imamom koji je mještanin (nije putnik)?",
+        opts: ["Predaje selam poslije 2 rekata", "Upotpunjuje sva 4 rekata s imamom", "Ne smije klanjati za njim"],
+        ans: 1,
+        expl: "Kad musafir klanja za stalnim imamom, dužan je pratiti imama i klanjati puna 4 rekata (Muslim 688 • Ahmed).",
+        src: "Sahih Muslim 688"
+      },
+      {
+        q: "Kada je u namazu propisan položaj sjedenja „teverruk“ (lijevo stopalo ispod desne potkoljenice)?",
+        opts: ["Na svakom sjedenju", "Na zadnjem sjedenju namaza koji imaju dva sjedenja (3 ili 4 rekata)", "Samo na Sabahu"],
+        ans: 1,
+        expl: "Na 2-rekatnom namazu i prvom sjedenju sjedi se u iftirašu, a na zadnjem sjedenju 3- i 4-rekatnih namaza u teverruku.",
+        src: "Sahih Buhari 828"
+      },
+      {
+        q: "Koji je redoslijed koraka kod sehvi-sedžde kada u namazu zaboraviš prvo sjedenje (manjak)?",
+        opts: ["Učiniš 2 sedžde PRIJE selama", "Učiniš 2 sedžde POSLIJE selama", "Ponavljaš cijeli namaz"],
+        ans: 0,
+        expl: "Kod manjka (zaboravljen vadžib poput prvog tešehhuda) sehvi-sedžda se čini prije selama.",
+        src: "Buhari 1224 • Sahih Muslim 570"
+      },
+      {
+        q: "Ko ima pravo na davanje Zekatul-fitra i u čemu se po jačem Sunnetu daje?",
+        opts: ["Daje se u novcu nakon Bajrama", "1 sa' (~2.5–3 kg) osnovne hrane, najkasnije prije Bajram-namaza", "Samo bogataši daju zekatul-fitr"],
+        ans: 1,
+        expl: "Obavezan je svakom muslimanu koji ima višak hrane za taj dan i noć, a predaje se siromasima prije Bajram-namaza.",
+        src: "Buhari 1503 • Sahih Muslim 984"
+      },
+      {
+        q: "Koji ashab je upozorio Osmana r.a. na razlike u učenju Kur'ana i tako pokrenuo umnožavanje jednog Mushafa?",
+        opts: ["Ebu Hurejre r.a.", "Huzejfe ibn el-Jeman r.a.", "Bilal ibn Rebah r.a."],
+        ans: 1,
+        expl: "Huzejfe ibn el-Jeman r.a. je nakon pohoda na Armeniju i Azerbejdžan došao Osmanu r.a., pa je Osman od Hafsinih listova dao prepisati Mushaf.",
+        src: "Sahih Buhari 4987"
+      },
+      {
+        q: "Ko je bila čuvarica originalnih listova (suhufa) Kur'ana sabranih u vrijeme Ebu Bekra r.a.?",
+        opts: ["Aiša r.a.", "Hafsa bint Omer r.a.", "Fatima r.a."],
+        ans: 1,
+        expl: "Nakon smrti Omera r.a., listovi Kur'ana su ostali na čuvanju kod njegove kćerke, Majke vjernika Hafse r.a.",
+        src: "Sahih Buhari 4986, 4987"
+      },
+      {
+        q: "Koliko traje mesh (potiranje) po čarapama/mestvama za mještanina i putnika?",
+        opts: ["12 sati za sve", "24 sata za mještanina, 72 sata za putnika", "Bez vremenskog ograničenja"],
+        ans: 1,
+        expl: "Uslov je da su čarape obučene na potpun abdest, a vrijeme se računa od prvog potiranja nakon gubitka abdesta.",
+        src: "Sahih Muslim 276"
+      },
+      {
+        q: "Koji je najvredniji dobrovoljni namaz nakon propisanih farzova?",
+        opts: ["Duha namaz", "Noćni namaz (Tehedžud)", "Tehijjetul-mesdžid"],
+        ans: 1,
+        expl: "Poslanik ﷺ je rekao da je najvredniji namaz nakon farzova namaz u dubini noći (Muslim 1163).",
+        src: "Sahih Muslim 1163"
+      },
+      {
+        q: "Šta čini „el-Munker“ (loše djelo) koje vjernik vidi — kako ga mijenja po hadisu Muslima (49)?",
+        opts: ["Uvijek silom, bez obzira na posljedice", "Rukom (ko ima ovlast), ako ne može jezikom, ako ne može srcem", "Ignoriše ga u potpunosti"],
+        ans: 1,
+        expl: "Promjena rukom pripada onome ko ima šerijatsku nadležnost (vlast ili roditelj u kući) da se ne bi izazvalo veće zlo.",
+        src: "Sahih Muslim 49"
+      },
+      {
+        q: "Koja četiri stepena obuhvata ispravno vjerovanje u Kader (predodređenje)?",
+        opts: ["Samo Allahovo znanje", "Allahovo znanje, Zapisivanje, Allahova volja i Stvaranje", "Čovjek je potpuno prisiljen bez svoje volje"],
+        ans: 1,
+        expl: "Ehli-sunnet potvrđuje sva četiri stepena kadera, uz stvarnu volju izbora i odgovornost čovjeka.",
+        src: "El-Hadž, 70 • Sahih Muslim 2653 • Et-Tekvir, 29"
+      },
+      {
+        q: "Koji je najpouzdaniji termin za „sahat primanja dove“ petkom?",
+        opts: ["Tačno u ponoć", "Zadnji sahat pred akšam (i od sjedanja imama na minber do kraja namaza)", "Samo u zoru"],
+        ans: 1,
+        expl: "Većina ashaba i tabi'ina (Ebu Hurejre, Abdullah ibn Selam i dr.) davala je prednost zadnjem sahatu poslije ikindije pred akšam, uz hadis o minberu.",
+        src: "Buhari 935 • Muslim 853 • Ebu Davud 1048 (sahih)"
       }
     ];
 
@@ -10350,6 +10619,50 @@
       safeSaveCfg();
       document.documentElement.classList.toggle("show-read", !!cfg.showReadMarks);
     });
+    document.getElementById("exportBackupBtn")?.addEventListener("click", () => {
+      try {
+        const dump = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.startsWith("vaktija_") || k.startsWith("vk_"))) dump[k] = localStorage.getItem(k);
+        }
+        const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `vaktija-backup-${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("✓ Backup preuzet");
+      } catch (e) { showToast("Greška pri izvozu"); }
+    });
+    document.getElementById("importBackupBtn")?.addEventListener("click", () => {
+      document.getElementById("importBackupFile")?.click();
+    });
+    document.getElementById("importBackupFile")?.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const obj = JSON.parse(String(r.result || "{}"));
+          let cnt = 0;
+          Object.entries(obj).forEach(([k, v]) => {
+            if ((k.startsWith("vaktija_") || k.startsWith("vk_")) && typeof v === "string") {
+              localStorage.setItem(k, v); cnt++;
+            }
+          });
+          if (!cnt) return showToast("Neispravan backup fajl");
+          cfg = safeLoadCfg();
+          citySelect.value = cfg.cityIndex;
+          syncInputs(); applyTheme();
+          if (activeTab === "monthly") renderMonthly(); else renderDaily();
+          showToast(`✓ Uvezeno ${cnt} stavki — osvježi ako treba`);
+        } catch (err) { showToast("Greška pri čitanju JSON fajla"); }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    });
+
     document.getElementById("resetCfgBtn")?.addEventListener("click", () => {
       if (!confirm("Vratiti sve postavke na zadane vrijednosti?")) return;
       cfg = { ...defaultCfg };

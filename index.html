@@ -208,7 +208,7 @@
       left: 50%;
       bottom: calc(14px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      width: 268px;
+      width: 312px;
       height: 54px;
       z-index: 80;
       padding: 5px;
@@ -239,14 +239,14 @@
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
     }
     .dock-pill {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 0%;
-      right: 75%;
+      right: 80%;
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, transparent 100%), var(--accent-soft);
       border: 1px solid var(--accent-border);
@@ -261,9 +261,10 @@
     .dock-pill.dir-left {
       transition: left 0.26s cubic-bezier(0.22, 1.26, 0.36, 1) 0ms, right 0.36s cubic-bezier(0.22, 1.18, 0.36, 1) 0.055s;
     }
-    .dock[data-active="monthly"] .dock-pill { left: 25%; right: 50%; }
-    .dock[data-active="guide"] .dock-pill { left: 50%; right: 25%; }
-    .dock[data-active="knowledge"] .dock-pill { left: 75%; right: 0%; }
+    .dock[data-active="monthly"] .dock-pill { left: 20%; right: 60%; }
+    .dock[data-active="guide"] .dock-pill { left: 40%; right: 40%; }
+    .dock[data-active="knowledge"] .dock-pill { left: 60%; right: 20%; }
+    .dock[data-active="practice"] .dock-pill { left: 80%; right: 0%; }
 
     .dock-btn {
       position: relative;
@@ -370,7 +371,7 @@
       content: "";
       position: absolute;
       top: 8px;
-      right: 17px;
+      right: 15px;
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -1113,9 +1114,55 @@
       transition: left 0.25s cubic-bezier(0.22, 1.26, 0.36, 1) 0ms, right 0.35s cubic-bezier(0.22, 1.18, 0.36, 1) 0.05s;
     }
     .sub-tabs[data-active="namaz"] .sub-pill,
-    .sub-tabs[data-active="ahlak"] .sub-pill { left: 33.333%; right: 33.333%; }
+    .sub-tabs[data-active="menhedz"] .sub-pill { left: 33.333%; right: 33.333%; }
     .sub-tabs[data-active="post"] .sub-pill,
-    .sub-tabs[data-active="praksa"] .sub-pill { left: 66.666%; right: 0%; }
+    .sub-tabs[data-active="ahlak"] .sub-pill { left: 66.666%; right: 0%; }
+
+    .clock-sec.hidden { display: none; }
+    .p-streak {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ps-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .ps-days { display: flex; align-items: center; gap: 5px; }
+    .ps-day {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ps-day.today { border-color: var(--accent-border); color: var(--text); }
+    .ps-day.full {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+    }
+    .reset-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.10);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      color: #fca5a5;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    html.ui-light .reset-btn { color: #b91c1c; }
+    .reset-btn:active { transform: scale(0.98); }
 
     /* Jedinstveni elementi za Znanje (Ahlak trio + Dnevni vird + Slajder) */
     .adab-trio {
@@ -3236,6 +3283,7 @@
     </div>
 
     <!-- 4. ZNANJE (PRAKTIČNA AKIDA, AHLAK I KUR'ANSKA PRAKSA) -->
+    <!-- 4. ZNANJE (TEVHID, MENHEDŽ I AHLAK) -->
     <div id="knowledgeView" class="view hidden">
       <div class="k-search-wrap">
         <span class="k-search-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
@@ -3244,17 +3292,17 @@
       </div>
       <div class="k-search-res hidden" id="kSearchRes"></div>
 
-      <div class="sub-tabs" id="kSubTabs" data-active="akida">
+      <div class="sub-tabs" id="kSubTabs" data-active="tevhid">
         <div class="sub-inner">
           <div class="sub-pill" id="kSubPill"></div>
-          <button type="button" class="sub-tab active" data-ksub="akida">Akida</button>
+          <button type="button" class="sub-tab active" data-ksub="tevhid">Tevhid</button>
+          <button type="button" class="sub-tab" data-ksub="menhedz">Menhedž</button>
           <button type="button" class="sub-tab" data-ksub="ahlak">Ahlak</button>
-          <button type="button" class="sub-tab" data-ksub="praksa">Praksa</button>
         </div>
       </div>
 
-      <!-- SUB-TAB 1: AKIDA (2x2 Bento + Gajb/Iman + Menhedž) -->
-      <div id="ksubAkida" class="gsub">
+      <!-- SUB-TAB 1: TEVHID & IMAN -->
+      <div id="ksubTevhid" class="gsub">
         <div class="sec-head" style="margin-top:4px;"><span>Temelji Tevhida</span><span class="sec-meta">Spoznaja Allaha</span></div>
         <div class="usul-strip">
           <div class="glass usul-pill acc-card" data-salah="usul_3">
@@ -3269,14 +3317,24 @@
             <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span>
             <div class="usul-txt"><div class="usul-lbl">Allahova Imena</div><div class="usul-sub">Esma' ves-Sifat</div></div>
           </div>
-          <div class="glass usul-pill acc-card" data-salah="iman_deep">
-            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-9.2C1.2 8.2 3.2 4 7 4c2.1 0 3.7 1.1 5 2.7C13.3 5.1 14.9 4 17 4c3.8 0 5.8 4.2 4 7.8C18.5 16.65 12 21 12 21z"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">Iman u praksi</div><div class="usul-sub">Rast, pad i srednji put</div></div>
+          <div class="glass usul-pill acc-card" data-salah="shahadah_hakimiyyah">
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><circle cx="12" cy="14" r="3"/><path d="M5 17l7 4 7-4"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Šehadet, Gajb i Sud</div><div class="usul-sub">Allahovo pravo &amp; Nifak</div></div>
           </div>
         </div>
 
-        <div class="sec-head"><span>Ostali ruknovi Imana (Gajb)</span><span class="sec-meta">4 teme</span></div>
+        <div class="sec-head"><span>Iman i Gajb (6 ruknova)</span><span class="sec-meta">5 tema</span></div>
         <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="iman_deep">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-9.2C1.2 8.2 3.2 4 7 4c2.1 0 3.7 1.1 5 2.7C13.3 5.1 14.9 4 17 4c3.8 0 5.8 4.2 4 7.8C18.5 16.65 12 21 12 21z"/></svg></span>
+                <div><div class="acc-title">Iman: rast, pad i srednji put</div><div class="acc-sub">Akida Ehli-sunneta naspram haridžija i murdžija</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
           <div class="glass acc-card salah-card" data-salah="angels_books_prophets">
             <div class="acc-top">
               <div class="acc-left">
@@ -3317,33 +3375,24 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="sec-head"><span>Menhedž Selefa i Granice</span><span class="sec-meta">7 tema</span></div>
+      <!-- SUB-TAB 2: MENHEDŽ & FIKH -->
+      <div id="ksubMenhedz" class="gsub hidden">
+        <div class="usul-strip" style="margin-bottom:10px;">
+          <div class="glass usul-pill bento-wide acc-card" data-salah="usul_sunnah">
+            <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Izvori vjere, Sunnet i Bid'at</div><div class="usul-sub">Kur'an • Sunnet • Idžma' • Kako prepoznati novotariju i adabi hilafa</div></div>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top:6px;"><span>Granice Tevhida i Džemat</span><span class="sec-meta">5 tema</span></div>
         <div class="acc-list">
-          <div class="glass acc-card salah-card" data-salah="shahadah_hakimiyyah">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><circle cx="12" cy="14" r="3"/><path d="M5 17l7 4 7-4"/></svg></span>
-                <div><div class="acc-title">Šehadet, Gajb, Zakonodavstvo i Nifak</div><div class="acc-sub">Negacija i potvrda • Kome pripada sud i skriveno znanje</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-          <div class="glass acc-card salah-card" data-salah="usul_sunnah">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-                <div><div class="acc-title">Izvori vjere, Sunnet i Bid'at</div><div class="acc-sub">Kur'an • Sunnet • Kako prepoznati novotariju i adabi hilafa</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
           <div class="glass acc-card salah-card" data-salah="tawassul_shafaah">
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
-                <div><div class="acc-title">Tevessul, Šefaat i Prava Poslanika ﷺ</div><div class="acc-sub">Šta je dozvoljeno u dovi, a šta širk ili novotarija</div></div>
+                <div><div class="acc-title">Tevessul, Istigasa i Šefaat</div><div class="acc-sub">Šta je dozvoljeno u dovi, a šta širk ili novotarija</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -3363,7 +3412,7 @@
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
-                <div><div class="acc-title">10 Poništavača i Pravila Tekfira</div><div class="acc-sub">Šta ruši islam i zašto je tekfir posao uleme</div></div>
+                <div><div class="acc-title">10 Poništavača i Pravila Tekfira</div><div class="acc-sub">Jasan vanjski kufr vs skrivena pitanja uleme</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -3389,9 +3438,42 @@
             </div>
           </div>
         </div>
+
+        <div class="sec-head"><span>Česta pitanja i pojave</span><span class="sec-meta">Fikh &amp; Društvo</span></div>
+        <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="faq_music">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></span>
+                <div><div class="acc-title">Muzika i pjesma u Islamu</div><div class="acc-sub">Stav 4 mezheba, Buhari 5590 i jedini izuzetak (deff)</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="faq_bidah_bosnia">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></span>
+                <div><div class="acc-title">Česte novotarije kod nas (BiH)</div><div class="acc-sub">Sedmine, četeresnice, učenje za novac, mevlud i običaji</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass acc-card salah-card" data-salah="faq_holidays">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                <div><div class="acc-title">Čestitanje tuđih vjerskih praznika</div><div class="acc-sub">Granica vjere naspram lijepog odnosa prema komšijama</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- SUB-TAB 2: AHLAK & ADABI (Wide kartica + 3-kolonski Trio + Lista) -->
+      <!-- SUB-TAB 3: AHLAK & ADABI -->
       <div id="ksubAhlak" class="gsub hidden">
         <div class="usul-strip" style="margin-bottom:10px;">
           <div class="glass usul-pill bento-wide acc-card" data-salah="tawbah_ihlas">
@@ -3437,6 +3519,7 @@
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
+
           <div class="glass acc-card salah-card" data-salah="heart_anxiety">
             <div class="acc-top">
               <div class="acc-left">
@@ -3468,155 +3551,126 @@
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- SUB-TAB 3: PRAKSA & KUR'AN (Dnevni namazi + Vird + Bento + Putokaz knjiga) -->
-      <div id="ksubPraksa" class="gsub hidden">
-        <div class="glass prayer-track-card">
-          <div class="vird-head" style="margin-bottom:8px;">
-            <div>
-              <div class="vird-title">Današnji Farz namazi</div>
-              <div class="vird-sub">Prvi za šta se polaže račun (resetuje se svaki dan)</div>
-            </div>
-            <span class="vird-badge" id="pTrackBadge">0 / 5</span>
+    <!-- 5. PRAKSA (DNEVNI NAMAZI, NIZ, VIRD, KUR'AN, DOVE, KVIZ & KNJIGE) -->
+    <div id="practiceView" class="view hidden">
+      <div class="glass prayer-track-card">
+        <div class="vird-head" style="margin-bottom:8px;">
+          <div>
+            <div class="vird-title">Današnji Farz namazi</div>
+            <div class="vird-sub">Prvi za šta se polaže račun (resetuje se svaki dan)</div>
           </div>
-          <div class="pt-pills" id="pTrackList">
-            <button type="button" class="pt-pill" data-p="sabah"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Sabah</span></button>
-            <button type="button" class="pt-pill" data-p="podne"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Podne</span></button>
-            <button type="button" class="pt-pill" data-p="ikindija"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Ikind.</span></button>
-            <button type="button" class="pt-pill" data-p="aksam"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Akšam</span></button>
-            <button type="button" class="pt-pill" data-p="jacija"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Jacija</span></button>
+          <span class="vird-badge" id="pTrackBadge">0 / 5</span>
+        </div>
+        <div class="pt-pills" id="pTrackList">
+          <button type="button" class="pt-pill" data-p="sabah"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Sabah</span></button>
+          <button type="button" class="pt-pill" data-p="podne"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Podne</span></button>
+          <button type="button" class="pt-pill" data-p="ikindija"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Ikind.</span></button>
+          <button type="button" class="pt-pill" data-p="aksam"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Akšam</span></button>
+          <button type="button" class="pt-pill" data-p="jacija"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Jacija</span></button>
+        </div>
+        <div class="p-streak">
+          <span class="ps-lbl" id="pStreakTxt">Sedmica</span>
+          <div class="ps-days" id="pStreakDays"></div>
+        </div>
+      </div>
+
+      <div class="glass vird-card" id="virdCard">
+        <div class="vird-head">
+          <div>
+            <div class="vird-title">Dnevni Sunnet Vird</div>
+            <div class="vird-sub">Male navike na kojima se ustraje (resetuje se svaki dan)</div>
+          </div>
+          <span class="vird-badge" id="virdBadge">0 / 4</span>
+        </div>
+        <div class="vird-list" id="virdList">
+          <div class="vird-row" data-vird="quran">
+            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="vird-txt">Dnevno učenje Kur'ana</span>
+            <span class="vird-meta">10× po harfu</span>
+          </div>
+          <div class="vird-row" data-vird="adhkar">
+            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="vird-txt">Jutarnji ili večernji zikr</span>
+            <span class="vird-meta">Zaštita</span>
+          </div>
+          <div class="vird-row" data-vird="salawat">
+            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="vird-txt">Salavat na Poslanika ﷺ (10×)</span>
+            <span class="vird-meta">100× milost</span>
+          </div>
+          <div class="vird-row" data-vird="mulk">
+            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="vird-txt">Sura El-Mulk pred spavanje</span>
+            <span class="vird-meta">30 ajeta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="usul-strip">
+        <div class="glass usul-pill acc-card" data-salah="quran_virtues">
+          <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <div class="usul-txt"><div class="usul-lbl">Kur'an u životu</div><div class="usul-sub">Vrijednost i zaštitne sure</div></div>
+        </div>
+        <div class="glass usul-pill acc-card" data-salah="duas_prophetic">
+          <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span>
+          <div class="usul-txt"><div class="usul-lbl">Odabrane dove</div><div class="usul-sub">Kur'anske &amp; Poslanikove</div></div>
+        </div>
+      </div>
+
+      <div class="sec-head"><span>Praktični vodiči</span><span class="sec-meta">Dove • Propisi • Knjige</span></div>
+      <div class="acc-list">
+        <div class="glass acc-card salah-card" data-salah="dua_times">
+          <div class="acc-top">
+            <div class="acc-left">
+              <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+              <div><div class="acc-title">Dova: adabi i kad se prima</div><div class="acc-sub">Sedžda, zadnja trećina noći, petak, između ezana i ikameta</div></div>
+            </div>
+            <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
           </div>
         </div>
 
-        <div class="glass vird-card" id="virdCard">
-          <div class="vird-head">
-            <div>
-              <div class="vird-title">Dnevni Sunnet Vird</div>
-              <div class="vird-sub">Male navike na kojima se ustraje (resetuje se svaki dan)</div>
+        <div class="glass acc-card salah-card" data-salah="zakat_hajj">
+          <div class="acc-top">
+            <div class="acc-left">
+              <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/></svg></span>
+              <div><div class="acc-title">Zekat i Hadž (osnovni propisi)</div><div class="acc-sub">Nisab, 2.5%, 8 kategorija • Ruknovi hadža i umre</div></div>
             </div>
-            <span class="vird-badge" id="virdBadge">0 / 4</span>
-          </div>
-          <div class="vird-list" id="virdList">
-            <div class="vird-row" data-vird="quran">
-              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="vird-txt">Dnevno učenje Kur'ana</span>
-              <span class="vird-meta">10× po harfu</span>
-            </div>
-            <div class="vird-row" data-vird="adhkar">
-              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="vird-txt">Jutarnji ili večernji zikr</span>
-              <span class="vird-meta">Zaštita</span>
-            </div>
-            <div class="vird-row" data-vird="salawat">
-              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="vird-txt">Salavat na Poslanika ﷺ (10×)</span>
-              <span class="vird-meta">100× milost</span>
-            </div>
-            <div class="vird-row" data-vird="mulk">
-              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="vird-txt">Sura El-Mulk pred spavanje</span>
-              <span class="vird-meta">30 ajeta</span>
-            </div>
+            <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
           </div>
         </div>
 
-        <div class="usul-strip">
-          <div class="glass usul-pill acc-card" data-salah="quran_virtues">
-            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">Kur'an u životu</div><div class="usul-sub">Vrijednost i zaštitne sure</div></div>
-          </div>
-          <div class="glass usul-pill acc-card" data-salah="duas_prophetic">
-            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span>
-            <div class="usul-txt"><div class="usul-lbl">Odabrane dove</div><div class="usul-sub">Kur'anske &amp; Poslanikove</div></div>
+        <div class="glass acc-card salah-card" data-salah="book_roadmap">
+          <div class="acc-top">
+            <div class="acc-left">
+              <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <div><div class="acc-title">Putokaz knjiga za učenje vjere</div><div class="acc-sub">Hronološki redoslijed: Tefsir → Akida → Menhedž → Hadis → Fikh</div></div>
+            </div>
+            <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
           </div>
         </div>
 
-        <div class="sec-head"><span>Praktični vodiči</span><span class="sec-meta">Dova &amp; Ruknovi</span></div>
-        <div class="acc-list">
-          <div class="glass acc-card salah-card" data-salah="dua_times">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
-                <div><div class="acc-title">Dova: adabi i kad se prima</div><div class="acc-sub">Sedžda, zadnja trećina noći, petak, između ezana i ikameta</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+        <div class="glass k-shortcut" id="openHadithFromK">
+          <div class="acc-top">
+            <div class="acc-left">
+              <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+              <div><div class="acc-title">Baza hadisa (HadeethEnc)</div><div class="acc-sub">Pretražuj stotine hadisa s komentarom na bosanskom</div></div>
             </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="zakat_hajj">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/></svg></span>
-                <div><div class="acc-title">Zekat i Hadž (osnovni propisi)</div><div class="acc-sub">Nisab, 2.5%, 8 kategorija • Ruknovi hadža i umre</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="book_roadmap">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-                <div><div class="acc-title">Putokaz knjiga za učenje vjere</div><div class="acc-sub">Hronološki redoslijed: Tefsir → Akida → Menhedž → Hadis → Fikh</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass k-shortcut" id="openHadithFromK">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-                <div><div class="acc-title">Baza hadisa (HadeethEnc)</div><div class="acc-sub">Pretražuj stotine hadisa s komentarom na bosanskom</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
+            <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
           </div>
         </div>
+      </div>
 
-        <div class="sec-head"><span>Česta pitanja i pojave</span><span class="sec-meta">Fikh &amp; Društvo</span></div>
-        <div class="acc-list">
-          <div class="glass acc-card salah-card" data-salah="faq_music">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></span>
-                <div><div class="acc-title">Muzika i pjesma u Islamu</div><div class="acc-sub">Stav 4 mezheba, Buhari 5590 i jedini izuzetak (deff)</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="faq_bidah_bosnia">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></span>
-                <div><div class="acc-title">Česte novotarije kod nas (BiH)</div><div class="acc-sub">Sedmine, četeresnice, učenje za novac, mevlud i običaji</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="faq_holidays">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-                <div><div class="acc-title">Čestitanje tuđih vjerskih praznika</div><div class="acc-sub">Granica vjere naspram lijepog odnosa prema komšijama</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
+      <div class="glass coach-banner" id="openQuizBanner" style="margin-top:12px;margin-bottom:4px;">
+        <div class="cb-left">
+          <span class="cb-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+          <div>
+            <div class="cb-title">Kviz znanja (Akida &amp; Sunnet)</div>
+            <div class="cb-sub" id="quizBannerSub">Provjeri znanje kroz 5 pitanja s dokazima</div>
           </div>
         </div>
-
-        <div class="glass coach-banner" id="openQuizBanner" style="margin-top:14px;margin-bottom:4px;">
-          <div class="cb-left">
-            <span class="cb-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
-            <div>
-              <div class="cb-title">Kviz znanja (Akida &amp; Sunnet)</div>
-              <div class="cb-sub" id="quizBannerSub">Provjeri znanje kroz 5 pitanja s dokazima</div>
-            </div>
-          </div>
-          <span class="cb-pill">Igraj &#8250;</span>
-        </div>
+        <span class="cb-pill">Igraj &#8250;</span>
       </div>
     </div>
 
@@ -3637,6 +3691,9 @@
       </button>
       <button type="button" class="dock-btn" data-tab="knowledge" aria-label="Znanje" title="Znanje">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="ico-fill" d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path class="ico-fill" d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+      </button>
+      <button type="button" class="dock-btn" data-tab="practice" aria-label="Praksa" title="Praksa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="ico-fill" d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       </button>
     </div>
   </nav>
@@ -3718,6 +3775,14 @@
       </div>
 
       <div class="field">
+        <label for="showSecToggle">Sekunde na satu</label>
+        <label class="switch">
+          <input type="checkbox" id="showSecToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field">
         <label for="amoledToggle">AMOLED (čisto crna)</label>
         <label class="switch">
           <input type="checkbox" id="amoledToggle" />
@@ -3790,6 +3855,7 @@
       <div class="dev-note">
         Prikazuje FPS, frame ms, GPU čip, JS memoriju i bateriju %. Dodirni okvir u donjem uglu za detalje. (mAh i °C preglednik ne izlaže.)
       </div>
+      <button type="button" class="reset-btn" id="resetCfgBtn">Vrati na zadane postavke</button>
     </div>
   </div>
 
@@ -4056,6 +4122,7 @@
       bgPattern: "diamond",
       patOpacity: 3.3,
       screenMode: "standalone",
+      showSeconds: true,
       devHud: false
     };
 
@@ -4978,6 +5045,7 @@
         if (hmEl.textContent !== hmStr) hmEl.textContent = hmStr;
         if (secEl.textContent !== secStr) secEl.textContent = secStr;
       }
+      if (secEl) secEl.classList.toggle("hidden", cfg.showSeconds === false);
 
       const todayTimes = (dayOffset === 0 && lastRenderedTimes) ? lastRenderedTimes : computeTimesSync(now).list;
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
@@ -5190,7 +5258,7 @@
       }
     });
 
-    const DOCK_ORDER = { daily: 0, monthly: 1, guide: 2, knowledge: 3 };
+    const DOCK_ORDER = { daily: 0, monthly: 1, guide: 2, knowledge: 3, practice: 4 };
     function switchTab(tab) {
       const oldIdx = DOCK_ORDER[activeTab] ?? 0;
       const newIdx = DOCK_ORDER[tab] ?? 0;
@@ -5207,6 +5275,7 @@
       document.getElementById("monthlyView").classList.toggle("hidden", tab !== "monthly");
       document.getElementById("guideView").classList.toggle("hidden", tab !== "guide");
       document.getElementById("knowledgeView").classList.toggle("hidden", tab !== "knowledge");
+      document.getElementById("practiceView").classList.toggle("hidden", tab !== "practice");
       if (window.scrollY > 0) window.scrollTo(0, 0);
       if (tab === "daily") renderDaily();
       else if (tab === "monthly") renderMonthly();
@@ -5236,6 +5305,7 @@
     const patOpVal = document.getElementById("patOpVal");
     const patOpField = document.getElementById("patOpField");
     const screenIn = document.getElementById("screenMode");
+    const showSecIn = document.getElementById("showSecToggle");
     const sourceIn = document.getElementById("calcSource");
     const ramIn = document.getElementById("ramadanMode");
     const devHudIn = document.getElementById("devHudToggle");
@@ -5257,6 +5327,7 @@
       patOpVal.textContent = `${opNum}%`;
       patOpField.classList.toggle("is-disabled", cfg.bgPattern === "none");
       screenIn.value = cfg.screenMode || "standalone";
+      showSecIn.checked = cfg.showSeconds !== false;
       sourceIn.value = cfg.calcSource;
       ramIn.value = cfg.ramadanMode;
       devHudIn.checked = !!cfg.devHud;
@@ -5378,9 +5449,9 @@
       btn.addEventListener("click", () => switchGSub(btn.dataset.gsub));
     });
 
-    const KSUB_ORDER = { akida: 0, ahlak: 1, praksa: 2 };
-    const KSUB_PANELS = { akida: "ksubAkida", ahlak: "ksubAhlak", praksa: "ksubPraksa" };
-    let activeKSubTab = "akida";
+    const KSUB_ORDER = { tevhid: 0, menhedz: 1, ahlak: 2 };
+    const KSUB_PANELS = { tevhid: "ksubTevhid", menhedz: "ksubMenhedz", ahlak: "ksubAhlak" };
+    let activeKSubTab = "tevhid";
 
     function switchKSub(t) {
       if (!t || t === activeKSubTab) return;
@@ -5430,7 +5501,7 @@
       }, { passive: true });
     }
     enableSubSwipe("guideView", ["rekati", "namaz", "post"], () => activeSubTab, switchGSub);
-    enableSubSwipe("knowledgeView", ["akida", "ahlak", "praksa"], () => activeKSubTab, switchKSub);
+    enableSubSwipe("knowledgeView", ["tevhid", "menhedz", "ahlak"], () => activeKSubTab, switchKSub);
 
     // Dnevni Sunnet Vird (resetuje se automatski svaki dan)
     (function initDailyVird() {
@@ -5480,6 +5551,18 @@
       try { pState = JSON.parse(safeGet(pKey) || "{}"); } catch (e) {}
       const btns = document.querySelectorAll("#pTrackList .pt-pill");
       const badge = document.getElementById("pTrackBadge");
+      const streakDaysEl = document.getElementById("pStreakDays");
+      const streakTxtEl = document.getElementById("pStreakTxt");
+      const pKeys = ["sabah", "podne", "ikindija", "aksam", "jacija"];
+
+      function isDayComplete(dt) {
+        try {
+          const raw = safeGet(`vk_prayers_${dt.getFullYear()}_${dt.getMonth()+1}_${dt.getDate()}`);
+          if (!raw) return false;
+          const obj = JSON.parse(raw);
+          return pKeys.every(k => !!obj[k]);
+        } catch (e) { return false; }
+      }
 
       function paintPrayers() {
         let done = 0;
@@ -5491,6 +5574,27 @@
         if (badge) {
           badge.textContent = `${done} / ${btns.length}`;
           badge.classList.toggle("done", done === btns.length);
+        }
+        if (streakDaysEl) {
+          const dLbls = ["P", "U", "S", "Č", "P", "S", "N"];
+          const dow = (n.getDay() + 6) % 7;
+          const mon = new Date(n); mon.setHours(12, 0, 0, 0); mon.setDate(n.getDate() - dow);
+          let wHtml = "";
+          for (let i = 0; i < 7; i++) {
+            const dt = new Date(mon); dt.setDate(mon.getDate() + i);
+            const full = isDayComplete(dt);
+            wHtml += `<span class="ps-day ${i === dow ? "today" : ""} ${full ? "full" : ""}">${dLbls[i]}</span>`;
+          }
+          streakDaysEl.innerHTML = wHtml;
+          let streak = 0;
+          const cur = new Date(n); cur.setHours(12, 0, 0, 0);
+          if (!isDayComplete(cur)) cur.setDate(cur.getDate() - 1);
+          for (let i = 0; i < 60; i++) {
+            if (!isDayComplete(cur)) break;
+            streak++;
+            cur.setDate(cur.getDate() - 1);
+          }
+          if (streakTxtEl) streakTxtEl.textContent = streak > 0 ? `Niz: ${streak} ${streak === 1 ? "dan" : "dana"}` : "Sedmični pregled";
         }
       }
       btns.forEach(b => {
@@ -8216,7 +8320,7 @@
       const clr = document.getElementById("kSearchClr");
       const resBox = document.getElementById("kSearchRes");
       const tabsBar = document.getElementById("kSubTabs");
-      const panels = ["ksubAkida", "ksubAhlak", "ksubPraksa"].map(id => document.getElementById(id));
+      const panels = ["ksubTevhid", "ksubMenhedz", "ksubAhlak"].map(id => document.getElementById(id));
       if (!inp) return;
 
       const norm = s => String(s || "").toLowerCase()
@@ -8827,6 +8931,20 @@
       cfg.screenMode = screenIn.value;
       safeSaveCfg();
       applyScreenMode();
+    });
+    showSecIn.addEventListener("change", () => {
+      cfg.showSeconds = showSecIn.checked;
+      safeSaveCfg();
+      updateClockAndCountdown();
+    });
+    document.getElementById("resetCfgBtn")?.addEventListener("click", () => {
+      if (!confirm("Vratiti sve postavke na zadane vrijednosti?")) return;
+      cfg = { ...defaultCfg };
+      citySelect.value = cfg.cityIndex;
+      syncInputs(); safeSaveCfg(); applyTheme(); applyScreenMode();
+      if (cfg.devHud) startDevHud(); else stopDevHud(false);
+      if (activeTab === "monthly") renderMonthly(); else renderDaily();
+      showToast("✓ Postavke vraćene na zadano");
     });
 
     // Chrome sigurnosno trazi prvi dodir nakon paljenja da bi usao u Puni ekran

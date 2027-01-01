@@ -4797,7 +4797,7 @@
               <div class="vird-title">Dnevni Sunnet Vird</div>
               <div class="vird-sub">Male navike na kojima se ustraje (resetuje se svaki dan)</div>
             </div>
-            <span class="vird-badge" id="virdBadge">0 / 4</span>
+            <span class="vird-badge" id="virdBadge">0 / 5</span>
           </div>
           <div class="vird-list" id="virdList">
             <div class="vird-row" data-vird="quran">
@@ -4814,6 +4814,11 @@
               <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span class="vird-txt">Salavat na Poslanika ﷺ (10×)</span>
               <span class="vird-meta">100× milost</span>
+            </div>
+            <div class="vird-row" data-vird="vitr">
+              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="vird-txt">Noćni namaz / Vitr</span>
+              <span class="vird-meta">Pečat noći</span>
             </div>
             <div class="vird-row" data-vird="mulk">
               <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -7134,34 +7139,65 @@
     enableSubSwipe("guideView", ["rekati", "namaz", "post"], () => activeSubTab, switchGSub);
     enableSubSwipe("knowledgeView", ["tevhid", "menhedz", "ahlak"], () => activeKSubTab, switchKSub);
 
-    // Dnevni Sunnet Vird + automatski Džuma mod petkom (resetuje se svaki dan)
+    // Dnevni Sunnet Vird + automatski posebni dani po Sunnetu (resetuje se svaki dan)
     (function initDailyVird() {
       const n = new Date();
       const vList = document.getElementById("virdList");
-      if (n.getDay() === 5 && vList && !vList.querySelector('[data-vird="kehf"]')) {
-        vList.insertAdjacentHTML("afterbegin", `
-          <div class="vird-row juma-row" data-vird="kehf">
-            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span class="vird-txt">Sura El-Kehf (Džuma)</span>
-            <span class="vird-meta">Petak</span>
-          </div>`);
-        const vSub = vList.closest(".vird-card")?.querySelector(".vird-sub");
-        if (vSub) {
-          const t = getTodayArrSafe();
-          vSub.textContent = `Džuma mubarek • Sahat dove: ${formatHM(t[4].h - 1)}–${formatHM(t[4].h)}`;
-        }
-      }
+      const badge = document.getElementById("virdBadge");
       const vKey = `vk_vird_${n.getFullYear()}_${n.getMonth()+1}_${n.getDate()}`;
       let state = {};
       try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
-      const rows = document.querySelectorAll("#virdList .vird-row");
-      const badge = document.getElementById("virdBadge");
-      rows.forEach(r => {
-        const vt = r.querySelector(".vird-txt");
-        if (vt && !vt.querySelector(".vird-line")) vt.innerHTML = `<span class="vird-line">${vt.innerHTML}</span>`;
-      });
+
+      function syncSpecialRows() {
+        if (!vList) return;
+        vList.querySelectorAll(".juma-row").forEach(el => el.remove());
+        const h = getHijriInfo(n, cfg.hijriAdj);
+        const hm = h.month, hd = h.day, dow = n.getDay();
+        const isRam = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && hm === 9);
+        const sp = [];
+
+        if (dow === 5) sp.push(["kehf", "Sura El-Kehf (Džuma)", "Petak"]);
+        if (isRam) {
+          sp.push(["tarawih", "Teravija namaz (do kraja s imamom)", "Cijela noć"]);
+          if (hm === 9 && hd >= 20) sp.push(["qadr", "Dova Noći Kadr (El-'Afuvv)", "Zadnjih 10"]);
+        } else if ((hm === 10 && hd === 1) || (hm === 12 && hd === 10)) {
+          sp.push(["eid", "Bajram-namaz & Tekbiri", "Bajram"]);
+        } else if (hm === 12 && hd >= 11 && hd <= 13) {
+          sp.push(["tashriq", "Tekbiri poslije farza (Dani Tešrika)", "Zikr dana"]);
+        } else {
+          if (hm === 12 && hd >= 1 && hd <= 9) sp.push(["zul10", "Tekbiri, zikr i dobra djela", `${hd}/10 Zul.`]);
+          if (hm === 12 && hd === 9) sp.push(["fast_day", "Post Dana Arefata", "Briše 2 god."]);
+          else if (hm === 1 && (hd === 9 || hd === 10)) sp.push(["fast_day", hd === 9 ? "Post Tašu'e (9. Muharrem)" : "Post Dana Ašure (10. Muh.)", hd === 10 ? "Briše 1 god." : "Sunnet"]);
+          else if (hd >= 13 && hd <= 15) sp.push(["fast_day", `Post Bijelih dana (${hd}. u mj.)`, "Nagrada vijeka"]);
+          else if (dow === 1 || dow === 4) sp.push(["fast_day", `Sunnet post (${dow === 1 ? "Ponedjeljak" : "Četvrtak"})`, "Tirmizi 747"]);
+        }
+
+        if (sp.length) {
+          const chkSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+          vList.insertAdjacentHTML("afterbegin", sp.map(([k, txt, meta]) => `
+            <div class="vird-row juma-row" data-vird="${k}">
+              <span class="vird-chk">${chkSvg}</span>
+              <span class="vird-txt">${txt}</span>
+              <span class="vird-meta">${meta}</span>
+            </div>`).join(""));
+        }
+
+        const vSub = vList.closest(".vird-card")?.querySelector(".vird-sub");
+        if (vSub) {
+          const t = getTodayArrSafe();
+          if (dow === 5) vSub.textContent = `Džuma mubarek • Sahat dove: ${formatHM(t[4].h - 1)}–${formatHM(t[4].h)}`;
+          else if (sp.length) vSub.textContent = "Današnji posebni sunneti uključeni";
+          else vSub.textContent = "Male navike na kojima se ustraje (resetuje se svaki dan)";
+        }
+
+        vList.querySelectorAll(".vird-row").forEach(r => {
+          const vt = r.querySelector(".vird-txt");
+          if (vt && !vt.querySelector(".vird-line")) vt.innerHTML = `<span class="vird-line">${vt.innerHTML}</span>`;
+        });
+      }
 
       function paintVird() {
+        const rows = vList ? [...vList.querySelectorAll(".vird-row")] : [];
         let doneCount = 0;
         rows.forEach(r => {
           const isDone = !!state[r.dataset.vird];
@@ -7170,30 +7206,35 @@
         });
         if (badge) {
           badge.textContent = `${doneCount} / ${rows.length}`;
-          badge.classList.toggle("done", doneCount === rows.length);
-          badge.classList.toggle("is-full", doneCount === rows.length);
+          badge.classList.toggle("done", doneCount === rows.length && rows.length > 0);
+          badge.classList.toggle("is-full", doneCount === rows.length && rows.length > 0);
         }
       }
-      rows.forEach(r => {
-        r.addEventListener("click", () => {
-          state[r.dataset.vird] = !state[r.dataset.vird];
-          safeSet(vKey, JSON.stringify(state));
-          if (state[r.dataset.vird]) {
-          const doneNow = [...rows].filter(x => !!state[x.dataset.vird]).length;
+
+      vList?.addEventListener("click", (e) => {
+        const r = e.target.closest(".vird-row");
+        if (!r) return;
+        const k = r.dataset.vird;
+        state[k] = !state[k];
+        safeSet(vKey, JSON.stringify(state));
+        const rows = [...vList.querySelectorAll(".vird-row")];
+        if (state[k]) {
+          const doneNow = rows.filter(x => !!state[x.dataset.vird]).length;
           if (navigator.vibrate) navigator.vibrate([12, 24, 12]);
           showNurCelebrate(doneNow === rows.length ? "Elhamdulillah! Dnevni vird ispunjen ✓" : "BarakAllahu fik! • Ustrajnost je ključ", r.querySelector(".vird-chk") || r);
         } else {
           tapVib();
-          const kUndo = r.dataset.vird;
-          showToast("Stavka uklonjena", "Poništi", () => { state[kUndo] = true; safeSet(vKey, JSON.stringify(state)); paintVird(); updatePracticeRing(); });
+          showToast("Stavka uklonjena", "Poništi", () => { state[k] = true; safeSet(vKey, JSON.stringify(state)); paintVird(); updatePracticeRing(); });
         }
         paintVird();
         if (typeof updatePracticeRing === "function") updatePracticeRing();
-        });
       });
+
+      syncSpecialRows();
       paintVird();
       window.refreshVirdUI = () => {
         try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
+        syncSpecialRows();
         paintVird();
         if (typeof updatePracticeRing === "function") updatePracticeRing();
       };
@@ -12824,6 +12865,7 @@
         cfg.calcSource = sourceIn.value;
         cfg.ramadanMode = ramIn.value;
         syncInputs(); safeSaveCfg();
+        window.refreshVirdUI?.();
         if (activeTab === "monthly") renderMonthly(); else renderDaily();
       });
     });

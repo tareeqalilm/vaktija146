@@ -2153,7 +2153,7 @@
       -webkit-overflow-scrolling: touch;
       transition: opacity 0.16s ease;
     }
-    #coachBody, #fastBody, #quizCardBox, #statsBody, #circleDetail, #guideModalText, #heroCard, .night-strip {
+    #coachBody, #fastBody, #quizCardBox, #statsBody, #circleDetail, #guideModalText, #heroCard, .night-strip, #virdCard {
       position: relative;
       will-change: height;
     }
@@ -3529,6 +3529,7 @@
       will-change: transform, opacity;
       border: none !important; background: transparent !important; box-shadow: none !important;
     }
+    .morph-ghost * { animation: none !important; }
     .morph-in-next  { animation: morphInNext 0.32s var(--ease) both; will-change: transform, opacity; }
     .morph-in-prev  { animation: morphInPrev 0.32s var(--ease) both; will-change: transform, opacity; }
     .morph-out-next { animation: morphOutNext 0.32s var(--ease) both; will-change: transform, opacity; }
@@ -7139,31 +7140,36 @@
     enableSubSwipe("guideView", ["rekati", "namaz", "post"], () => activeSubTab, switchGSub);
     enableSubSwipe("knowledgeView", ["tevhid", "menhedz", "ahlak"], () => activeKSubTab, switchKSub);
 
-    // Dnevni Sunnet Vird + automatski posebni dani po Sunnetu (resetuje se svaki dan)
+    // Dnevni Sunnet Vird + automatski posebni dani po Sunnetu (prati odabrani dan u Praksi)
     (function initDailyVird() {
-      let n = new Date();
+      let activeDt = new Date();
+      const vCard = document.getElementById("virdCard");
       const vList = document.getElementById("virdList");
       const badge = document.getElementById("virdBadge");
-      const getVKey = () => `vk_vird_${n.getFullYear()}_${n.getMonth()+1}_${n.getDate()}`;
-      let vKey = getVKey();
+      const titleEl = vList?.closest(".vird-card")?.querySelector(".vird-title");
+      const subEl = vList?.closest(".vird-card")?.querySelector(".vird-sub");
+      const getVKey = dt => `vk_vird_${dt.getFullYear()}_${dt.getMonth()+1}_${dt.getDate()}`;
+      let vKey = getVKey(activeDt);
       let state = {};
       try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
 
-      function syncSpecialRows() {
+      function syncSpecialRows(dt, dirCls) {
         if (!vList) return;
         vList.querySelectorAll(".juma-row").forEach(el => el.remove());
-        const h = getHijriInfo(n, cfg.hijriAdj);
-        const hm = h.month, hd = h.day, dow = n.getDay();
+        const now = new Date();
+        const isToday = dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth() && dt.getDate() === now.getDate();
+        const h = getHijriInfo(dt, cfg.hijriAdj);
+        const hm = h.month, hd = h.day, dow = dt.getDay();
         const isRam = cfg.ramadanMode === "on" || (cfg.ramadanMode === "auto" && hm === 9);
+        const t = computeTimesSync(dt).list;
         const sp = [];
 
         if (dow === 5) sp.push(["kehf", "Sura El-Kehf (Džuma)", "Petak"]);
         if (isRam) {
           sp.push(["tarawih", "Teravija namaz (do kraja s imamom)", "Cijela noć"]);
           if (hm === 9 && hd >= 20) {
-            const t = getTodayArrSafe();
-            const nowH = n.getHours() + n.getMinutes() / 60;
-            const nightNum = nowH < t[0].h ? hd : hd + 1;
+            const nowH = now.getHours() + now.getMinutes() / 60;
+            const nightNum = (isToday && nowH < t[0].h) ? hd : hd + 1;
             const isOdd = nightNum <= 29 && nightNum % 2 === 1;
             if (nightNum <= 30) sp.push(["qadr", "Noćni namaz & Dova Noći Kadr", isOdd ? `${nightNum}. noć (Neparna ★)` : `Zadnjih 10 • ${nightNum}. noć`]);
           }
@@ -7190,19 +7196,22 @@
             </div>`).join(""));
         }
 
-        const vSub = vList.closest(".vird-card")?.querySelector(".vird-sub");
-        if (vSub) {
-          const t = getTodayArrSafe();
-          if (dow === 5) vSub.textContent = `Džuma mubarek • Sahat dove: ${formatHM(t[4].h - 1)}–${formatHM(t[4].h)}`;
-          else if (sp.length) vSub.textContent = "Današnji posebni sunneti uključeni";
-          else vSub.textContent = "Male navike na kojima se ustraje (resetuje se svaki dan)";
+        if (titleEl) {
+          const dNames = ["Ned", "Pon", "Uto", "Sri", "Čet", "Pet", "Sub"];
+          const dShort = `${String(dt.getDate()).padStart(2,"0")}.${String(dt.getMonth()+1).padStart(2,"0")}.`;
+          titleEl.textContent = isToday ? "Dnevni Sunnet Vird" : `Sunnet Vird • ${dNames[dow]}, ${dShort}`;
+        }
+        if (subEl) {
+          if (dow === 5) subEl.textContent = `Džuma mubarek • Sahat dove: ${formatHM(t[4].h - 1)}–${formatHM(t[4].h)}`;
+          else if (sp.length) subEl.textContent = isToday ? "Današnji posebni sunneti uključeni" : "Posebni sunneti za odabrani dan";
+          else subEl.textContent = isToday ? "Male navike na kojima se ustraje (resetuje se svaki dan)" : "Pregled i unos virda za odabrani dan";
         }
 
         vList.querySelectorAll(".vird-row").forEach(r => {
           const vt = r.querySelector(".vird-txt");
           if (vt && !vt.querySelector(".vird-line")) vt.innerHTML = `<span class="vird-line">${vt.innerHTML}</span>`;
         });
-      }
+        }
 
       function paintVird() {
         const rows = vList ? [...vList.querySelectorAll(".vird-row")] : [];
@@ -7238,22 +7247,35 @@
         if (typeof updatePracticeRing === "function") updatePracticeRing();
       });
 
-      syncSpecialRows();
+      syncSpecialRows(activeDt);
       paintVird();
-      window.refreshVirdUI = () => {
-        n = new Date();
-        vKey = getVKey();
+      window.refreshVirdUI = (targetDt, dirCls) => {
+        if (targetDt) activeDt = new Date(targetDt);
+        vKey = getVKey(activeDt);
         try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
-        syncSpecialRows();
-        paintVird();
+        const dir = dirCls === "slide-r" ? "next" : dirCls === "slide-l" ? "prev" : null;
+        if (dir && vCard) {
+          smoothMorph(vCard, vList, dir, () => { syncSpecialRows(activeDt); paintVird(); });
+          if (titleEl) animEl(titleEl, `title-slide-${dir}`);
+        } else {
+          syncSpecialRows(activeDt);
+          paintVird();
+        }
         if (typeof updatePracticeRing === "function") updatePracticeRing();
       };
       window.markDailyVirdDone = (key) => {
-        if (!key || state[key]) return;
-        state[key] = true;
-        safeSet(vKey, JSON.stringify(state));
-        paintVird();
-        if (typeof updatePracticeRing === "function") updatePracticeRing();
+        const td = new Date();
+        const tdKey = getVKey(td);
+        let tdState = {};
+        try { tdState = JSON.parse(safeGet(tdKey) || "{}"); } catch (e) {}
+        if (!key || tdState[key]) return;
+        tdState[key] = true;
+        safeSet(tdKey, JSON.stringify(tdState));
+        if (vKey === tdKey) {
+          state = tdState;
+          paintVird();
+          if (typeof updatePracticeRing === "function") updatePracticeRing();
+        }
       };
     })();
 
@@ -8012,6 +8034,7 @@
           const rStr = document.getElementById("pRingStreakTxt");
           if (rStr) rStr.innerHTML = `Niz <strong>${streak}d</strong>`;
         }
+        window.refreshVirdUI?.(selDt, dirCls);
         if (typeof updatePracticeRing === "function") updatePracticeRing();
       }
 

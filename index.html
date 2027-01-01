@@ -1409,30 +1409,33 @@
     }
     .print-btn:active { transform: scale(0.86); background: var(--accent-soft); color: var(--accent-light); }
 
+   .print-city { display: none; }
     @media print {
-      @page { size: A4 portrait; margin: 9mm 11mm; }
+      @page { size: A4 portrait; margin: 0; }
       html, body { background: #fff !important; color: #000 !important; height: auto !important; }
       .bg-layer, .topbar, .dock, .nav-stepper, .print-btn, .modal-backdrop, .toast, .dev-hud, .return-pill, .w-dot { display: none !important; }
-      .app { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
-      .date-nav { padding: 0 2px 6px !important; margin-bottom: 6px !important; border-bottom: 1.5px solid #000 !important; }
-      .m-main { font-size: 16px !important; font-weight: 700 !important; color: #000 !important; }
-      .m-sub { font-size: 11px !important; color: #333 !important; }
-      .glass, .month-card, .month-insight { background: #fff !important; border: 1px solid #444 !important; border-radius: 8px !important; box-shadow: none !important; color: #000 !important; }
+      .app { max-width: 100% !important; margin: 0 !important; padding: 12mm 14mm 10mm !important; }
+      .date-nav { padding: 0 2px 7px !important; margin-bottom: 9px !important; border-bottom: 1.5px solid #222 !important; align-items: flex-end !important; }
+      .m-main { font-size: 17px !important; font-weight: 700 !important; color: #000 !important; }
+      .m-sub { font-size: 11px !important; color: #444 !important; margin-top: 2px !important; }
+      .print-city { display: block !important; text-align: right; font-size: 13px; font-weight: 700; color: #000; }
+      .print-city small { display: block; font-size: 9.5px; font-weight: 600; color: #555; margin-top: 1px; }
+      .glass, .month-card, .month-insight { background: #fff !important; border: 1px solid #444 !important; border-radius: 10px !important; box-shadow: none !important; color: #000 !important; }
       .month-table-wrap { height: auto !important; overflow: visible !important; }
       table.month-tbl { font-size: 10.5px !important; }
-      table.month-tbl thead th { position: static !important; background: #e8e8e8 !important; color: #000 !important; padding: 5px 2px !important; font-size: 9.5px !important; border-bottom: 1.2px solid #222 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      table.month-tbl tbody tr { border-bottom: 1px solid #d4d4d4 !important; }
-      table.month-tbl tbody tr:nth-child(even) { background: #f6f6f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      table.month-tbl tbody tr.fri-row { background: #ebebeb !important; font-weight: 700 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.month-tbl thead th { position: static !important; background: #ebebeb !important; color: #000 !important; padding: 6px 2px !important; font-size: 9.5px !important; border-bottom: 1.2px solid #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.month-tbl tbody tr { border-bottom: 1px solid #dcdcdc !important; }
+      table.month-tbl tbody tr:nth-child(even) { background: #f7f7f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.month-tbl tbody tr.fri-row { background: #ededed !important; font-weight: 700 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       table.month-tbl tbody tr.today-row { background: transparent !important; font-weight: 600 !important; }
-      table.month-tbl td { padding: 3.4px 2px !important; color: #000 !important; }
-      table.month-tbl td:first-child { color: #000 !important; padding-left: 8px !important; }
-      .month-insight { margin-top: 7px !important; padding: 6px 8px !important; break-inside: avoid; }
-      .month-insight .st-col.right { border-left: 1px solid #999 !important; }
+      table.month-tbl td { padding: 4.3px 2px !important; color: #000 !important; }
+      table.month-tbl td:first-child { color: #000 !important; padding-left: 10px !important; }
+      .month-insight { margin-top: 9px !important; padding: 7px 10px !important; break-inside: avoid; }
+      .month-insight .st-col.right { border-left: 1px solid #aaa !important; }
       .month-insight .st-lbl { font-size: 9px !important; color: #444 !important; }
-      .month-insight .st-val { font-size: 14px !important; color: #000 !important; }
-      .night-dur-row { margin-top: 5px !important; padding-top: 4px !important; border-top: 1px solid #bbb !important; font-size: 10px !important; color: #222 !important; }
-      .info-footer { display: block !important; margin-top: 5px !important; font-size: 9.5px !important; color: #333 !important; }
+      .month-insight .st-val { font-size: 14.5px !important; color: #000 !important; }
+      .night-dur-row { margin-top: 6px !important; padding-top: 5px !important; border-top: 1px solid #bbb !important; font-size: 10px !important; color: #222 !important; }
+      .info-footer { display: block !important; margin-top: 7px !important; font-size: 9.5px !important; color: #444 !important; }
     }
 
     /* Jedinstveni elementi za Znanje (Ahlak trio + Dnevni vird + Slajder) */
@@ -3478,6 +3481,7 @@
     <div id="monthlyView" class="view hidden">
       <div class="date-nav">
         <div class="month-stack" id="monthTitle">Mjesec</div>
+        <div class="print-city" id="printCityHdr"></div>
         <div class="nav-stepper">
           <button type="button" class="print-btn" id="printMonthBtn" title="Štampaj / PDF" aria-label="Štampaj">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -5869,6 +5873,12 @@
         </div>
         <div class="m-sub">${getMoonSvg(moonDay)}<span>${hRangeStr}</span></div>
       `;
+      const pCity = document.getElementById("printCityHdr");
+      if (pCity) {
+        const cObj = CITIES[cfg.cityIndex];
+        const srcTxt = (cfg.calcSource === "izbih" && !cObj?.custom) ? "Takvim IZBiH" : `Astronomski (${cfg.fajrAngle}°)`;
+        pCity.innerHTML = `${escapeHtml(cObj?.name || "Lokacija")}<small>${srcTxt}</small>`;
+      }
       const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
 
       function paintMonthRows(dayHoursMatrix) {

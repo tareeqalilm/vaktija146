@@ -1,4 +1,4 @@
-const CACHE = "vaktija-v7";
+const CACHE = "vaktija-v7.1";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./vaktija-icon.png"];
 
 self.addEventListener("install", (e) => {

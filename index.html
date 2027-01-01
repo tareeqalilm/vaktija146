@@ -7141,10 +7141,11 @@
 
     // Dnevni Sunnet Vird + automatski posebni dani po Sunnetu (resetuje se svaki dan)
     (function initDailyVird() {
-      const n = new Date();
+      let n = new Date();
       const vList = document.getElementById("virdList");
       const badge = document.getElementById("virdBadge");
-      const vKey = `vk_vird_${n.getFullYear()}_${n.getMonth()+1}_${n.getDate()}`;
+      const getVKey = () => `vk_vird_${n.getFullYear()}_${n.getMonth()+1}_${n.getDate()}`;
+      let vKey = getVKey();
       let state = {};
       try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
 
@@ -7240,6 +7241,8 @@
       syncSpecialRows();
       paintVird();
       window.refreshVirdUI = () => {
+        n = new Date();
+        vKey = getVKey();
         try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
         syncSpecialRows();
         paintVird();
@@ -7293,7 +7296,8 @@
         const cut = new Date(now); cut.setHours(0, 0, 0, 0); cut.setDate(cut.getDate() - 7);
         const curYM = curY * 12 + curM;
         const pks = ["sabah", "podne", "ikindija", "aksam", "jacija"];
-        const yMaps = {}, del = [];
+        const vks = ["quran", "adhkar", "salawat", "vitr", "mulk", "kehf", "fast_day", "tarawih", "qadr", "fitr", "zul10", "eid", "tashriq"];
+        const yMaps = {}, vyMaps = {}, del = [];
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
           if (!k) continue;
@@ -7315,10 +7319,29 @@
             }
             continue;
           }
+          const mv = k.match(/^vk_vird_(\d{4})_(\d{1,2})_(\d{1,2})$/);
+          if (mv) {
+            const y = +mv[1], mo = +mv[2], d = +mv[3];
+            const dt = new Date(y, mo - 1, d);
+            if (!(y === curY && mo === curM) && dt < cut) {
+              try {
+                const obj = JSON.parse(localStorage.getItem(k) || "{}");
+                let mask = 0;
+                vks.forEach((vk, idx) => { if (obj[vk]) mask |= (1 << idx); });
+                if (mask > 0) {
+                  if (!vyMaps[y]) vyMaps[y] = JSON.parse(safeGet(`vk_vird_y_${y}`) || "{}");
+                  vyMaps[y][`${mo}_${d}`] = mask;
+                }
+              } catch (e) {}
+              del.push(k);
+            }
+            continue;
+          }
           const miz = k.match(/^vaktija_iz_(?:m_)?\d+_(\d{4})_(\d{1,2})/);
           if (miz && Math.abs((+miz[1] * 12 + +miz[2]) - curYM) > 2) del.push(k);
         }
         Object.entries(yMaps).forEach(([yr, map]) => safeSet(`vk_prayers_y_${yr}`, JSON.stringify(map)));
+        Object.entries(vyMaps).forEach(([yr, map]) => safeSet(`vk_vird_y_${yr}`, JSON.stringify(map)));
         del.forEach(k => localStorage.removeItem(k));
         idbDel(del.filter(k => k.startsWith("vk_")));
       } catch (e) {}
@@ -7346,6 +7369,28 @@
       return {};
     }
     function countDayDone(obj) { return P_KEYS.reduce((s, k) => s + (obj[k] ? 1 : 0), 0); }
+
+    const V_ALL_KEYS = ["quran", "adhkar", "salawat", "vitr", "mulk", "kehf", "fast_day", "tarawih", "qadr", "fitr", "zul10", "eid", "tashriq"];
+    const V_CORE_KEYS = ["quran", "adhkar", "salawat", "vitr", "mulk"];
+    const V_CORE_NAMES = ["Kur'an", "Jutarnji / večernji zikr", "Salavat (10×)", "Noćni namaz / Vitr", "Sura El-Mulk"];
+
+    function readVirdDayObj(dt) {
+      const y = dt.getFullYear(), m = dt.getMonth() + 1, d = dt.getDate();
+      try {
+        const raw = safeGet(`vk_vird_${y}_${m}_${d}`);
+        if (raw) return JSON.parse(raw);
+        const yRaw = safeGet(`vk_vird_y_${y}`);
+        if (yRaw) {
+          const mask = JSON.parse(yRaw)[`${m}_${d}`];
+          if (typeof mask === "number" && mask > 0) {
+            const out = {};
+            V_ALL_KEYS.forEach((k, i) => { if (mask & (1 << i)) out[k] = true; });
+            return out;
+          }
+        }
+      } catch (e) {}
+      return {};
+    }
 
     const PSUB_ORDER = { pdanas: 0, pgrafik: 1, pheatmap: 2 };
     const PSUB_PANELS = { pdanas: "psubDanas", pgrafik: "psubGrafik", pheatmap: "psubHeatmap" };
@@ -7494,14 +7539,20 @@
       const y = n.getFullYear(), m = n.getMonth(), todayD = n.getDate();
       const mNames = ["Januar","Februar","Mart","April","Maj","Juni","Juli","August","Septembar","Oktobar","Novembar","Decembar"];
 
-      let mTot = 0, mFull = 0;
-      const perP = [0, 0, 0, 0, 0];
+      let mTot = 0, mFull = 0, vTot = 0, vSpec = 0;
+      const perP = [0, 0, 0, 0, 0], perV = [0, 0, 0, 0, 0];
       for (let d = 1; d <= todayD; d++) {
-        const obj = readPrayerDayObj(new Date(y, m, d));
+        const dt = new Date(y, m, d);
+        const obj = readPrayerDayObj(dt);
         let c = 0;
         P_KEYS.forEach((k, idx) => { if (obj[k]) { perP[idx]++; c++; } });
         mTot += c; if (c === 5) mFull++;
+        const vObj = readVirdDayObj(dt);
+        V_CORE_KEYS.forEach((k, idx) => { if (vObj[k]) { perV[idx]++; vTot++; } });
+        V_ALL_KEYS.slice(5).forEach(k => { if (vObj[k]) vSpec++; });
       }
+      const vGoal = todayD * V_CORE_KEYS.length;
+      const vPct = Math.min(100, Math.round((vTot / Math.max(1, vGoal)) * 100));
       const mGoal = todayD * 5;
       const mPct = Math.min(100, Math.round((mTot / Math.max(1, mGoal)) * 100));
       const mMissed = Math.max(0, mGoal - mTot);
@@ -7540,6 +7591,14 @@
         </div>`;
       }).join("");
 
+      const virdRows = V_CORE_KEYS.map((k, idx) => {
+        const pct = Math.round((perV[idx] / Math.max(1, todayD)) * 100);
+        return `<div class="h-bar-row">
+          <div class="h-bar-top"><span>${V_CORE_NAMES[idx]}</span><span>${perV[idx]}/${todayD} (${pct}%)</span></div>
+          <div class="h-bar-track"><div class="h-bar-fill" data-w="${pct}"></div></div>
+        </div>`;
+      }).join("");
+
       box.innerHTML = `
         <div class="bento-stats">
           <div class="bento-stat">
@@ -7568,6 +7627,9 @@
 
         <div class="sec-head" style="margin-top:14px;"><span>Po namazu</span><span class="sec-meta">${mNames[m]}</span></div>
         <div class="glass h-bar-list">${prayerRows}</div>
+
+        <div class="sec-head" style="margin-top:14px;"><span>Sunnet Vird</span><span class="sec-meta">${vTot} / ${vGoal} (${vPct}%)${vSpec > 0 ? ` • +${vSpec} pos.` : ""}</span></div>
+        <div class="glass h-bar-list">${virdRows}</div>
       `;
 
       const rcBtn = document.getElementById("openRecapBtn");
@@ -13176,7 +13238,7 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); stopDevHud(true); }
-      else { renderDaily(); startClock(); if (cfg.devHud) startDevHud(); }
+      else { renderDaily(); startClock(); window.refreshVirdUI?.(); if (cfg.devHud) startDevHud(); }
       syncWakeLock();
     });
 

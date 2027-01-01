@@ -850,7 +850,7 @@
     .g-toggle[data-filter="extra"].active { background: rgba(245, 158, 11, 0.20); color: #fcd34d; border-color: #f59e0b; }
     .g-toggle[data-filter="witr"].active { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; border-color: #8b5cf6; }
 
-    .guide-card { border-radius: 20px; overflow: hidden; margin-bottom: 10px; }
+    .guide-card { border-radius: 20px; overflow: hidden; margin-bottom: 0; }
     table.guide-tbl { width: 100%; border-collapse: collapse; text-align: center; }
     table.guide-tbl th {
       font-size: 10px;
@@ -902,9 +902,25 @@
     .guide-wrap.is-filtered.show-witr .card-witr,
     .guide-wrap.is-filtered.show-extra .card-extra-prayer { opacity: 1; }
 
+    .gn-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+      transition: grid-template-rows 0.34s var(--ease), opacity 0.24s ease, margin-top 0.34s var(--ease);
+    }
+    .gn-collapse.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+      pointer-events: auto;
+    }
+    .gn-collapse-inner { min-height: 0; overflow: hidden; }
     .hadith-note {
-      display: none;
-      margin-bottom: 10px;
+      position: relative;
+      display: block;
+      margin: 0;
       padding: 9px 12px;
       background: var(--accent-soft);
       border: 1px solid var(--border);
@@ -916,10 +932,6 @@
       transition: transform 0.14s var(--ease);
     }
     .hadith-note:active { transform: scale(0.988); }
-    .hadith-note.show {
-      display: block;
-      animation: fadeSlide 0.16s ease-out;
-    }
     .hadith-note strong { color: var(--text); }
     .hadith-note.note-fard strong { color: #fca5a5; }
     .hadith-note.note-muakkadah strong { color: #6ee7b7; }
@@ -1398,13 +1410,29 @@
     .print-btn:active { transform: scale(0.86); background: var(--accent-soft); color: var(--accent-light); }
 
     @media print {
-      html, body { background: #fff !important; color: #000 !important; }
-      .bg-layer, .topbar, .dock, .nav-stepper, .print-btn, .modal-backdrop, .toast, .dev-hud, .month-insight [data-jump] { display: none !important; }
-      .app { max-width: 100% !important; padding: 8px !important; }
-      .glass, .month-card, .month-insight { background: #fff !important; border-color: #bbb !important; box-shadow: none !important; color: #000 !important; }
+      @page { size: A4 portrait; margin: 9mm 11mm; }
+      html, body { background: #fff !important; color: #000 !important; height: auto !important; }
+      .bg-layer, .topbar, .dock, .nav-stepper, .print-btn, .modal-backdrop, .toast, .dev-hud, .return-pill, .w-dot { display: none !important; }
+      .app { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .date-nav { padding: 0 2px 6px !important; margin-bottom: 6px !important; border-bottom: 1.5px solid #000 !important; }
+      .m-main { font-size: 16px !important; font-weight: 700 !important; color: #000 !important; }
+      .m-sub { font-size: 11px !important; color: #333 !important; }
+      .glass, .month-card, .month-insight { background: #fff !important; border: 1px solid #444 !important; border-radius: 8px !important; box-shadow: none !important; color: #000 !important; }
       .month-table-wrap { height: auto !important; overflow: visible !important; }
-      table.month-tbl thead th { position: static !important; background: #eee !important; color: #000 !important; }
-      table.month-tbl td, table.month-tbl td:first-child, .m-main, .m-sub, .st-val, .st-lbl, .night-dur-row { color: #000 !important; }
+      table.month-tbl { font-size: 10.5px !important; }
+      table.month-tbl thead th { position: static !important; background: #e8e8e8 !important; color: #000 !important; padding: 5px 2px !important; font-size: 9.5px !important; border-bottom: 1.2px solid #222 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.month-tbl tbody tr { border-bottom: 1px solid #d4d4d4 !important; }
+      table.month-tbl tbody tr:nth-child(even) { background: #f6f6f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.month-tbl tbody tr.fri-row { background: #ebebeb !important; font-weight: 700 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.month-tbl tbody tr.today-row { background: transparent !important; font-weight: 600 !important; }
+      table.month-tbl td { padding: 3.4px 2px !important; color: #000 !important; }
+      table.month-tbl td:first-child { color: #000 !important; padding-left: 8px !important; }
+      .month-insight { margin-top: 7px !important; padding: 6px 8px !important; break-inside: avoid; }
+      .month-insight .st-col.right { border-left: 1px solid #999 !important; }
+      .month-insight .st-lbl { font-size: 9px !important; color: #444 !important; }
+      .month-insight .st-val { font-size: 14px !important; color: #000 !important; }
+      .night-dur-row { margin-top: 5px !important; padding-top: 4px !important; border-top: 1px solid #bbb !important; font-size: 10px !important; color: #222 !important; }
+      .info-footer { display: block !important; margin-top: 5px !important; font-size: 9.5px !important; color: #333 !important; }
     }
 
     /* Jedinstveni elementi za Znanje (Ahlak trio + Dnevni vird + Slajder) */
@@ -1890,7 +1918,28 @@
       -webkit-overflow-scrolling: touch;
       transition: opacity 0.16s ease;
     }
-    #coachBody, #fastBody, #quizCardBox { position: relative; will-change: height; }
+    #coachBody, #fastBody, #quizCardBox, #statsBody, #circleDetail, #guideModalText, #heroCard, .night-strip {
+      position: relative;
+      will-change: height;
+    }
+    .prayer-track-card .vird-head > div { min-width: 0; flex: 1; }
+    .prayer-track-card .vird-title {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .prayer-track-card .vird-sub {
+      height: 16px;
+      line-height: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #pTrackBadge { font-variant-numeric: tabular-nums; flex-shrink: 0; }
     #hadithModal .k-card.is-loading { opacity: 0.42; pointer-events: none; }
     #hadithModal .k-card.k-fade { animation: kFadeIn 0.2s var(--ease); }
     @keyframes kFadeIn {
@@ -2794,9 +2843,10 @@
       white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
-      transition: transform 0.22s var(--ease), opacity 0.22s ease, border-color 0.22s, box-shadow 0.22s, background 0.22s;
+      transition: left 0.44s var(--ease), top 0.44s var(--ease), transform 0.30s var(--ease), opacity 0.26s ease, border-color 0.22s, box-shadow 0.22s, background 0.22s;
       z-index: 2;
     }
+    .cn-lines g { transition: opacity 0.32s ease; }
     .cn-node:active { transform: translate(-50%, -50%) scale(0.92); }
     .cn-node.core {
       width: 58px;
@@ -3070,6 +3120,11 @@
       color: var(--muted);
       display: flex;
       pointer-events: none;
+      transition: color 0.22s ease, transform 0.24s var(--ease);
+    }
+    .k-search-wrap:focus-within .k-search-ico {
+      color: var(--accent-light);
+      transform: translateY(-50%) scale(1.12);
     }
     .k-search-in {
       width: 100%;
@@ -3082,9 +3137,57 @@
       font-size: 13px;
       font-weight: 500;
       outline: none;
-      transition: border-color 0.18s;
+      transition: border-color 0.22s ease, box-shadow 0.26s var(--ease), background 0.22s ease;
     }
-    .k-search-in:focus { border-color: var(--accent-border); }
+    .k-search-in:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-soft), 0 8px 22px rgba(0, 0, 0, 0.22);
+    }
+    .k-search-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: max-height 0.30s var(--ease), opacity 0.22s ease, margin-bottom 0.30s var(--ease), transform 0.28s var(--ease);
+    }
+    .k-search-pills::-webkit-scrollbar { display: none; }
+    .k-search-pills.open {
+      max-height: 40px;
+      opacity: 1;
+      margin-bottom: 10px;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .k-sp-pill {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease), background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .k-sp-pill:active { transform: scale(0.92); background: var(--accent-soft); color: var(--accent-light); border-color: var(--accent-border); }
+    .k-res-row { animation: searchItemIn 0.28s var(--ease) both; animation-delay: calc(var(--i, 0) * 28ms); }
+    @keyframes searchItemIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+    .k-hi {
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      padding: 0 3px;
+      border-radius: 5px;
+    }
     .k-search-in::placeholder { color: var(--muted); }
     input[type="search"].k-search-in::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
     .sub-tabs.hidden { display: none; }
@@ -3255,7 +3358,12 @@
     .dl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dl-val { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text-strong); flex-shrink: 0; }
     @keyframes donutPop { from { opacity: 0; transform: scale(0.86) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
-    .donut-anim { animation: donutPop 0.42s var(--ease) both; transform-origin: center; }
+    .donut-anim { animation: donutPop 0.34s var(--ease) both; transform-origin: center; }
+    @keyframes heatPop {
+      from { opacity: 0.25; transform: scale(0.72); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .heat-pop { animation: heatPop 0.22s var(--ease) both; animation-delay: calc(var(--i, 0) * 5ms); }
   </style>
 </head>
 <body>
@@ -3459,7 +3567,7 @@
             </table>
           </div>
 
-          <div class="hadith-note" id="guideNote"></div>
+          <div class="gn-collapse" id="guideNoteCollapse"><div class="gn-collapse-inner"><div class="hadith-note" id="guideNote"></div></div></div>
 
           <div class="sec-head"><span>Dobrovoljni namazi</span><span class="sec-meta">5 namaza</span></div>
           <div class="acc-list">
@@ -4967,6 +5075,44 @@
       el._numRaf = requestAnimationFrame(step);
     }
 
+    function morphHeight(el, mutateFn, dur = 320) {
+      if (!el) { mutateFn(); return; }
+      clearTimeout(el._mhTimer);
+      const prevH = el.getBoundingClientRect().height;
+      el.style.transition = "none";
+      el.style.height = "";
+      mutateFn();
+      const nextH = el.getBoundingClientRect().height;
+      if (Math.abs(nextH - prevH) < 1) return;
+      el.style.overflow = "hidden";
+      el.style.height = `${prevH}px`;
+      void el.offsetHeight;
+      el.style.transition = `height ${dur}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+      el.style.height = `${nextH}px`;
+      el._mhTimer = setTimeout(() => {
+        el.style.height = "";
+        el.style.overflow = "";
+        el.style.transition = "";
+      }, dur + 20);
+    }
+
+    function animateTimeEl(el, fromH, toH, dur = 360) {
+      if (!el || isNaN(fromH) || isNaN(toH)) { if (el) el.textContent = formatHM(toH); return; }
+      const fMin = Math.round(fixHour(fromH) * 60), tMin = Math.round(fixHour(toH) * 60);
+      if (fMin === tMin) { el.textContent = formatHM(toH); return; }
+      if (el._tRaf) cancelAnimationFrame(el._tRaf);
+      const start = performance.now();
+      const step = ts => {
+        const p = Math.min(1, (ts - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = Math.round(fMin + (tMin - fMin) * eased);
+        el.textContent = p >= 1 ? formatHM(toH) : `${String(Math.floor(((cur % 1440) + 1440) % 1440 / 60)).padStart(2,"0")}:${String(((cur % 60) + 60) % 60).padStart(2,"0")}`;
+        if (p < 1) el._tRaf = requestAnimationFrame(step);
+        else el._tRaf = null;
+      };
+      el._tRaf = requestAnimationFrame(step);
+    }
+
     function smoothMorph(cardEl, gridEl, dir, renderFn) {
       if (!cardEl) { renderFn(); return; }
       const isSelf = !gridEl || gridEl === cardEl;
@@ -5028,6 +5174,7 @@
         cardEl._finishMorph = null;
         ghost.remove();
         if (inWrap && inWrap.parentNode === cardEl) {
+          inWrap.querySelectorAll(".donut-anim, .heat-pop").forEach(n => n.classList.remove("donut-anim", "heat-pop"));
           while (inWrap.firstChild) cardEl.insertBefore(inWrap.firstChild, inWrap);
           inWrap.remove();
         } else if (!isSelf && gridEl) {
@@ -5610,11 +5757,15 @@
       }).join("");
 
       const night = computeNightMarkers(target, times);
-      document.getElementById("midNight").textContent = formatHM(night.midNight);
-      document.getElementById("lastThird").textContent = formatHM(night.lastThird);
+      const midEl = document.getElementById("midNight");
+      const thirdEl = document.getElementById("lastThird");
+      const prevMid = midEl.dataset.h !== undefined ? parseFloat(midEl.dataset.h) : night.midNight;
+      const prevThird = thirdEl.dataset.h !== undefined ? parseFloat(thirdEl.dataset.h) : night.lastThird;
+      midEl.dataset.h = night.midNight; thirdEl.dataset.h = night.lastThird;
+      animateTimeEl(midEl, prevMid, night.midNight);
+      animateTimeEl(thirdEl, prevThird, night.lastThird);
       document.getElementById("guideNightSub").textContent = `Večeras zadnja trećina od ${formatHM(night.lastThird)}`;
 
-      // Trajanje obdanice (izlazak -> akšam) i noći (akšam -> sutrašnja zora)
       const dayMins = Math.max(0, Math.round((times[4].h - times[1].h) * 60));
       let tomFajrH, refMagH;
       if (dayOffset === 0 && nowH < times[0].h) {
@@ -5638,18 +5789,20 @@
         const fMin = Math.max(0, Math.round((rTimes[4].h - rTimes[0].h) * 60));
         ramPostPrefix = `Post: <strong>${fmtDurHM(fMin)}</strong> • `;
       }
-      document.getElementById("dayNightDur").innerHTML =
-        `${ramPostPrefix}Obdanica: <strong>${fmtDurHM(dayMins)}</strong> • Noć: <strong>${fmtDurHM(nightMins)}</strong>`;
 
-      const friRow = document.getElementById("fridayMiniRow");
-      if (friRow) {
-        const isFri = target.getDay() === 5;
-        friRow.classList.toggle("hidden", !isFri);
-        if (isFri) {
-          friRow.innerHTML = `<span>✦ Džuma • El-Kehf • Sahat dove: <strong>${formatHM(times[4].h - 1)}–${formatHM(times[4].h)}</strong></span><span>&#8250;</span>`;
-          friRow.onclick = () => document.getElementById("fridayGuideCard")?.click();
+      morphHeight(document.querySelector(".night-strip"), () => {
+        document.getElementById("dayNightDur").innerHTML =
+          `${ramPostPrefix}Obdanica: <strong>${fmtDurHM(dayMins)}</strong> • Noć: <strong>${fmtDurHM(nightMins)}</strong>`;
+        const friRow = document.getElementById("fridayMiniRow");
+        if (friRow) {
+          const isFri = target.getDay() === 5;
+          friRow.classList.toggle("hidden", !isFri);
+          if (isFri) {
+            friRow.innerHTML = `<span>✦ Džuma • El-Kehf • Sahat dove: <strong>${formatHM(times[4].h - 1)}–${formatHM(times[4].h)}</strong></span><span>&#8250;</span>`;
+            friRow.onclick = () => document.getElementById("fridayGuideCard")?.click();
+          }
         }
-      }
+      });
 
       // Današnji termini zabrane nafile u Vodiču
       const sunH = times[1].h, dhuhrH = times[2].h, magH = times[4].h;
@@ -5768,8 +5921,15 @@
             : whiteDays.map(d => `${d}.`).join(" ");
         }
         document.getElementById("mWhiteVal").textContent = wTxt;
-        document.getElementById("mShiftSummary").innerHTML =
-          `Zora: <strong>${formatHM(first[0])} → ${formatHM(last[0])}</strong> • Akšam: <strong>${formatHM(first[4])} → ${formatHM(last[4])}</strong>`;
+        const shiftEl = document.getElementById("mShiftSummary");
+        const newVals = [first[0], last[0], first[4], last[4]];
+        const prevVals = shiftEl.dataset.vals ? JSON.parse(shiftEl.dataset.vals) : newVals;
+        shiftEl.dataset.vals = JSON.stringify(newVals);
+        shiftEl.innerHTML = `Zora: <strong><span id="msF1"></span> → <span id="msF2"></span></strong> • Akšam: <strong><span id="msM1"></span> → <span id="msM2"></span></strong>`;
+        animateTimeEl(document.getElementById("msF1"), prevVals[0], newVals[0]);
+        animateTimeEl(document.getElementById("msF2"), prevVals[1], newVals[1]);
+        animateTimeEl(document.getElementById("msM1"), prevVals[2], newVals[2]);
+        animateTimeEl(document.getElementById("msM2"), prevVals[3], newVals[3]);
 
         document.getElementById("mWhiteJump").onclick = () => {
           const wRow = tbody.querySelector(".white-row");
@@ -6203,8 +6363,10 @@
 
       const pillsHtml = pills.join("");
       if (pillsEl.dataset.last !== pillsHtml) {
-        pillsEl.dataset.last = pillsHtml;
-        pillsEl.innerHTML = pillsHtml;
+        morphHeight(document.getElementById("heroCard"), () => {
+          pillsEl.dataset.last = pillsHtml;
+          pillsEl.innerHTML = pillsHtml;
+        });
       }
     }
 
@@ -6348,19 +6510,38 @@
     const allBtn = document.querySelector('.g-toggle[data-filter="all"]');
     const guideNoteEl = document.getElementById("guideNote");
 
+    const GUIDE_NOTE_ORD = ["fard", "muakkadah", "extra", "witr"];
     function updateGuideNote(filterKey) {
+      const wrap = document.getElementById("guideNoteCollapse");
       const data = filterKey && GUIDE_NOTES[filterKey];
-      smoothMorph(document.getElementById("guideWrap"), null, "pop", () => {
-        if (!data) {
-          guideNoteEl.className = "hadith-note";
-          guideNoteEl.innerHTML = "";
-          delete guideNoteEl.dataset.skey;
-          return;
-        }
-        guideNoteEl.className = "hadith-note show " + data.cls;
-        guideNoteEl.innerHTML = data.html;
-        guideNoteEl.dataset.skey = data.sKey;
-      });
+      const prevKey = guideNoteEl.dataset.curFilter || "";
+
+      if (!data) {
+        delete guideNoteEl.dataset.curFilter;
+        wrap?.classList.remove("open");
+        return;
+      }
+      if (filterKey === prevKey && wrap?.classList.contains("open")) return;
+
+      const wasOpen = wrap?.classList.contains("open") && guideNoteEl.querySelector(":scope > .gn-inner");
+      const dir = wasOpen
+        ? (GUIDE_NOTE_ORD.indexOf(filterKey) >= GUIDE_NOTE_ORD.indexOf(prevKey) ? "next" : "prev")
+        : "";
+
+      guideNoteEl.dataset.curFilter = filterKey;
+      guideNoteEl.dataset.skey = data.sKey;
+
+      const paint = () => {
+        guideNoteEl.className = "hadith-note " + data.cls;
+        guideNoteEl.innerHTML = `<div class="gn-inner">${data.html}</div>`;
+      };
+
+      if (dir) {
+        smoothMorph(guideNoteEl, null, dir, paint);
+      } else {
+        paint();
+        requestAnimationFrame(() => wrap?.classList.add("open"));
+      }
     }
 
     guideNoteEl.addEventListener("click", () => {
@@ -6676,7 +6857,7 @@
         for (let d = 1; d <= daysInM; d++) {
           const cnt = countDayDone(readPrayerDayObj(new Date(y, m, d)));
           mTot += cnt; if (cnt === 5) mFull++;
-          cells += `<div class="heat-cell ${cnt ? "lv" + cnt : ""} ${d === todayD ? "today" : ""}">${d}</div>`;
+          cells += `<div class="heat-cell heat-pop ${cnt ? "lv" + cnt : ""} ${d === todayD ? "today" : ""}" style="--i:${d - 1};">${d}</div>`;
         }
         const mGoal = todayD * 5;
         const mPct = Math.min(100, Math.round((mTot / Math.max(1, mGoal)) * 100));
@@ -6686,11 +6867,11 @@
         const partFrac = Math.max(0, mTot - mFull * 5) / Math.max(1, mGoal);
         const missFrac = Math.max(0, 1 - fullFrac - partFrac);
         const arc = (frac, off, col) => frac <= 0 ? "" : `<circle cx="50" cy="50" r="38" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${(frac*circ).toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-off*circ).toFixed(2)}"/>`;
-        const donutSvg = `<svg class="donut-anim" width="96" height="96" viewBox="0 0 100 100" style="flex-shrink:0;"><g transform="rotate(-90 50 50)">${arc(fullFrac,0,"var(--gold)")}${arc(partFrac,fullFrac,"var(--accent)")}${arc(missFrac,fullFrac+partFrac,"var(--line)")}</g><text x="50" y="51" text-anchor="middle" fill="var(--text-strong)" font-family="'Barlow Condensed',sans-serif" font-size="21" font-weight="600">${mPct}%</text><text x="50" y="64" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-weight="700">${mTot}/${mGoal}</text></svg>`;
+        const donutSvg = `<svg class="donut-anim" width="96" height="96" viewBox="0 0 100 100" style="flex-shrink:0;"><g transform="rotate(-90 50 50)">${arc(fullFrac,0,"var(--gold)")}${arc(partFrac,fullFrac,"var(--accent)")}${arc(missFrac,fullFrac+partFrac,"var(--line)")}</g><text id="stDonutPct" x="50" y="51" text-anchor="middle" fill="var(--text-strong)" font-family="'Barlow Condensed',sans-serif" font-size="21" font-weight="600">0%</text><text x="50" y="64" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-weight="700">${mTot}/${mGoal}</text></svg>`;
         html = `<div class="stat-trio">
-            <div class="stat-box"><div class="stat-num">${mTot}</div><div class="stat-lbl">Ovaj mj.</div></div>
-            <div class="stat-box"><div class="stat-num gold">${mFull}</div><div class="stat-lbl">Dana 5/5</div></div>
-            <div class="stat-box"><div class="stat-num">${mPct}%</div><div class="stat-lbl">Prosjek</div></div>
+            <div class="stat-box"><div class="stat-num" id="stMTot">0</div><div class="stat-lbl">Ovaj mj.</div></div>
+            <div class="stat-box"><div class="stat-num gold" id="stMFull">0</div><div class="stat-lbl">Dana 5/5</div></div>
+            <div class="stat-box"><div class="stat-num" id="stMPct">0%</div><div class="stat-lbl">Prosjek</div></div>
           </div>
           <div class="donut-card">
             ${donutSvg}
@@ -6706,11 +6887,29 @@
           </div>`;
       }
 
-      box.className = dirCls || "";
-      box.innerHTML = html;
+      const paint = () => {
+        box.className = "";
+        box.innerHTML = html;
+      };
+      if (dirCls) smoothMorph(box, null, dirCls, paint);
+      else paint();
+
       requestAnimationFrame(() => requestAnimationFrame(() => {
         box.querySelectorAll(".bar-fill[data-h]").forEach(el => el.style.height = `${el.dataset.h}%`);
         box.querySelectorAll(".h-bar-fill[data-w]").forEach(el => el.style.width = `${el.dataset.w}%`);
+        if (statsMode === "month") {
+          const g = todayD * 5;
+          let mt = 0, mf = 0;
+          for (let d = 1; d <= new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate(); d++) {
+            const c = countDayDone(readPrayerDayObj(new Date(n.getFullYear(), n.getMonth(), d)));
+            mt += c; if (c === 5) mf++;
+          }
+          const mp = Math.min(100, Math.round((mt / Math.max(1, g)) * 100));
+          animateNumEl(document.getElementById("stMTot"), 0, mt, v => String(v), 420);
+          animateNumEl(document.getElementById("stMFull"), 0, mf, v => String(v), 420);
+          animateNumEl(document.getElementById("stMPct"), 0, mp, v => `${v}%`, 420);
+          animateNumEl(document.getElementById("stDonutPct"), 0, mp, v => `${v}%`, 420);
+        }
       }));
     }
 
@@ -6723,8 +6922,8 @@
       btn.addEventListener("click", () => {
         const next = btn.dataset.stmode;
         if (next === statsMode) return;
-        const anim = ST_ORDER.indexOf(next) > ST_ORDER.indexOf(statsMode) ? "sheet-body-r" : "sheet-body-l";
-        tapVib(); renderStats(next, anim);
+        const dir = ST_ORDER.indexOf(next) > ST_ORDER.indexOf(statsMode) ? "next" : "prev";
+        tapVib(); renderStats(next, dir);
       });
     });
     (function initStatsSwipe() {
@@ -6772,15 +6971,16 @@
         const isToday = selIdx === dowToday;
 
         if (titleEl) {
+          const dShort = `${String(selDt.getDate()).padStart(2,"0")}.${String(selDt.getMonth()+1).padStart(2,"0")}.`;
           titleEl.innerHTML = isToday
             ? "Današnji Farz namazi"
-            : `${dayNamesFull[selIdx]} (${String(selDt.getDate()).padStart(2,"0")}.${String(selDt.getMonth()+1).padStart(2,"0")}.) <span class="return-pill" id="pTrackBackToday" style="cursor:pointer;margin-left:4px;">&#8634; Danas</span>`;
+            : `${dayNamesFull[selIdx].slice(0,3)}, ${dShort} <span class="return-pill" id="pTrackBackToday" style="cursor:pointer;margin-left:4px;">&#8634; Danas</span>`;
           document.getElementById("pTrackBackToday")?.addEventListener("click", () => {
             const prev = selIdx; selIdx = dowToday; tapVib();
             paintPrayers(selIdx > prev ? "slide-r" : "slide-l");
           });
         }
-        if (subEl) subEl.textContent = isToday ? "Prvi za šta se polaže račun (dodirni P–N za prošle dane)" : "Pregled i naknadno bilježenje za odabrani dan";
+        if (subEl) subEl.textContent = isToday ? "Dodirni P–N ispod za prošle dane" : "Pregled i unos za odabrani dan";
         if (dirCls) animEl(document.getElementById("pTrackList"), dirCls);
 
         let done = 0;
@@ -9708,7 +9908,9 @@
     // Vodič kartice -> Samsung Bottom Sheet (0% laga na 120Hz)
     const guideModal = document.getElementById("guideModal");
     const SHEET_TAB_BUILDERS = {
-      prayer: (v, btn) => buildPrayerSteps(Number(btn.dataset.rk)),
+      prayer: (v, btn) =>
+        `<button type="button" class="gps-btn" id="openCoachFromPrayer" style="margin:0 0 11px;padding:10px;">&#9654; Pokreni animirani vodič za početnike</button>` +
+        buildPrayerSteps(Number(btn.dataset.rk)),
       pillars: v => buildPillarsView(v),
       sahw: v => buildSahwView(v),
       purif: v => buildPurifView(v),
@@ -9800,9 +10002,63 @@
         btn.addEventListener("click", () => {
           if (!SHEET_TAB_BUILDERS[sKey]) return;
           const curIdx = tabBtns.findIndex(b => b.classList.contains("active"));
-          const anim = idx > curIdx ? "sheet-body-r" : (idx < curIdx ? "sheet-body-l" : "");
+          if (idx === curIdx) return;
+          const dir = idx > curIdx ? "next" : "prev";
+
+          clearTimeout(gTxt._gmTimer);
+          if (gTxt._finishGm) gTxt._finishGm();
+
+          const prevH = gTxt.getBoundingClientRect().height;
+          const isFixed = el => el.classList.contains("rk-switch") || el.id === "openCoachFromPrayer";
+          const oldSwitch = gTxt.querySelector(":scope > .rk-switch");
+          const topOff = oldSwitch ? (oldSwitch.offsetTop + oldSwitch.offsetHeight + 12) : 0;
+
+          const ghost = document.createElement("div");
+          ghost.className = `morph-ghost morph-out-${dir}`;
+          [...gTxt.children].forEach(ch => {
+            if (!isFixed(ch)) ghost.appendChild(ch.cloneNode(true));
+          });
+          ghost.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+          ghost.style.top = `${topOff}px`;
+          ghost.style.left = "0";
+          ghost.style.width = "100%";
+
+          gTxt.style.transition = "none";
+          gTxt.style.height = "";
           gTxt.innerHTML = SHEET_TAB_BUILDERS[sKey](btn.dataset.tabv, btn);
-          attachSheetTabs(sKey, anim);
+          attachSheetTabs(sKey);
+          const nextH = gTxt.getBoundingClientRect().height;
+
+          const inWrap = document.createElement("div");
+          [...gTxt.children].forEach(ch => {
+            if (!isFixed(ch)) inWrap.appendChild(ch);
+          });
+          gTxt.appendChild(inWrap);
+          void inWrap.offsetWidth;
+          inWrap.classList.add(`morph-in-${dir}`);
+          gTxt.prepend(ghost);
+
+          gTxt.style.overflow = "hidden";
+          gTxt.style.height = `${prevH}px`;
+          void gTxt.offsetHeight;
+          gTxt.style.transition = "height 0.34s cubic-bezier(0.22, 1, 0.36, 1)";
+          gTxt.style.height = `${nextH}px`;
+
+          const sh = guideModal.querySelector(".sheet");
+          if (sh && sh.scrollTop > 0) sh.scrollTo({ top: 0, behavior: "smooth" });
+
+          gTxt._finishGm = () => {
+            gTxt._finishGm = null;
+            ghost.remove();
+            if (inWrap.parentNode === gTxt) {
+              while (inWrap.firstChild) gTxt.insertBefore(inWrap.firstChild, inWrap);
+              inWrap.remove();
+            }
+            gTxt.style.height = "";
+            gTxt.style.overflow = "";
+            gTxt.style.transition = "";
+          };
+          gTxt._gmTimer = setTimeout(gTxt._finishGm, 360);
         });
       });
       sheetSwipeBind = tabBtns.length > 1 ? { sKey, tabBtns } : null;
@@ -9991,10 +10247,38 @@
         return extra;
       }
 
+      const QUICK_TAGS = ["Sihr", "Dova", "Vitr", "Širk", "Knjige", "Muzika", "Istihara", "Zekat"];
+      const pillsBox = document.createElement("div");
+      pillsBox.className = "k-search-pills";
+      pillsBox.innerHTML = QUICK_TAGS.map(t => `<button type="button" class="k-sp-pill" data-qtag="${t}">${t}</button>`).join("");
+      inp.closest(".k-search-wrap")?.insertAdjacentElement("afterend", pillsBox);
+      pillsBox.querySelectorAll("[data-qtag]").forEach(b => b.addEventListener("mousedown", e => e.preventDefault()));
+      pillsBox.querySelectorAll("[data-qtag]").forEach(b => b.addEventListener("click", () => {
+        tapVib();
+        inp.value = b.dataset.qtag;
+        runSearch();
+      }));
+
+      const hiText = (str, rawQ) => {
+        const safe = escapeHtml(str);
+        const qClean = rawQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return qClean ? safe.replace(new RegExp(`(${qClean})`, "gi"), `<span class="k-hi">$1</span>`) : safe;
+      };
+
+      function syncSearchPills() {
+        const focused = document.activeElement === inp;
+        const empty = inp.value.trim().length < 2;
+        pillsBox.classList.toggle("open", focused && empty);
+      }
+      inp.addEventListener("focus", syncSearchPills);
+      inp.addEventListener("blur", () => setTimeout(syncSearchPills, 120));
+
       function runSearch() {
-        const q = norm(inp.value.trim());
+        const rawTrim = inp.value.trim();
+        const q = norm(rawTrim);
         clr.classList.toggle("show", q.length > 0);
         const active = q.length >= 2;
+        syncSearchPills();
         resBox.classList.toggle("hidden", !active);
         tabsBar.classList.toggle("hidden", active);
         if (progStrip) progStrip.classList.toggle("hidden", active);
@@ -10006,15 +10290,15 @@
 
         const hits = [...getDynamicHits(q), ...INDEX.filter(it => it.hay.includes(q))].slice(0, 16);
         if (!hits.length) {
-          resBox.innerHTML = `<div class="k-empty-res">Nema pronađenih tema za „${escapeHtml(inp.value.trim())}“.</div>`;
+          resBox.innerHTML = `<div class="k-empty-res soft-pop">Nema pronađenih tema za „${escapeHtml(rawTrim)}“.</div>`;
           return;
         }
-        resBox.innerHTML = `<div class="acc-list">` + hits.map(h => `
-          <div class="glass k-shortcut" data-skind="${h.kind}" data-skey="${escapeHtml(h.key)}">
+        resBox.innerHTML = `<div class="acc-list">` + hits.map((h, i) => `
+          <div class="glass k-shortcut k-res-row" style="--i:${i};" data-skind="${h.kind}" data-skey="${escapeHtml(h.key)}">
             <div class="acc-top">
               <div class="acc-left">
                 <span class="card-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-                <div><div class="acc-title">${escapeHtml(h.title)}</div><div class="acc-sub">${escapeHtml(h.sub)}</div></div>
+                <div><div class="acc-title">${hiText(h.title, rawTrim)}</div><div class="acc-sub">${escapeHtml(h.sub)}</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -10724,30 +11008,34 @@
       const chips = (p.links || []).filter(k => CIRCLE_PEOPLE[k]).map(k =>
         `<button type="button" class="cn-chip" data-cjump="${k}">${escapeHtml(CIRCLE_PEOPLE[k].short)}</button>`
       ).join("");
-      dEl.className = dirCls || "";
-      dEl.innerHTML = `
-        <div class="s-step" style="margin-bottom:0;">
-          <div class="s-step-head">
-            <div class="s-step-title">${escapeHtml(p.name)}</div>
-            <span class="s-tag ${p.cat==="fam"||p.cat==="core"?"t-wajib":p.cat==="halifa"?"t-cond":"t-sunnah"}">${escapeHtml(p.tag)}</span>
-          </div>
-          <div class="cn-rel">&#128279; ${escapeHtml(p.rel)}</div>
-          <div class="s-step-body">${p.bio}<br><em style="color:var(--text);">${escapeHtml(p.virtue)}</em><span class="s-src">${escapeHtml(p.src)}</span></div>
-          ${chips ? `<div class="cn-links">${chips}</div>` : ""}
-        </div>`;
+      const paintDetail = () => {
+        dEl.className = "";
+        dEl.innerHTML = `
+          <div class="s-step" style="margin-bottom:0;">
+            <div class="s-step-head">
+              <div class="s-step-title">${escapeHtml(p.name)}</div>
+              <span class="s-tag ${p.cat==="fam"||p.cat==="core"?"t-wajib":p.cat==="halifa"?"t-cond":"t-sunnah"}">${escapeHtml(p.tag)}</span>
+            </div>
+            <div class="cn-rel">&#128279; ${escapeHtml(p.rel)}</div>
+            <div class="s-step-body">${p.bio}<br><em style="color:var(--text);">${escapeHtml(p.virtue)}</em><span class="s-src">${escapeHtml(p.src)}</span></div>
+            ${chips ? `<div class="cn-links">${chips}</div>` : ""}
+          </div>`;
 
-      dEl.querySelectorAll("[data-cjump]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const target = btn.dataset.cjump;
-          if (!CIRCLE_LAYOUTS[circleState.filter].nodes[target]) {
-            circleState.filter = CIRCLE_LAYOUTS.all.nodes[target] ? "all" : (CIRCLE_PEOPLE[target]?.cat || "all");
-            document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b.dataset.cflt === circleState.filter));
-          }
-          circleState.selected = target;
-          tapVib();
-          renderCircleMap("sheet-body-r");
+        dEl.querySelectorAll("[data-cjump]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.cjump;
+            if (!CIRCLE_LAYOUTS[circleState.filter].nodes[target]) {
+              circleState.filter = CIRCLE_LAYOUTS.all.nodes[target] ? "all" : (CIRCLE_PEOPLE[target]?.cat || "all");
+              document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b.dataset.cflt === circleState.filter));
+            }
+            circleState.selected = target;
+            tapVib();
+            renderCircleMap("next");
+          });
         });
-      });
+      };
+      if (dirCls) smoothMorph(dEl, null, dirCls === "sheet-body-r" ? "next" : dirCls === "sheet-body-l" ? "prev" : dirCls, paintDetail);
+      else paintDetail();
     }
 
     function renderCircleMap(dirCls) {
@@ -10794,29 +11082,89 @@
         }
         return `<path class="cn-edge ${cls} ${isLit ? "lit" : "dim"}" d="M ${p1[0]} ${p1[1]} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p2[0]} ${p2[1]}"/>`;
       }).join("");
-      svg.innerHTML = `<defs><mask id="coreHaloMask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="296"><rect x="0" y="0" width="320" height="296" fill="#fff"/><circle cx="160" cy="148" r="34" fill="#000"/></mask></defs><circle cx="160" cy="148" r="33.5" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1"/><g mask="url(#coreHaloMask)">${pathsHtml}</g>`;
+      const isFilterMorph = svg.dataset.flt && svg.dataset.flt !== circleState.filter;
+      svg.dataset.flt = circleState.filter;
+      svg.innerHTML = `<defs><mask id="coreHaloMask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="296"><rect x="0" y="0" width="320" height="296" fill="#fff"/><circle cx="160" cy="148" r="34" fill="#000"/></mask></defs><circle cx="160" cy="148" r="33.5" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1"/><g mask="url(#coreHaloMask)" style="${isFilterMorph?"opacity:0;":""}">${pathsHtml}</g>`;
+      if (isFilterMorph) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const g = svg.querySelector("g[mask]");
+          if (g) g.style.opacity = "1";
+        }));
+      }
 
       const box = document.getElementById("circleNodes");
-      box.innerHTML = Object.entries(lay.nodes).map(([id, [x, y]]) => {
-        const p = CIRCLE_PEOPLE[id];
-        const left = ((x / 320) * 100).toFixed(2);
-        const top = ((y / 296) * 100).toFixed(2);
-        const stateCls = id === sel ? "selected" : (connected.has(id) ? "linked" : "dim");
-        return `<button type="button" class="cn-node ${id==="prophet"?"core":"cat-"+p.cat} ${stateCls}" style="left:${left}%;top:${top}%;" data-cid="${id}">${escapeHtml(p.short)}</button>`;
-      }).join("");
+      const animateOrbit = box.children.length > 0;
+      const existing = {};
+      [...box.querySelectorAll("[data-cid]")].forEach(b => { existing[b.dataset.cid] = b; });
 
-      box.querySelectorAll("[data-cid]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          circleState.selected = btn.dataset.cid;
+      // Čvorovi koji ne pripadaju novom filteru vraćaju se ka centru i nestaju
+      Object.entries(existing).forEach(([id, btn]) => {
+        if (!lay.nodes[id]) {
+          btn.style.left = "50%";
+          btn.style.top = "50%";
+          btn.style.opacity = "0";
+          btn.style.transform = "translate(-50%, -50%) scale(0.45)";
+          btn.style.pointerEvents = "none";
+          clearTimeout(btn._rmTimer);
+          btn._rmTimer = setTimeout(() => btn.remove(), 340);
+        }
+      });
+
+      Object.entries(lay.nodes).forEach(([id, [x, y]]) => {
+        const p = CIRCLE_PEOPLE[id];
+        const left = `${((x / 320) * 100).toFixed(2)}%`;
+        const top = `${((y / 296) * 100).toFixed(2)}%`;
+        const stateCls = id === sel ? "selected" : (connected.has(id) ? "linked" : "dim");
+        const cls = `cn-node ${id === "prophet" ? "core" : "cat-" + p.cat} ${stateCls}`;
+
+        let btn = existing[id];
+        if (btn) {
+          clearTimeout(btn._rmTimer);
+          btn.className = cls;
+          btn.style.opacity = "";
+          btn.style.transform = "";
+          btn.style.pointerEvents = "";
+          btn.style.left = left;
+          btn.style.top = top;
+        } else {
+          btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = cls;
+          btn.dataset.cid = id;
+          btn.textContent = p.short;
+          if (animateOrbit && id !== "prophet") {
+            btn.style.left = "50%";
+            btn.style.top = "50%";
+            btn.style.opacity = "0";
+            btn.style.transform = "translate(-50%, -50%) scale(0.45)";
+            box.appendChild(btn);
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              btn.style.left = left;
+              btn.style.top = top;
+              btn.style.opacity = "";
+              btn.style.transform = "";
+            }));
+          } else {
+            btn.style.left = left;
+            btn.style.top = top;
+            box.appendChild(btn);
+          }
+        }
+        btn.onclick = () => {
+          circleState.selected = id;
           tapVib();
-          renderCircleMap("sheet-body-r");
-        });
+          renderCircleMap("next");
+        };
       });
 
       renderCircleDetail(sel, dirCls);
     }
 
     document.getElementById("openCircleBanner")?.addEventListener("click", () => {
+      const box = document.getElementById("circleNodes");
+      if (box) box.innerHTML = "";
+      const svg = document.getElementById("circleLines");
+      if (svg) delete svg.dataset.flt;
       circleState = { filter: "all", selected: "prophet" };
       document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b.dataset.cflt === "all"));
       renderCircleMap();
@@ -11228,15 +11576,11 @@
     const morphDay = dir => {
       smoothMorph(document.querySelector(".prayer-card"), document.getElementById("prayerList"), dir, () => renderDaily());
       animEl(document.getElementById("dateNavLeft"), `title-slide-${dir}`);
-      animEl(document.getElementById("midNight"), "soft-pop");
-      animEl(document.getElementById("lastThird"), "soft-pop");
-      animEl(document.getElementById("dayNightDur"), "soft-pop");
     };
     const morphMonth = dir => {
       smoothMorph(document.querySelector(".month-card"), document.querySelector(".month-table-wrap"), dir, () => renderMonthly());
       animEl(document.getElementById("monthTitle"), `title-slide-${dir}`);
-      animEl(document.getElementById("mWhiteVal"), "soft-pop");
-      animEl(document.getElementById("mShiftSummary"), "soft-pop");
+      animEl(document.getElementById("mWhiteVal"), `title-slide-${dir}`);
     };
 
     document.getElementById("prevDay").addEventListener("click", () => { tapVib(); dayOffset--; morphDay("prev"); });

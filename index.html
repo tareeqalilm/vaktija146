@@ -10,7 +10,7 @@
   <title>Vaktija 14.6°</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Barlow+Condensed:wght@500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="vaktija-icon.png?v=2" />
   <style>
@@ -202,7 +202,21 @@
       flex-shrink: 0;
       transition: transform 0.14s var(--ease);
     }
+    .icon-btn.has-badge::after {
+      content: ""; position: absolute; top: 5px; right: 5px;
+      width: 7.5px; height: 7.5px; border-radius: 50%;
+      background: var(--warn); border: 1.5px solid var(--bg-base);
+      box-shadow: 0 0 8px rgba(251, 146, 60, 0.75);
+    }
+    .icon-btn.has-badge.is-soft::after { background: var(--gold); box-shadow: 0 0 7px rgba(251, 191, 36, 0.65); }
     .icon-btn:active { transform: scale(0.92); }
+    .bk-highlight { animation: bkFlash 4s var(--ease) forwards; }
+    @keyframes bkFlash {
+      0% { box-shadow: 0 0 0 0 rgba(251, 146, 60, 0); }
+      12% { box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.36), 0 0 20px rgba(251, 146, 60, 0.30); border-color: var(--warn); }
+      82% { box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.22), 0 0 14px rgba(251, 146, 60, 0.16); border-color: var(--warn); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 146, 60, 0); }
+    }
 
     /* Lebdeći donji bar (Liquid Glass Pill Dock — samo ikone, 120Hz) */
     .dock {
@@ -348,12 +362,28 @@
     }
     .hero-src-left span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hero-src-dot {
+      position: relative;
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      background: var(--accent-light);
       flex-shrink: 0;
+    }
+    .hero-src-dot::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 1.5px solid var(--accent-light);
+      will-change: transform, opacity;
+      animation: livePulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes livePulse {
+      0% { transform: scale(1); opacity: 0.78; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .clock.is-morph { animation: clockMorph 0.30s var(--ease); }
+    @keyframes clockMorph {
+      0% { transform: scale(0.94); opacity: 0.72; }
+      55% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
     .hero-head-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .hero-src-act {
@@ -640,6 +670,7 @@
       transition: transform 0.12s, background 0.15s, color 0.15s;
     }
     .nav-arrow:active { transform: scale(0.86); background: var(--accent-soft); color: var(--accent-light); }
+    .nav-arrow:disabled { opacity: 0.28; pointer-events: none; }
     .nav-sep { width: 1px; height: 14px; background: var(--border); }
 
     /* Jedinstvena kartica za sve namaze */
@@ -674,8 +705,13 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-light);
       box-shadow: 0 0 0 3px var(--accent-soft);
+      animation: ongoingBeat 2.2s ease-in-out infinite;
+    }
+    @keyframes ongoingBeat {
+      0%, 100% { box-shadow: 0 0 0 2px var(--accent-soft); }
+      50% { box-shadow: 0 0 0 6px hsla(var(--h), 80%, 58%, 0.04); }
     }
     .row.ongoing.warn::before {
       background: var(--warn);
@@ -1098,28 +1134,22 @@
     .guide-sheet-text strong { color: var(--accent-light); }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(82px + env(safe-area-inset-bottom));
-      transform: translate(-50%, 16px);
-      background: var(--glass-solid);
-      color: var(--accent-light);
-      border: 1px solid var(--accent-border);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 200;
-      white-space: nowrap;
+      position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px); background: var(--glass-solid); color: var(--accent-light);
+      border: 1px solid var(--accent-border); padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0; pointer-events: none; z-index: 200; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 10px;
       transition: opacity 0.2s ease, transform 0.24s var(--ease);
     }
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.show.has-undo { pointer-events: auto; padding-right: 7px; }
+    .toast-undo {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--accent-border);
+      background: var(--accent-soft); color: var(--text-strong);
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
+    .toast-undo:active { transform: scale(0.92); }
 	
 	/* Sub-tabovi unutar Vodica (Rekati / Namaz / Post) */
     .sub-tabs {
@@ -1357,7 +1387,198 @@
     .heat-cell.lv3 { background: hsla(var(--h), 75%, 54%, 0.48); color: var(--text-strong); }
     .heat-cell.lv4 { background: hsla(var(--h), 78%, 54%, 0.68); color: var(--text-strong); }
     .heat-cell.lv5 { background: rgba(251, 191, 36, 0.28); border-color: rgba(251, 191, 36, 0.55); color: var(--gold); }
+    .heat-cell { position: relative; cursor: pointer; transition: transform 0.14s var(--ease), background 0.22s ease; }
+    .heat-cell:active { transform: scale(0.86); }
+    .heat-cell.sel { z-index: 2; box-shadow: 0 0 0 1.6px var(--text-strong), 0 0 8px var(--accent-soft); transform: scale(1.1); }
+    .heat-grid.yearly { grid-template-columns: repeat(auto-fill, minmax(12.5px, 1fr)); gap: 4px; }
+    .heat-grid.yearly .heat-cell { border-radius: 3px; font-size: 0; }
+    .heat-grid.yearly .heat-cell.sel { transform: scale(1.38); box-shadow: 0 0 0 1.4px var(--text-strong); }
+    .heat-tip { text-align: center; font-size: 11.5px; font-weight: 600; color: var(--accent-light); margin-top: 9px; min-height: 16px; }
+    .heat-leg {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line);
+      font-size: 10px; font-weight: 600; color: var(--muted);
+    }
+    .heat-leg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; background: rgba(255,255,255,0.06); }
+    html.ui-light .heat-leg i { background: rgba(0,0,0,0.07); }
+    .heat-leg i.lv1 { background: hsla(var(--h), 70%, 54%, 0.18); }
+    .heat-leg i.lv3 { background: hsla(var(--h), 75%, 54%, 0.48); }
+    .heat-leg i.lv5 { background: rgba(251, 191, 36, 0.48); }
     .stats-note { text-align: center; font-size: 10.5px; color: var(--muted); margin-top: 9px; line-height: 1.4; }
+
+    /* Outfit akcent na naslovima i brojkama + Praksa Prsten + Story Sažetak */
+    .sec-head > span:first-child, .vird-title, .stat-num, .m-main, .rc-tile-v, .fr-num, .acc-title, .usul-lbl, .cb-title {
+      font-family: "Outfit", system-ui, sans-serif;
+    }
+    #psubGrafik .bs-val { font-family: "Outfit", system-ui, sans-serif; font-size: 21px; letter-spacing: -0.3px; }
+    #psubGrafik .bento-stats { margin-bottom: 10px; }
+    #psubGrafik .bar-chart, #psubGrafik .h-bar-list { margin-bottom: 10px; }
+    #pHeatCard { position: relative; will-change: height; }
+
+    /* Univerzalna Pretraga Modal + Muhaseba Uvidi */
+    #searchModal .sheet { display: flex; flex-direction: column; height: 80vh; max-height: 80vh; overflow: hidden; }
+    .gs-wrap { position: relative; margin-bottom: 10px; flex-shrink: 0; }
+    .gs-ico {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); display: flex; pointer-events: none; transition: color 0.22s, transform 0.24s var(--ease);
+    }
+    .gs-wrap:focus-within .gs-ico { color: var(--accent-light); transform: translateY(-50%) scale(1.12); }
+    .gs-in {
+      width: 100%; background: var(--surface-sub); color: var(--text); border: 1px solid var(--border);
+      border-radius: 15px; padding: 10px 36px; font-size: 13.5px; font-weight: 500; outline: none;
+      transition: border-color 0.22s, box-shadow 0.25s var(--ease);
+    }
+    .gs-in:focus { border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .gs-in::placeholder { color: var(--muted); }
+    .gs-clr {
+      position: absolute; right: 9px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px;
+      border-radius: 50%; border: none; background: var(--glass); color: var(--muted); font-size: 14px;
+      cursor: pointer; display: none; align-items: center; justify-content: center;
+    }
+    .gs-clr.show { display: inline-flex; }
+    .gs-pills {
+      display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0;
+      max-height: 0; opacity: 0; margin-bottom: 0; transform: translateY(-4px); pointer-events: none;
+      transition: max-height 0.28s var(--ease), opacity 0.2s ease, margin-bottom 0.28s var(--ease), transform 0.26s var(--ease);
+    }
+    .gs-pills::-webkit-scrollbar { display: none; }
+    .gs-pills.open { max-height: 38px; opacity: 1; margin-bottom: 9px; transform: translateY(0); pointer-events: auto; }
+    .gs-pill {
+      flex-shrink: 0; padding: 5px 11px; border-radius: 999px; background: var(--surface-sub);
+      border: 1px solid var(--border); color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .gs-pill:active { transform: scale(0.92); background: var(--accent-soft); color: var(--accent-light); border-color: var(--accent-border); }
+    #gsCats { flex-shrink: 0; margin-bottom: 9px; }
+    #gsResults {
+      flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain;
+      display: flex; flex-direction: column; gap: 3px;
+      border-radius: 20px; padding: 5px;
+    }
+    .gs-row { animation: gsIn 0.26s var(--ease) both; animation-delay: calc(var(--i, 0) * 24ms); cursor: pointer; transition: background 0.14s, transform 0.12s var(--ease); }
+    .gs-row:active { background: var(--surface-sub); transform: scale(0.986); }
+    @keyframes gsIn { from { opacity: 0; transform: translateY(7px) scale(0.985); } to { opacity: 1; transform: none; } }
+    .gs-hi { background: var(--accent-soft); color: var(--accent-light); padding: 0 3px; border-radius: 5px; }
+
+    .ins-card { border-radius: 20px; padding: 4px 12px; margin-top: 10px; }
+    .ins-row { display: flex; gap: 10px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+    .ins-row:last-child { border-bottom: none; }
+    .ins-ico {
+      width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft);
+      border: 1px solid var(--accent-border); color: var(--accent-light);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ins-ico.warn { background: rgba(251, 146, 60, 0.14); border-color: rgba(251, 146, 60, 0.36); color: var(--warn); }
+    .ins-ttl { font-family: "Outfit", sans-serif; font-size: 13px; font-weight: 700; color: var(--text-strong); }
+    .ins-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+    .sub-tabs[data-active="pgrafik"] .sub-pill { left: 33.333%; right: 33.333%; }
+    .sub-tabs[data-active="pheatmap"] .sub-pill { left: 66.666%; right: 0%; }
+    .icon-btn { position: relative; }
+
+    .focus-ring-card {
+      position: relative; overflow: hidden; margin-bottom: 10px; border-radius: 24px; padding: 14px 15px;
+      display: flex; align-items: center; gap: 15px; cursor: pointer;
+      background: radial-gradient(ellipse 68% 95% at 94% 12%, rgba(251, 191, 36, 0.08), transparent 62%),
+                  radial-gradient(circle 120px at 8% 88%, hsla(var(--h), 78%, 56%, 0.12), transparent 68%), var(--glass);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.14s var(--ease);
+    }
+    .focus-ring-card:active { transform: scale(0.985); }
+    .focus-ring-card.hit {
+      background: radial-gradient(circle 125px at 10% 50%, rgba(251, 191, 36, 0.12), transparent 68%),
+                  radial-gradient(ellipse 70% 95% at 92% 88%, hsla(var(--h), 75%, 56%, 0.09), transparent 64%), var(--glass);
+    }
+    .fr-ring { position: relative; width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .focus-ring-card.hit .fr-ring::before, .focus-ring-card.hit .fr-ring::after {
+      content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1.3px solid var(--gold); opacity: 0; pointer-events: none;
+      will-change: transform, opacity; animation: frRipple 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .focus-ring-card.hit .fr-ring::after { animation-delay: 1.4s; }
+    @keyframes frRipple { 0% { transform: scale(0.98); opacity: 0.48; } 100% { transform: scale(1.42); opacity: 0; } }
+    .fr-ring svg { position: relative; z-index: 1; transform: rotate(-90deg); overflow: visible; }
+    .fr-bg { fill: none; stroke: var(--line); stroke-width: 3.4; }
+    .fr-live { fill: none; stroke: var(--accent); stroke-opacity: 0.32; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset 0.55s var(--ease), opacity 0.2s; }
+    .fr-fill { fill: none; stroke: var(--accent-light); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; filter: drop-shadow(0 0 4px var(--accent-soft)); transition: stroke-dashoffset 0.65s var(--ease), stroke 0.3s, opacity 0.2s; }
+    .focus-ring-card.hit .fr-fill { stroke: var(--gold); filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.35)); }
+    .fr-tip-g { transform-box: view-box; transform-origin: 30px 30px; opacity: 0; transition: transform 0.65s var(--ease), opacity 0.25s; }
+    .fr-tip-g.show { opacity: 1; }
+    .fr-tip-dot { fill: #ffffff; filter: drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.8)); }
+    .fr-pct { position: absolute; z-index: 2; font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 16.5px; font-weight: 600; color: var(--text-strong); line-height: 1; }
+    .fr-info { flex: 1; min-width: 0; }
+    .fr-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+    .fr-metric { display: flex; flex-direction: column; min-width: 0; }
+    .fr-metric.right { position: relative; align-items: flex-start; padding-left: 14px; }
+    .fr-metric.right::before { content: ""; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px; background: linear-gradient(180deg, transparent, var(--border-top), transparent); opacity: 0.65; }
+    .fr-num { font-size: 19px; font-weight: 700; color: var(--accent-light); line-height: 1.1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .fr-num.gold { color: var(--gold); }
+    .fr-foot { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 10.5px; color: var(--muted); }
+    .fr-foot > span { padding: 2px 8px; border-radius: 999px; background: var(--surface-sub); border: 1px solid var(--line); white-space: nowrap; }
+    .fr-foot strong { color: var(--text-strong); font-weight: 600; }
+    .fr-foot strong.gold { color: var(--gold); }
+
+    .p-stat-anim { animation: pStatIn 0.34s var(--ease) both; }
+    .p-stat-anim.d1 { animation-delay: 0.04s; }
+    .p-stat-anim.d2 { animation-delay: 0.09s; }
+    .p-stat-anim.d3 { animation-delay: 0.14s; }
+    @keyframes pStatIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+    .recap-entry {
+      position: relative; width: 100%; overflow: hidden; margin-top: 10px; padding: 11px 13px;
+      border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; text-align: left; color: var(--text);
+      background: linear-gradient(135deg, hsla(var(--h), 72%, 52%, 0.14) 0%, var(--glass) 62%, rgba(251, 191, 36, 0.06) 100%);
+      border: 1px solid var(--border); border-top-color: var(--accent-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255,255,255,0.10);
+      transition: transform 0.14s var(--ease);
+    }
+    .recap-entry:active { transform: scale(0.982); }
+    .re-ico { width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-light); display: inline-flex; align-items: center; justify-content: center; }
+    .re-ico svg { animation: reSpinSlow 24s linear infinite; }
+    @keyframes reSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    #recapModal .sheet { padding: 10px 12px 14px; max-height: 92vh; overflow: hidden; }
+    .rc-stage {
+      position: relative; height: min(560px, 74vh); border-radius: 24px; overflow: hidden;
+      background: linear-gradient(165deg, hsla(var(--h), 44%, 10%, 0.98), #050a08 76%);
+      border: 1px solid var(--border); border-top-color: var(--border-top);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px 15px; user-select: none;
+    }
+    html.ui-light .rc-stage { background: linear-gradient(160deg, hsla(var(--h), 45%, 94%, 0.98), #eef6f3 72%); }
+    .rc-orb { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform, opacity; }
+    .rc-orb.a { width: 230px; height: 230px; top: -60px; left: -50px; background: radial-gradient(circle, hsla(var(--h), 86%, 56%, 0.30), transparent 70%); animation: rcDriftA 9s ease-in-out infinite alternate; }
+    .rc-orb.b { width: 210px; height: 210px; bottom: -55px; right: -45px; background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 70%); animation: rcDriftB 11s ease-in-out infinite alternate; }
+    @keyframes rcDriftA { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, 38px) scale(1.16); } }
+    @keyframes rcDriftB { 0% { transform: translate(0, 0) scale(1.06); } 100% { transform: translate(-48px, -34px) scale(0.92); } }
+    .rc-top { position: relative; z-index: 3; }
+    .rc-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 10px; }
+    .rc-bar { height: 3px; border-radius: 99px; background: rgba(255,255,255,0.16); overflow: hidden; }
+    html.ui-light .rc-bar { background: rgba(0,0,0,0.12); }
+    .rc-bar i { display: block; height: 100%; width: 0%; border-radius: 99px; background: var(--accent-light); }
+    .rc-bar.done i { width: 100%; }
+    .rc-bar.cur i { animation: rcBarFill 5.5s linear forwards; }
+    .rc-stage.is-paused .rc-bar.cur i { animation-play-state: paused; }
+    @keyframes rcBarFill { from { width: 0%; } to { width: 100%; } }
+    .rc-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+    .rc-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: var(--accent-light); }
+    .rc-mini-btn { width: 28px; height: 28px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.22); color: var(--text); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    html.ui-light .rc-mini-btn { background: rgba(255,255,255,0.75); }
+    .rc-body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 4px; }
+    .rc-slide-in { animation: rcSlideUp 0.42s var(--ease) both; width: 100%; }
+    @keyframes rcSlideUp { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
+    .rc-ring-wrap { position: relative; width: 152px; height: 152px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .rc-pulse-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--accent-border); opacity: 0; transform: scale(0.72); animation: rcRingPulse 3s ease-out infinite both; }
+    .rc-pulse-ring.r2 { animation-delay: 1.5s; border-color: rgba(251, 191, 36, 0.42); }
+    @keyframes rcRingPulse { 0% { transform: scale(0.72); opacity: 0; } 22% { opacity: 0.78; } 100% { transform: scale(1.22); opacity: 0; } }
+    .rc-big { font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 62px; font-weight: 600; line-height: 0.95; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+    .rc-big-sub { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-top: 5px; }
+    .rc-title { font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 700; color: var(--text-strong); margin-bottom: 5px; }
+    .rc-desc { font-size: 12.5px; line-height: 1.48; color: var(--muted); max-width: 290px; margin: 0 auto; }
+    .rc-grid2 { width: 100%; max-width: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px auto 0; }
+    .rc-tile { padding: 12px 10px; border-radius: 18px; background: var(--surface-sub); border: 1px solid var(--border); text-align: center; }
+    .rc-tile-v { font-size: 21px; font-weight: 700; color: var(--accent-light); line-height: 1.12; }
+    .rc-tile-l { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-top: 3px; }
+    .rc-foot { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .rc-nav-btn { padding: 9px 6px; border-radius: 13px; border: 1px solid var(--border); background: rgba(0,0,0,0.22); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
+    html.ui-light .rc-nav-btn { background: rgba(255,255,255,0.75); }
+    .rc-nav-btn.primary { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-light); }
 
     .kaza-strip {
       display: flex;
@@ -3472,13 +3693,13 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </span>
       </div>
-      <button type="button" id="openQiblaBtn" class="glass icon-btn" title="Kibla" aria-label="Kibla">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" id="openQiblaBtn" class="glass icon-btn" title="Kibla" aria-label="Kibla" style="width:35px;height:35px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
         </svg>
       </button>
-      <button type="button" id="openTasbihBtn" class="glass icon-btn" title="Tesbih / Zikr" aria-label="Tesbih">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" id="openTasbihBtn" class="glass icon-btn" title="Tesbih / Zikr" aria-label="Tesbih" style="width:35px;height:35px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="10" r="6" />
           <circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/>
           <circle cx="6.8" cy="13" r="1.4" fill="currentColor" stroke="none"/>
@@ -3486,13 +3707,16 @@
           <path d="M12 16v4.5"/>
         </svg>
       </button>
-      <button type="button" id="openHadithBtn" class="glass icon-btn" title="Hadisi i pouke" aria-label="Hadisi i pouke">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" id="openGlobalSearchBtn" class="glass icon-btn" title="Brza pretraga" aria-label="Pretraga" style="width:35px;height:35px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button type="button" id="openHadithBtn" class="glass icon-btn" title="Hadisi i pouke" aria-label="Hadisi i pouke" style="width:35px;height:35px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
           <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
         </svg>
       </button>
-      <button type="button" id="openSettingsBtn" class="glass icon-btn" title="Postavke" aria-label="Postavke">
+      <button type="button" id="openSettingsBtn" class="glass icon-btn" title="Postavke" aria-label="Postavke" style="width:35px;height:35px;">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
@@ -3797,26 +4021,15 @@
 
       <!-- SUB-TAB 2: NAMAZ I ABDEST (PO SUNNETU I SELEFU) -->
       <div id="gsubNamaz" class="gsub hidden">
-        <div class="glass coach-banner" id="openCoachBanner">
-          <div class="cb-left">
-            <span class="cb-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-            <div>
-              <div class="cb-title">Nauči klanjati (Animirani vodič)</div>
-              <div class="cb-sub">Korak po korak • Pokreti, učenje i fokus srca po Selefu</div>
-            </div>
+        <div class="usul-strip" style="margin-bottom:12px;">
+          <div class="glass usul-pill" id="openCoachBanner" style="--bh:42;border-color:rgba(251,191,36,0.34);">
+            <span class="card-ico" style="color:var(--gold);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Animirani učitelj</div><div class="usul-sub">Korak po korak &#8250;</div></div>
           </div>
-          <span class="cb-pill">Start &#8250;</span>
-        </div>
-
-        <div class="glass coach-banner acc-card" data-salah="video_guides" style="margin-top:-4px;background:radial-gradient(ellipse 90% 100% at 92% 15%, var(--accent-soft), transparent 62%), var(--glass);border-color:var(--accent-border);">
-          <div class="cb-left">
-            <span class="cb-ico" style="background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-light);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor"/></svg></span>
-            <div>
-              <div class="cb-title">Video vodiči (Klanjanje &amp; Teorija)</div>
-              <div class="cb-sub">Praktični primjeri po namazu i predavanja</div>
-            </div>
+          <div class="glass usul-pill acc-card" data-salah="video_guides">
+            <span class="card-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10 9 16 12 10 15 10 9"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Video vodiči</div><div class="usul-sub">Klanjanje &amp; Teorija</div></div>
           </div>
-          <span class="cb-pill" style="background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-light);">Video &#8250;</span>
         </div>
 
         <div class="sec-head" style="margin-top:4px;"><span>Temelji namaza</span><span class="sec-meta">Sifetus-salah</span></div>
@@ -3839,7 +4052,7 @@
           </div>
         </div>
 
-        <div class="sec-head"><span>Propisi i ispravke</span><span class="sec-meta">8 tema</span></div>
+        <div class="sec-head"><span>Čistoća i uslovi</span><span class="sec-meta">Prije namaza</span></div>
         <div class="acc-list">
           <div class="glass acc-card salah-card" data-salah="conditions">
             <div class="acc-top">
@@ -3871,6 +4084,29 @@
             </div>
           </div>
 
+          <div class="glass acc-card salah-card" data-salah="women_purif">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+                <div><div class="acc-title">Ženska čistoća (Hajz, Nifas, Istihada)</div><div class="acc-sub">Namaz, post, Kur'an, gusul i razlika od istihade</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span>U toku i poslije namaza</span><span class="sec-meta">4 teme</span></div>
+        <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="adhan_mosque">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11c0-4 3.5-7 8-9 4.5 2 8 5 8 9v9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg></span>
+                <div><div class="acc-title">Ezan i adabi džamije</div><div class="acc-sub">Odgovor mujezinu, dova za Vesilu i ulazak/izlazak</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
           <div class="glass acc-card salah-card" data-salah="masbuq">
             <div class="acc-top">
               <div class="acc-left">
@@ -3896,26 +4132,6 @@
               <div class="acc-left">
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
                 <div><div class="acc-title">Propušteni namazi (Kaza)</div><div class="acc-sub">Prespavan namaz vs namjerno ostavljeni u prošlosti</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="women_purif">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
-                <div><div class="acc-title">Ženska čistoća (Hajz, Nifas, Istihada)</div><div class="acc-sub">Namaz, post, Kur'an, gusul i razlika od istihade</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
-            </div>
-          </div>
-
-          <div class="glass acc-card salah-card" data-salah="adhan_mosque">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11c0-4 3.5-7 8-9 4.5 2 8 5 8 9v9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg></span>
-                <div><div class="acc-title">Ezan i adabi džamije</div><div class="acc-sub">Odgovor mujezinu, dova za Vesilu i ulazak/izlazak</div></div>
               </div>
               <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
@@ -4107,18 +4323,25 @@
             <div class="usul-txt"><div class="usul-lbl">Olakšice, fidja i kefaret</div><div class="usul-sub">Putnik, bolest, trudnica, hajz i teški prijestup</div></div>
           </div>
         </div>
+
+        <div class="sec-head"><span>Ostali stubovi islama</span><span class="sec-meta">Zekat &amp; Hadž</span></div>
+        <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="zakat_hajj">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/></svg></span>
+                <div><div class="acc-title">Zekat i Hadž (osnovni propisi)</div><div class="acc-sub">Nisab, 2.5% kalkulator, 8 kategorija • Ruknovi hadža i umre</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- 4. ZNANJE (PRAKTIČNA AKIDA, AHLAK I KUR'ANSKA PRAKSA) -->
     <!-- 4. ZNANJE (TEVHID, MENHEDŽ I AHLAK) -->
     <div id="knowledgeView" class="view hidden">
-      <div class="k-search-wrap">
-        <span class="k-search-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input type="search" class="k-search-in" id="kSearchInput" placeholder="Pretraži teme (sihr, dova, vitr, knjige...)" autocomplete="off" />
-        <button type="button" class="k-search-clr" id="kSearchClr" aria-label="Očisti">&times;</button>
-      </div>
-      <div class="k-search-res hidden" id="kSearchRes"></div>
 
       <div class="glass k-prog-strip" id="kProgStrip">
         <span class="k-prog-lbl">Put znanja</span>
@@ -4256,6 +4479,17 @@
             </div>
           </div>
         </div>
+
+        <div class="glass coach-banner" id="openQuizBanner" style="margin-top:14px;margin-bottom:4px;">
+          <div class="cb-left">
+            <span class="cb-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+            <div>
+              <div class="cb-title">Kviz znanja (Akida &amp; Sunnet)</div>
+              <div class="cb-sub" id="quizBannerSub">Provjeri znanje kroz 5 pitanja s dokazima</div>
+            </div>
+          </div>
+          <span class="cb-pill">Igraj &#8250;</span>
+        </div>
       </div>
 
       <!-- SUB-TAB 2: MENHEDŽ, SIRA & FIKH -->
@@ -4268,7 +4502,7 @@
           </div>
         </div>
 
-        <div class="glass coach-banner" id="openCircleBanner" style="margin-top:-2px;margin-bottom:6px;">
+        <div class="glass coach-banner" id="openCircleBanner" style="margin-top:0;margin-bottom:12px;">
           <div class="cb-left">
             <span class="cb-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><line x1="6.7" y1="7.3" x2="9.7" y2="10"/><line x1="17.3" y1="7.3" x2="14.3" y2="10"/><line x1="6.7" y1="16.7" x2="9.7" y2="14"/><line x1="17.3" y1="16.7" x2="14.3" y2="14"/></svg></span>
             <div>
@@ -4374,12 +4608,36 @@
             </div>
           </div>
         </div>
+
+        <div class="sec-head"><span>4. Literatura i Hadisi</span><span class="sec-meta">Knjige &amp; Zbirke</span></div>
+        <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="book_roadmap">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                <div><div class="acc-title">Putokaz knjiga za učenje vjere</div><div class="acc-sub">Hronološki redoslijed: Tefsir → Akida → Menhedž → Hadis → Fikh</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="glass k-shortcut" id="openHadithFromK">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                <div><div class="acc-title">Baza hadisa (HadeethEnc)</div><div class="acc-sub">Pretražuj stotine hadisa s komentarom na bosanskom</div></div>
+              </div>
+              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- SUB-TAB 3: AHLAK & ADABI -->
       <div id="ksubAhlak" class="gsub hidden">
         <div class="usul-strip" style="margin-bottom:10px;">
           <div class="glass usul-pill bento-wide acc-card" data-salah="tawbah_ihlas">
+            <span class="read-mark">✓</span>
             <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
             <div class="usul-txt"><div class="usul-lbl">Tevba, Ihlas i čisto srce</div><div class="usul-sub">4 uslova pokajanja • 2 uslova primljenog djela • Strah i nada</div></div>
           </div>
@@ -4388,14 +4646,17 @@
         <div class="sec-head" style="margin-top:6px;"><span>Svakodnevni adabi</span><span class="sec-meta">Ponašanje vjernika</span></div>
         <div class="adab-trio">
           <div class="glass adab-tile acc-card" data-salah="adab_tongue">
+            <span class="read-mark">✓</span>
             <span class="card-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
             <div><div class="adab-t-title">Jezik &amp; Gibet</div><div class="adab-t-sub">Govori dobro ili šuti</div></div>
           </div>
           <div class="glass adab-tile acc-card" data-salah="adab_family">
+            <span class="read-mark">✓</span>
             <span class="card-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-9.2C1.2 8.2 3.2 4 7 4c2.1 0 3.7 1.1 5 2.7C13.3 5.1 14.9 4 17 4c3.8 0 5.8 4.2 4 7.8C18.5 16.65 12 21 12 21z"/></svg></span>
             <div><div class="adab-t-title">Roditelji &amp; Dom</div><div class="adab-t-sub">Dobročinstvo i rodbina</div></div>
           </div>
           <div class="glass adab-tile acc-card" data-salah="adab_daily">
+            <span class="read-mark">✓</span>
             <span class="card-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
             <div><div class="adab-t-title">Hrana &amp; Selam</div><div class="adab-t-sub">Kućni i društveni adabi</div></div>
           </div>
@@ -4409,7 +4670,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
                 <div><div class="acc-title">Poniznost, srdžba i praštanje</div><div class="acc-sub">Čuvanje od oholosti, zavisti (haseda) i bijesa</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -4419,7 +4680,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 <div><div class="acc-title">Stid, pogled i digitalni adabi</div><div class="acc-sub">Obaranje pogleda, provjera vijesti i čuvanje na mrežama</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -4429,7 +4690,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5-4 8-8 8-12a8 8 0 1 0-16 0c0 4 3 8 8 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                 <div><div class="acc-title">Lijek za brigu, tugu i vesvesu</div><div class="acc-sub">Dove iz Sunneta, tevekkul i borba s mislima</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -4439,7 +4700,7 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><line x1="12" y1="16.5" x2="12.01" y2="16.5"/></svg></span>
                 <div><div class="acc-title">Halal zarada, dug i kamata</div><div class="acc-sub">Zašto je čista nafaka uslov za primanje dove</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
 
@@ -4449,132 +4710,145 @@
                 <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
                 <div><div class="acc-title">Riznica uleme selefa</div><div class="acc-sub">Ahmed, Malik, Šafi'i, Ibn Mes'ud, Ibn Tejmijje, Ibnul-Kajjim</div></div>
               </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span>Kur'an i Dove</span><span class="sec-meta">Svakodnevna snaga</span></div>
+        <div class="usul-strip" style="margin-bottom:10px;">
+          <div class="glass usul-pill acc-card" data-salah="quran_virtues">
+            <span class="read-mark">✓</span>
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Kur'an u životu</div><div class="usul-sub">Vrijednost i sure</div></div>
+          </div>
+          <div class="glass usul-pill acc-card" data-salah="duas_prophetic">
+            <span class="read-mark">✓</span>
+            <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span>
+            <div class="usul-txt"><div class="usul-lbl">Odabrane dove</div><div class="usul-sub">Kur'an &amp; Sunnet</div></div>
+          </div>
+        </div>
+        <div class="acc-list">
+          <div class="glass acc-card salah-card" data-salah="dua_times">
+            <div class="acc-top">
+              <div class="acc-left">
+                <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+                <div><div class="acc-title">Dova: adabi i kad se prima</div><div class="acc-sub">Sedžda, zadnja trećina noći, petak, između ezana i ikameta</div></div>
+              </div>
+              <div class="acc-right"><span class="read-mark">✓</span><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 5. PRAKSA (DNEVNI NAMAZI, NIZ, VIRD, KUR'AN, DOVE, KVIZ & KNJIGE) -->
+    <!-- 5. PRAKSA (DANAS | STATISTIKA | HEATMAP) -->
     <div id="practiceView" class="view hidden">
-      <div class="glass prayer-track-card">
-        <div class="vird-head" style="margin-bottom:8px;">
-          <div>
-            <div class="vird-title">Današnji Farz namazi</div>
-            <div class="vird-sub">Prvi za šta se polaže račun (resetuje se svaki dan)</div>
-          </div>
-          <span class="vird-badge" id="pTrackBadge">0 / 5</span>
-        </div>
-        <div class="pt-pills" id="pTrackList">
-          <button type="button" class="pt-pill" data-p="sabah"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Sabah</span></button>
-          <button type="button" class="pt-pill" data-p="podne"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Podne</span></button>
-          <button type="button" class="pt-pill" data-p="ikindija"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Ikind.</span></button>
-          <button type="button" class="pt-pill" data-p="aksam"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Akšam</span></button>
-          <button type="button" class="pt-pill" data-p="jacija"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Jacija</span></button>
-        </div>
-        <div class="p-streak">
-          <span class="ps-lbl" id="pStreakTxt">Sedmica</span>
-          <div class="ps-days" id="pStreakDays"></div>
-          <button type="button" class="p-stats-btn" id="openStatsBtn">Grafik &#8250;</button>
+      <div class="sub-tabs" id="pSubTabs" data-active="pdanas">
+        <div class="sub-inner">
+          <div class="sub-pill" id="pSubPill"></div>
+          <button type="button" class="sub-tab active" data-psub="pdanas">Danas</button>
+          <button type="button" class="sub-tab" data-psub="pgrafik">Statistika</button>
+          <button type="button" class="sub-tab" data-psub="pheatmap">Heatmap</button>
         </div>
       </div>
 
-      <div class="glass vird-card" id="virdCard">
-        <div class="vird-head">
-          <div>
-            <div class="vird-title">Dnevni Sunnet Vird</div>
-            <div class="vird-sub">Male navike na kojima se ustraje (resetuje se svaki dan)</div>
-          </div>
-          <span class="vird-badge" id="virdBadge">0 / 4</span>
-        </div>
-        <div class="vird-list" id="virdList">
-          <div class="vird-row" data-vird="quran">
-            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span class="vird-txt">Dnevno učenje Kur'ana</span>
-            <span class="vird-meta">10× po harfu</span>
-          </div>
-          <div class="vird-row" data-vird="adhkar">
-            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span class="vird-txt">Jutarnji ili večernji zikr</span>
-            <span class="vird-meta">Zaštita</span>
-          </div>
-          <div class="vird-row" data-vird="salawat">
-            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span class="vird-txt">Salavat na Poslanika ﷺ (10×)</span>
-            <span class="vird-meta">100× milost</span>
-          </div>
-          <div class="vird-row" data-vird="mulk">
-            <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span class="vird-txt">Sura El-Mulk pred spavanje</span>
-            <span class="vird-meta">30 ajeta</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="usul-strip">
-        <div class="glass usul-pill acc-card" data-salah="quran_virtues">
-          <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-          <div class="usul-txt"><div class="usul-lbl">Kur'an u životu</div><div class="usul-sub">Vrijednost i zaštitne sure</div></div>
-        </div>
-        <div class="glass usul-pill acc-card" data-salah="duas_prophetic">
-          <span class="card-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span>
-          <div class="usul-txt"><div class="usul-lbl">Odabrane dove</div><div class="usul-sub">Kur'anske &amp; Poslanikove</div></div>
-        </div>
-      </div>
-
-      <div class="sec-head"><span>Praktični vodiči</span><span class="sec-meta">Dove • Propisi • Knjige</span></div>
-      <div class="acc-list">
-        <div class="glass acc-card salah-card" data-salah="dua_times">
-          <div class="acc-top">
-            <div class="acc-left">
-              <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
-              <div><div class="acc-title">Dova: adabi i kad se prima</div><div class="acc-sub">Sedžda, zadnja trećina noći, petak, između ezana i ikameta</div></div>
+      <!-- SUB-TAB 1: DANAS (FARZ NAMAZI + DNEVNI VIRD + PRSTEN NAPRETKA) -->
+      <div id="psubDanas" class="gsub">
+        <div class="glass prayer-track-card">
+          <div class="vird-head" style="margin-bottom:8px;">
+            <div>
+              <div class="vird-title">Današnji Farz namazi</div>
+              <div class="vird-sub">Prvi za šta se polaže račun (resetuje se svaki dan)</div>
             </div>
-            <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            <span class="vird-badge" id="pTrackBadge">0 / 5</span>
+          </div>
+          <div class="pt-pills" id="pTrackList">
+            <button type="button" class="pt-pill" data-p="sabah"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Sabah</span></button>
+            <button type="button" class="pt-pill" data-p="podne"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Podne</span></button>
+            <button type="button" class="pt-pill" data-p="ikindija"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Ikind.</span></button>
+            <button type="button" class="pt-pill" data-p="aksam"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Akšam</span></button>
+            <button type="button" class="pt-pill" data-p="jacija"><span class="pt-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Jacija</span></button>
+          </div>
+          <div class="p-streak">
+            <span class="ps-lbl" id="pStreakTxt">Sedmica</span>
+            <div class="ps-days" id="pStreakDays"></div>
           </div>
         </div>
 
-        <div class="glass acc-card salah-card" data-salah="zakat_hajj">
-          <div class="acc-top">
-            <div class="acc-left">
-              <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/></svg></span>
-              <div><div class="acc-title">Zekat i Hadž (osnovni propisi)</div><div class="acc-sub">Nisab, 2.5%, 8 kategorija • Ruknovi hadža i umre</div></div>
+        <div class="glass vird-card" id="virdCard" style="margin-bottom:10px;">
+          <div class="vird-head">
+            <div>
+              <div class="vird-title">Dnevni Sunnet Vird</div>
+              <div class="vird-sub">Male navike na kojima se ustraje (resetuje se svaki dan)</div>
             </div>
-            <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            <span class="vird-badge" id="virdBadge">0 / 4</span>
+          </div>
+          <div class="vird-list" id="virdList">
+            <div class="vird-row" data-vird="quran">
+              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="vird-txt">Dnevno učenje Kur'ana</span>
+              <span class="vird-meta">10× po harfu</span>
+            </div>
+            <div class="vird-row" data-vird="adhkar">
+              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="vird-txt">Jutarnji ili večernji zikr</span>
+              <span class="vird-meta">Zaštita</span>
+            </div>
+            <div class="vird-row" data-vird="salawat">
+              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="vird-txt">Salavat na Poslanika ﷺ (10×)</span>
+              <span class="vird-meta">100× milost</span>
+            </div>
+            <div class="vird-row" data-vird="mulk">
+              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="vird-txt">Sura El-Mulk pred spavanje</span>
+              <span class="vird-meta">30 ajeta</span>
+            </div>
           </div>
         </div>
 
-        <div class="glass acc-card salah-card" data-salah="book_roadmap">
-          <div class="acc-top">
-            <div class="acc-left">
-              <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-              <div><div class="acc-title">Putokaz knjiga za učenje vjere</div><div class="acc-sub">Hronološki redoslijed: Tefsir → Akida → Menhedž → Hadis → Fikh</div></div>
-            </div>
-            <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+        <div class="glass focus-ring-card" id="pRingCard" role="button" tabindex="0" style="margin-bottom:4px;">
+          <div class="fr-ring" id="pRingWrap">
+            <svg width="64" height="64" viewBox="0 0 60 60">
+              <circle class="fr-bg" cx="30" cy="30" r="24" />
+              <circle class="fr-live" id="pRingLive" cx="30" cy="30" r="24" pathLength="100" />
+              <circle class="fr-fill" id="pRingFill" cx="30" cy="30" r="24" pathLength="100" />
+              <g class="fr-tip-g" id="pRingTipRot"><circle class="fr-tip-dot" cx="54" cy="30" r="2.1" /></g>
+            </svg>
+            <span class="fr-pct" id="pRingPct">0%</span>
           </div>
-        </div>
-
-        <div class="glass k-shortcut" id="openHadithFromK">
-          <div class="acc-top">
-            <div class="acc-left">
-              <span class="card-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-              <div><div class="acc-title">Baza hadisa (HadeethEnc)</div><div class="acc-sub">Pretražuj stotine hadisa s komentarom na bosanskom</div></div>
+          <div class="fr-info">
+            <div class="fr-top">
+              <div class="fr-metric">
+                <span class="st-lbl">Niz (5/5)</span>
+                <strong class="fr-num" id="pRingStreakVal">0d</strong>
+              </div>
+              <div class="fr-metric right">
+                <span class="st-lbl">Ovaj mjesec</span>
+                <strong class="fr-num gold" id="pRingMonthVal">0%</strong>
+              </div>
             </div>
-            <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            <div class="fr-foot">
+              <span id="pRingFarzPill">Farz <strong>0/5</strong></span>
+              <span id="pRingVirdPill">Vird <strong>0/4</strong></span>
+              <span>Statistika &#8250;</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="glass coach-banner" id="openQuizBanner" style="margin-top:12px;margin-bottom:4px;">
-        <div class="cb-left">
-          <span class="cb-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
-          <div>
-            <div class="cb-title">Kviz znanja (Akida &amp; Sunnet)</div>
-            <div class="cb-sub" id="quizBannerSub">Provjeri znanje kroz 5 pitanja s dokazima</div>
-          </div>
-        </div>
-        <span class="cb-pill">Igraj &#8250;</span>
+      <!-- SUB-TAB 2: STATISTIKA (ČIST STUDIJA-STYLE DASHBOARD) -->
+      <div id="psubGrafik" class="gsub hidden">
+        <div id="pStatsBody"></div>
+        <button type="button" class="recap-entry" id="openRecapBtn"></button>
+        <div class="stats-note">Stariji mjeseci se automatski sažimaju u trajnu godišnju arhivu (~1.5 KB po godini).</div>
+      </div>
+
+      <!-- SUB-TAB 3: VODIČI & KVIZ -->
+      <!-- SUB-TAB 3: HEATMAP & MUHASEBA -->
+      <div id="psubHeatmap" class="gsub hidden">
+        <div id="pHeatBody"></div>
       </div>
     </div>
 
@@ -4730,6 +5004,16 @@
         <select id="calcSource">
           <option value="astro">Astronomski (14.6°)</option>
           <option value="izbih">Takvim IZBiH (vaktija.ba)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calcPreset">Preset uglova</label>
+        <select id="calcPreset">
+          <option value="14.6_14.6">Bosna / 14.6° (Zadano)</option>
+          <option value="18_17">MWL (18° / 17°)</option>
+          <option value="18_18">Opći (18° / 18°)</option>
+          <option value="15_15">ISNA (15° / 15°)</option>
+          <option value="custom">Prilagođeno</option>
         </select>
       </div>
       <div class="field">
@@ -5018,21 +5302,60 @@
     </div>
   </div>
 
-  <!-- STATISTIKA NAMAZA MODAL -->
-  <div class="modal-backdrop" id="statsModal">
+  <!-- MJESEČNI IBADET SAŽETAK (STORY MODAL) -->
+  <div class="modal-backdrop" id="recapModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="rc-stage" id="rcStage">
+        <div class="rc-orb a"></div>
+        <div class="rc-orb b"></div>
+        <div class="rc-top">
+          <div class="rc-bars" id="rcBars">
+            <div class="rc-bar"><i></i></div>
+            <div class="rc-bar"><i></i></div>
+            <div class="rc-bar"><i></i></div>
+            <div class="rc-bar"><i></i></div>
+          </div>
+          <div class="rc-head-row">
+            <span class="rc-eyebrow" id="rcMonthLbl">Mjesečni sažetak</span>
+            <span style="display:inline-flex;gap:5px;">
+              <button type="button" class="rc-mini-btn" id="rcPauseBtn" title="Pauza / Nastavi">⏸</button>
+              <button type="button" class="rc-mini-btn" id="closeRecapBtn" title="Zatvori">&times;</button>
+            </span>
+          </div>
+        </div>
+        <div class="rc-body" id="rcBody"></div>
+        <div class="rc-foot">
+          <button type="button" class="rc-nav-btn" id="rcPrevBtn">&#8249; Nazad</button>
+          <button type="button" class="rc-nav-btn" id="rcReplayBtn">↻ Ponovo</button>
+          <button type="button" class="rc-nav-btn primary" id="rcNextBtn">Dalje &#8250;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIVERZALNA BRZA PRETRAGA MODAL -->
+  <div class="modal-backdrop" id="searchModal">
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h2>Statistika namaza</h2>
-        <button type="button" class="close-btn" id="closeStatsBtn">Zatvori</button>
+        <h2>Brza pretraga</h2>
+        <button type="button" class="close-btn" id="closeSearchBtn">Zatvori</button>
       </div>
-      <div class="rk-switch" id="statsModeSwitch">
-        <button type="button" class="rk-btn active" data-stmode="week">Sedmica</button>
-        <button type="button" class="rk-btn" data-stmode="prayers">Po namazu</button>
-        <button type="button" class="rk-btn" data-stmode="month">Mjesec</button>
+      <div class="gs-wrap">
+        <span class="gs-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input type="search" class="gs-in" id="gsInput" placeholder="Traži temu (sihr, vitr, dova, zekat, halife...)" autocomplete="off" />
+        <button type="button" class="gs-clr" id="gsClr" aria-label="Očisti">&times;</button>
       </div>
-      <div id="statsBody"></div>
-      <div class="stats-note">Čuvaju se samo podaci tekućeg mjeseca i zadnjih 7 dana — stariji mjeseci se automatski čiste radi štednje memorije.</div>
+      <div class="gs-pills" id="gsPills"></div>
+      <div class="k-cats" id="gsCats">
+        <button type="button" class="k-cat active" data-gscat="all">Sve</button>
+        <button type="button" class="k-cat" data-gscat="ibadet">Namaz &amp; Post</button>
+        <button type="button" class="k-cat" data-gscat="znanje">Tevhid &amp; Menhedž</button>
+        <button type="button" class="k-cat" data-gscat="ahlak">Ahlak &amp; Dove</button>
+        <button type="button" class="k-cat" data-gscat="hadith">Hadisi &amp; Ashabi</button>
+      </div>
+      <div class="glass list-card" id="gsResults"></div>
     </div>
   </div>
 
@@ -5107,7 +5430,7 @@
 
     const IDB_NAME = "vaktija_fokus_db", IDB_STORE = "kv";
     const IDB_MIRROR_KEYS = ["vaktija_cfg_v6", "vk_kaza_count", "vk_read_topics", "vaktija_tasbih_v1", "vk_quiz_best"];
-    function isIdbKey(k) { return IDB_MIRROR_KEYS.includes(k) || /^vk_(prayers|vird)_/.test(k); }
+    function isIdbKey(k) { return IDB_MIRROR_KEYS.includes(k) || /^vk_(prayers|vird|fri|adhkar)_/.test(k); }
 
     function idbOp(mode, fn) {
       return new Promise((resolve) => {
@@ -5127,6 +5450,10 @@
     }
     function mirrorToIdb(key, val) {
       idbOp("readwrite", (st, res) => { const r = st.put(val, key); r.onsuccess = () => res(true); r.onerror = () => res(false); });
+    }
+    function idbDel(keys) {
+      if (!keys || !keys.length) return;
+      idbOp("readwrite", (st, res) => { keys.forEach(k => st.delete(k)); res(true); });
     }
     function readAllFromIdb() {
       return idbOp("readonly", (st, res) => {
@@ -5236,6 +5563,7 @@
         ghost.style.width = `${gridEl.offsetWidth}px`;
         ghost.style.height = `${gridEl.offsetHeight}px`;
       }
+      ghost.querySelectorAll(".p-stat-anim, .donut-anim, .heat-pop").forEach(n => n.classList.remove("p-stat-anim", "donut-anim", "heat-pop"));
       ghost.classList.add("morph-ghost", `morph-out-${dir}`);
 
       cardEl.style.position = "relative";
@@ -5257,6 +5585,7 @@
         gridEl.classList.add(`morph-in-${dir}`);
       }
       const savedScroll = (!isSelf && gridEl) ? gridEl.scrollTop : 0;
+      ghost.querySelectorAll(".p-stat-anim, .donut-anim, .heat-pop").forEach(n => n.classList.remove("p-stat-anim", "donut-anim", "heat-pop"));
       cardEl.prepend(ghost);
       if (savedScroll > 0) ghost.scrollTop = savedScroll;
 
@@ -5270,7 +5599,7 @@
         cardEl._finishMorph = null;
         ghost.remove();
         if (inWrap && inWrap.parentNode === cardEl) {
-          inWrap.querySelectorAll(".donut-anim, .heat-pop").forEach(n => n.classList.remove("donut-anim", "heat-pop"));
+          inWrap.querySelectorAll(".p-stat-anim, .donut-anim, .heat-pop").forEach(n => n.classList.remove("p-stat-anim", "donut-anim", "heat-pop"));
           while (inWrap.firstChild) cardEl.insertBefore(inWrap.firstChild, inWrap);
           inWrap.remove();
         } else if (!isSelf && gridEl) {
@@ -5695,12 +6024,13 @@
       return `<svg width="14" height="14" viewBox="0 0 16 16" style="flex-shrink:0;opacity:${isWhiteDay ? 1 : 0.85};">${isWhiteDay ? '<circle cx="8" cy="8" r="7.2" fill="rgba(253,230,138,0.18)"/>' : ""}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-opacity="0.38" stroke-width="1.1"/>${d ? `<path d="${d}" fill="${col}"/>` : ""}</svg>`;
     }
 
+    let _hijriFmt = null;
     function getHijriInfo(dateObj, adjustDays) {
       const d = new Date(dateObj);
       d.setDate(d.getDate() + (adjustDays || 0));
       try {
-        const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
-        const parts = fmt.formatToParts(d);
+        if (!_hijriFmt) _hijriFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
+        const parts = _hijriFmt.formatToParts(d);
         const day = parseInt(parts.find(p => p.type === "day").value, 10);
         const month = parseInt(parts.find(p => p.type === "month").value, 10);
         const year = parseInt(parts.find(p => p.type === "year").value, 10);
@@ -6102,31 +6432,30 @@
       const base = new Date(now);
       base.setHours(12, 0, 0, 0);
 
-      const findNext = (maxDays, pred) => {
-        for (let i = startIdx; i <= maxDays; i++) {
-          const dt = new Date(base);
-          dt.setDate(base.getDate() + i);
-          const h = getHijriInfo(dt, cfg.hijriAdj);
-          if (pred(h, dt, i)) return { i, dt, h };
+      let monThu = null, white = null, zulHijjah = null, arefat = null, ashura = null, ramadan = null, shawwal = null;
+      for (let i = startIdx; i <= 370; i++) {
+        const dt = new Date(base);
+        dt.setDate(base.getDate() + i);
+        const h = getHijriInfo(dt, cfg.hijriAdj);
+        const dow = dt.getDay();
+        if (!monThu && i <= 14 && (dow === 1 || dow === 4) && h.month !== 9 && !(h.month === 10 && h.day === 1) && !(h.month === 12 && h.day >= 10 && h.day <= 13)) {
+          monThu = { i, dt, h };
         }
-        return null;
-      };
+        if (!white && i <= 45 && h.day >= 13 && h.day <= 15 && h.month !== 9 && !(h.month === 12 && h.day === 13)) {
+          white = { i, dt, h };
+        }
+        if (!zulHijjah && h.month === 12 && h.day >= 1 && h.day <= 9) zulHijjah = { i, dt, h };
+        if (!arefat && h.month === 12 && h.day === 9) arefat = { i, dt, h };
+        if (!ashura && h.month === 1 && (h.day === 9 || h.day === 10)) ashura = { i, dt, h };
+        if (!ramadan && h.month === 9 && h.day === 1) ramadan = { i, dt, h };
+        if (!shawwal && h.month === 10 && h.day >= 2 && h.day <= 7) shawwal = { i, dt, h };
+        if (monThu && white && zulHijjah && arefat && ashura && ramadan && shawwal) break;
+      }
 
       const data = {
         afterMaghrib,
         todayH: getHijriInfo(base, cfg.hijriAdj),
-        monThu: findNext(14, (h, dt) =>
-          (dt.getDay() === 1 || dt.getDay() === 4) &&
-          h.month !== 9 && !(h.month === 10 && h.day === 1) && !(h.month === 12 && h.day >= 10 && h.day <= 13)
-        ),
-        white: findNext(45, h =>
-          h.day >= 13 && h.day <= 15 && h.month !== 9 && !(h.month === 12 && h.day === 13)
-        ),
-        zulHijjah: findNext(370, h => h.month === 12 && h.day >= 1 && h.day <= 9),
-        arefat: findNext(370, h => h.month === 12 && h.day === 9),
-        ashura: findNext(370, h => h.month === 1 && (h.day === 9 || h.day === 10)),
-        ramadan: findNext(370, h => h.month === 9 && h.day === 1),
-        shawwal: findNext(370, h => h.month === 10 && h.day >= 2 && h.day <= 7)
+        monThu, white, zulHijjah, arefat, ashura, ramadan, shawwal
       };
 
       fastSchedCache = { key, data };
@@ -6368,7 +6697,7 @@
         newLbl = "U toku • Akšam";
         newVal = `<span class="st-pre">do</span>${formatHM(iH)}`;
       } else {
-        const midKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${mH}-${cfg.cityIndex}-${cfg.fajrAngle}`;
+        const midKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${nowH < fH ? 0 : 1}-${mH}-${cfg.cityIndex}-${cfg.calcSource}-${cfg.fajrAngle}`;
         if (!window._midCache || window._midCache.key !== midKey) {
           window._midCache = { key: midKey, mid: computeNightMarkers(now, todayTimes, true).midNight };
         }
@@ -6508,6 +6837,10 @@
       if (window.scrollY > 0) window.scrollTo(0, 0);
       if (tab === "daily") renderDaily();
       else if (tab === "monthly") renderMonthly();
+      else if (tab === "practice") {
+        if (activePSub === "pgrafik") renderPracticeStats();
+        else if (activePSub === "pheatmap") renderPracticeHeatmapTab();
+      }
     }
 
     // Gradovi i postavke
@@ -6519,6 +6852,7 @@
     });
     citySelect.value = cfg.cityIndex;
 
+    const presetIn = document.getElementById("calcPreset");
     const fajrIn = document.getElementById("fajrAngle");
     const ishaIn = document.getElementById("ishaAngle");
     const asrIn = document.getElementById("asrMethod");
@@ -6544,6 +6878,10 @@
     function syncInputs() {
       fajrIn.value = cfg.fajrAngle;
       ishaIn.value = cfg.ishaAngle;
+      if (presetIn) {
+        const key = `${cfg.fajrAngle}_${cfg.ishaAngle}`;
+        presetIn.value = ["14.6_14.6","18_17","18_18","15_15"].includes(key) ? key : "custom";
+      };
       asrIn.value = cfg.asrFactor;
       hijriIn.value = cfg.hijriAdj;
       latIn.value = cfg.lat;
@@ -6748,7 +7086,7 @@
       if (!el) return;
       let sx = 0, sy = 0, lx = 0, ly = 0, st = 0, blocked = true;
       el.addEventListener("touchstart", (e) => {
-        if (e.touches.length !== 1 || document.querySelector(".modal-backdrop.open") || e.target.closest("input, select")) {
+        if (e.touches.length !== 1 || document.querySelector(".modal-backdrop.open") || e.target.closest("input, select, .k-search-pills, .k-cats, #pHeatCard")) {
           blocked = true; return;
         }
         blocked = false;
@@ -6827,16 +7165,27 @@
           const doneNow = [...rows].filter(x => !!state[x.dataset.vird]).length;
           if (navigator.vibrate) navigator.vibrate([12, 24, 12]);
           showNurCelebrate(doneNow === rows.length ? "Elhamdulillah! Dnevni vird ispunjen ✓" : "BarakAllahu fik! • Ustrajnost je ključ", r.querySelector(".vird-chk") || r);
-        } else if (navigator.vibrate) navigator.vibrate(7);
+        } else {
+          tapVib();
+          const kUndo = r.dataset.vird;
+          showToast("Stavka uklonjena", "Poništi", () => { state[kUndo] = true; safeSet(vKey, JSON.stringify(state)); paintVird(); updatePracticeRing(); });
+        }
         paintVird();
+        if (typeof updatePracticeRing === "function") updatePracticeRing();
         });
       });
       paintVird();
+      window.refreshVirdUI = () => {
+        try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
+        paintVird();
+        if (typeof updatePracticeRing === "function") updatePracticeRing();
+      };
       window.markDailyVirdDone = (key) => {
         if (!key || state[key]) return;
         state[key] = true;
         safeSet(vKey, JSON.stringify(state));
         paintVird();
+        if (typeof updatePracticeRing === "function") updatePracticeRing();
       };
     })();
 
@@ -6871,14 +7220,15 @@
       window.print();
     });
 
-    // Automatsko čišćenje starih zapisa namaza i starog vaktija.ba keša
-    (function pruneOldPrayerLogs() {
+    // Trajna arhiva starih namaza (5-bitna maska: ~1.5 KB/god!) + čišćenje starog vaktija.ba keša
+    (function archiveOldPrayerLogs() {
       try {
         const now = new Date();
         const curY = now.getFullYear(), curM = now.getMonth() + 1;
         const cut = new Date(now); cut.setHours(0, 0, 0, 0); cut.setDate(cut.getDate() - 7);
         const curYM = curY * 12 + curM;
-        const del = [];
+        const pks = ["sabah", "podne", "ikindija", "aksam", "jacija"];
+        const yMaps = {}, del = [];
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
           if (!k) continue;
@@ -6886,170 +7236,566 @@
           if (mp) {
             const y = +mp[1], mo = +mp[2], d = +mp[3];
             const dt = new Date(y, mo - 1, d);
-            if (!(y === curY && mo === curM) && dt < cut) del.push(k);
+            if (!(y === curY && mo === curM) && dt < cut) {
+              try {
+                const obj = JSON.parse(localStorage.getItem(k) || "{}");
+                let mask = 0;
+                pks.forEach((pk, idx) => { if (obj[pk]) mask |= (1 << idx); });
+                if (mask > 0) {
+                  if (!yMaps[y]) yMaps[y] = JSON.parse(safeGet(`vk_prayers_y_${y}`) || "{}");
+                  yMaps[y][`${mo}_${d}`] = mask;
+                }
+              } catch (e) {}
+              del.push(k);
+            }
             continue;
           }
           const miz = k.match(/^vaktija_iz_(?:m_)?\d+_(\d{4})_(\d{1,2})/);
           if (miz && Math.abs((+miz[1] * 12 + +miz[2]) - curYM) > 2) del.push(k);
         }
+        Object.entries(yMaps).forEach(([yr, map]) => safeSet(`vk_prayers_y_${yr}`, JSON.stringify(map)));
         del.forEach(k => localStorage.removeItem(k));
+        idbDel(del.filter(k => k.startsWith("vk_")));
       } catch (e) {}
     })();
 
-    // === ANIMIRANI GRAFIK NAMAZA (#statsModal — 3 moda + swipe) ===
-    const statsModal = document.getElementById("statsModal");
-    let statsMode = "week";
+    // === STATISTIKA & HEATMAP NAMAZA ===
     const P_KEYS = ["sabah", "podne", "ikindija", "aksam", "jacija"];
     const P_NAMES = ["Sabah", "Podne", "Ikindija", "Akšam", "Jacija"];
 
     function readPrayerDayObj(dt) {
+      const y = dt.getFullYear(), m = dt.getMonth() + 1, d = dt.getDate();
       try {
-        const raw = safeGet(`vk_prayers_${dt.getFullYear()}_${dt.getMonth()+1}_${dt.getDate()}`);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) { return {}; }
+        const raw = safeGet(`vk_prayers_${y}_${m}_${d}`);
+        if (raw) return JSON.parse(raw);
+        const yRaw = safeGet(`vk_prayers_y_${y}`);
+        if (yRaw) {
+          const mask = JSON.parse(yRaw)[`${m}_${d}`];
+          if (typeof mask === "number" && mask > 0) {
+            const out = {};
+            P_KEYS.forEach((k, i) => { if (mask & (1 << i)) out[k] = true; });
+            return out;
+          }
+        }
+      } catch (e) {}
+      return {};
     }
     function countDayDone(obj) { return P_KEYS.reduce((s, k) => s + (obj[k] ? 1 : 0), 0); }
 
-    function renderStats(mode, dirCls) {
-      statsMode = mode || statsMode;
-      document.querySelectorAll("[data-stmode]").forEach(b => b.classList.toggle("active", b.dataset.stmode === statsMode));
-      const box = document.getElementById("statsBody");
+    const PSUB_ORDER = { pdanas: 0, pgrafik: 1, pheatmap: 2 };
+    const PSUB_PANELS = { pdanas: "psubDanas", pgrafik: "psubGrafik", pheatmap: "psubHeatmap" };
+    let activePSub = "pdanas";
+
+    function switchPSub(t) {
+      if (!t || t === activePSub) return;
+      const oldI = PSUB_ORDER[activePSub] ?? 0, newI = PSUB_ORDER[t] ?? 0;
+      const dirCls = newI > oldI ? "dir-right" : "dir-left";
+      const animCls = newI > oldI ? "anim-right" : "anim-left";
+      const pPill = document.getElementById("pSubPill");
+      if (pPill) { pPill.classList.remove("dir-right", "dir-left"); pPill.classList.add(dirCls); }
+      activePSub = t;
+      tapVib();
+      document.getElementById("pSubTabs")?.setAttribute("data-active", t);
+      document.querySelectorAll("[data-psub]").forEach(b => b.classList.toggle("active", b.dataset.psub === t));
+      Object.entries(PSUB_PANELS).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("anim-right", "anim-left");
+        el.classList.toggle("hidden", k !== t);
+        if (k === t) { void el.offsetWidth; el.classList.add(animCls); }
+      });
+      if (t === "pgrafik") renderPracticeStats();
+      else if (t === "pheatmap") renderPracticeHeatmapTab();
+    }
+
+    document.querySelectorAll("[data-psub]").forEach(b => b.addEventListener("click", () => switchPSub(b.dataset.psub)));
+    enableSubSwipe("practiceView", ["pdanas", "pgrafik", "pheatmap"], () => activePSub, switchPSub);
+
+    let pHmMode = "month";
+    let pHmOffset = 0;
+
+    function getHeatmapData(withPop) {
       const n = new Date(); n.setHours(12, 0, 0, 0);
       const y = n.getFullYear(), m = n.getMonth(), todayD = n.getDate();
+      const mNames = ["Januar","Februar","Mart","April","Maj","Juni","Juli","August","Septembar","Oktobar","Novembar","Decembar"];
 
-      let html = "";
-      if (statsMode === "week") {
-        const dLbls = ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"];
-        const dow = (n.getDay() + 6) % 7;
-        const mon = new Date(n); mon.setDate(n.getDate() - dow);
-        let tot = 0, fullDays = 0, cols = "";
-        for (let i = 0; i < 7; i++) {
-          const dt = new Date(mon); dt.setDate(mon.getDate() + i);
-          const cnt = countDayDone(readPrayerDayObj(dt));
-          tot += cnt;
-          if (cnt === 5) fullDays++;
-          const pct = (cnt / 5) * 100;
-          cols += `<div class="bar-col ${i === dow ? "today" : ""}">
-            <span class="bar-cnt">${cnt}/5</span>
-            <div class="bar-track"><div class="bar-fill ${cnt === 5 ? "full" : ""}" data-h="${pct}"></div></div>
-            <span class="bar-day">${dLbls[i]}</span>
-          </div>`;
-        }
-        let streak = 0; const cur = new Date(n);
-        if (countDayDone(readPrayerDayObj(cur)) < 5) cur.setDate(cur.getDate() - 1);
-        for (let i = 0; i < 40; i++) { if (countDayDone(readPrayerDayObj(cur)) < 5) break; streak++; cur.setDate(cur.getDate() - 1); }
-
-        html = `<div class="stat-trio">
-            <div class="stat-box"><div class="stat-num">${tot}</div><div class="stat-lbl">Sedmica</div></div>
-            <div class="stat-box"><div class="stat-num gold">${fullDays}</div><div class="stat-lbl">Dana 5/5</div></div>
-            <div class="stat-box"><div class="stat-num">${streak}d</div><div class="stat-lbl">Niz</div></div>
-          </div>
-          <div class="bar-chart">${cols}</div>`;
-      } else if (statsMode === "prayers") {
-        const totals = [0, 0, 0, 0, 0];
-        for (let d = 1; d <= todayD; d++) {
-          const obj = readPrayerDayObj(new Date(y, m, d));
-          P_KEYS.forEach((k, idx) => { if (obj[k]) totals[idx]++; });
-        }
-        const rows = P_KEYS.map((k, idx) => {
-          const pct = Math.round((totals[idx] / Math.max(1, todayD)) * 100);
-          return `<div class="h-bar-row">
-            <div class="h-bar-top"><span>${P_NAMES[idx]}</span><span>${totals[idx]}/${todayD} (${pct}%)</span></div>
-            <div class="h-bar-track"><div class="h-bar-fill" data-w="${pct}"></div></div>
-          </div>`;
-        }).join("");
-        html = `<div class="h-bar-list">${rows}</div>`;
-      } else {
-        const daysInM = new Date(y, m + 1, 0).getDate();
-        const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
-        let cells = "";
+      if (pHmMode === "month") {
+        const ref = new Date(y, m + pHmOffset, 1);
+        const ry = ref.getFullYear(), rm = ref.getMonth();
+        const daysInM = new Date(ry, rm + 1, 0).getDate();
+        const pDays = (ry === y && rm === m) ? todayD : daysInM;
+        const firstDow = (ref.getDay() + 6) % 7;
+        let cells = "", mTot = 0, mFull = 0, mActive = 0, run = 0, maxRun = 0;
         for (let i = 0; i < firstDow; i++) cells += `<div class="heat-cell empty"></div>`;
-        let mTot = 0, mFull = 0;
         for (let d = 1; d <= daysInM; d++) {
-          const cnt = countDayDone(readPrayerDayObj(new Date(y, m, d)));
-          mTot += cnt; if (cnt === 5) mFull++;
-          cells += `<div class="heat-cell heat-pop ${cnt ? "lv" + cnt : ""} ${d === todayD ? "today" : ""}" style="--i:${d - 1};">${d}</div>`;
+          const cnt = countDayDone(readPrayerDayObj(new Date(ry, rm, d)));
+          mTot += cnt;
+          if (cnt > 0) mActive++;
+          if (cnt === 5) { mFull++; run++; if (run > maxRun) maxRun = run; } else run = 0;
+          const isTod = (ry === y && rm === m && d === todayD);
+          const popCls = withPop ? "heat-pop" : "";
+          cells += `<div class="heat-cell ${popCls} ${cnt ? "lv" + cnt : ""} ${isTod ? "today" : ""}" style="--i:${d - 1};" data-htip="${String(d).padStart(2,"0")}.${String(rm+1).padStart(2,"0")}. • ${cnt}/5 namaza">${d}</div>`;
         }
-        const mGoal = todayD * 5;
-        const mPct = Math.min(100, Math.round((mTot / Math.max(1, mGoal)) * 100));
-        const mMissed = Math.max(0, mGoal - mTot);
-        const circ = 2 * Math.PI * 38;
-        const fullFrac = (mFull * 5) / Math.max(1, mGoal);
-        const partFrac = Math.max(0, mTot - mFull * 5) / Math.max(1, mGoal);
-        const missFrac = Math.max(0, 1 - fullFrac - partFrac);
-        const arc = (frac, off, col) => frac <= 0 ? "" : `<circle cx="50" cy="50" r="38" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${(frac*circ).toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-off*circ).toFixed(2)}"/>`;
-        const donutSvg = `<svg class="donut-anim" width="96" height="96" viewBox="0 0 100 100" style="flex-shrink:0;"><g transform="rotate(-90 50 50)">${arc(fullFrac,0,"var(--gold)")}${arc(partFrac,fullFrac,"var(--accent)")}${arc(missFrac,fullFrac+partFrac,"var(--line)")}</g><text id="stDonutPct" x="50" y="51" text-anchor="middle" fill="var(--text-strong)" font-family="'Barlow Condensed',sans-serif" font-size="21" font-weight="600">0%</text><text x="50" y="64" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-weight="700">${mTot}/${mGoal}</text></svg>`;
-        html = `<div class="stat-trio">
-            <div class="stat-box"><div class="stat-num" id="stMTot">0</div><div class="stat-lbl">Ovaj mj.</div></div>
-            <div class="stat-box"><div class="stat-num gold" id="stMFull">0</div><div class="stat-lbl">Dana 5/5</div></div>
-            <div class="stat-box"><div class="stat-num" id="stMPct">0%</div><div class="stat-lbl">Prosjek</div></div>
-          </div>
-          <div class="donut-card">
-            ${donutSvg}
-            <div class="donut-legend">
-              <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--gold)"></span>Dani 5/5</span><span class="dl-val">${mFull} / ${todayD}</span></div>
-              <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--accent)"></span>Obavljeno</span><span class="dl-val">${mTot} nam.</span></div>
-              <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--line)"></span>Preostalo / prop.</span><span class="dl-val">${mMissed}</span></div>
-            </div>
-          </div>
-          <div class="heat-wrap">
-            <div class="heat-head"><span>P</span><span>U</span><span>S</span><span>Č</span><span>P</span><span>S</span><span>N</span></div>
-            <div class="heat-grid">${cells}</div>
-          </div>`;
+        return {
+          title: `${mNames[rm]} ${ry}.`,
+          sub: `${mTot} nam. • ${mFull} dana 5/5`,
+          pDays, pActive: mActive, pTot: mTot, pMaxRun: maxRun,
+          body: `<div class="heat-head"><span>P</span><span>U</span><span>S</span><span>Č</span><span>P</span><span>S</span><span>N</span></div>
+                 <div class="heat-grid">${cells}</div>
+                 <div class="heat-tip" id="pHeatTip">Dodirni dan za detalje</div>`
+        };
       }
 
-      const paint = () => {
-        box.className = "";
-        box.innerHTML = html;
+      const targetY = y + pHmOffset;
+      const isLeap = (targetY % 4 === 0 && targetY % 100 !== 0) || targetY % 400 === 0;
+      const daysInY = isLeap ? 366 : 365;
+      const pDays = targetY === y ? Math.max(1, Math.floor((n - new Date(targetY, 0, 1)) / 86400000) + 1) : daysInY;
+      let yTot = 0, yFull = 0, yActive = 0, run = 0, maxRun = 0, cells = "";
+      for (let i = 0; i < daysInY; i++) {
+        const dt = new Date(targetY, 0, 1 + i);
+        const cnt = countDayDone(readPrayerDayObj(dt));
+        yTot += cnt;
+        if (cnt > 0) yActive++;
+        if (cnt === 5) { yFull++; run++; if (run > maxRun) maxRun = run; } else run = 0;
+        const isTod = (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === todayD);
+        const dStr = `${String(dt.getDate()).padStart(2,"0")}.${String(dt.getMonth()+1).padStart(2,"0")}.${targetY}.`;
+        const popCls = withPop ? "heat-pop" : "";
+        cells += `<div class="heat-cell ${popCls} ${cnt ? "lv" + cnt : ""} ${isTod ? "today" : ""}" style="--i:${Math.floor(i/7)};" data-htip="${dStr} • ${cnt}/5 namaza"></div>`;
+      }
+      return {
+        title: `${targetY}. godina`,
+        sub: `${yTot} nam. • ${yFull} dana 5/5 • Niz: ${maxRun}d`,
+        pDays, pActive: yActive, pTot: yTot, pMaxRun: maxRun,
+        body: `<div class="heat-grid yearly">${cells}</div>
+               <div class="heat-tip" id="pHeatTip">Dodirni bilo koji dan u godini</div>
+               <div class="heat-leg"><span>0</span><i></i><i class="lv1"></i><i class="lv3"></i><i class="lv5"></i><span>5/5</span></div>`
       };
-      if (dirCls) smoothMorph(box, null, dirCls, paint);
-      else paint();
+    }
+
+    function bindHeatmapCells() {
+      const card = document.getElementById("pHeatCard");
+      if (!card) return;
+      card.querySelectorAll("[data-htip]").forEach(c => c.addEventListener("click", () => {
+        tapVib();
+        card.querySelectorAll(".heat-cell.sel").forEach(x => x.classList.remove("sel"));
+        c.classList.add("sel");
+        const tip = document.getElementById("pHeatTip");
+        if (tip) tip.textContent = c.dataset.htip;
+      }));
+    }
+
+    function refreshHeatmap(dir) {
+      const hm = getHeatmapData(false);
+      const ttlEl = document.getElementById("pHmTitle");
+      const subEl = document.getElementById("pHmSub");
+      const togBtn = document.getElementById("pHmModeBtn");
+      const nextBtn = document.getElementById("pHmNext");
+      const card = document.getElementById("pHeatCard");
+      if (ttlEl) {
+        ttlEl.innerHTML = `${hm.title}${pHmOffset < 0 ? ' <span class="return-pill">&#8634; Trenutni</span>' : ""}`;
+        if (dir === "next" || dir === "prev") animEl(ttlEl, `title-slide-${dir}`);
+      }
+      if (subEl) subEl.textContent = hm.sub;
+      if (togBtn) togBtn.textContent = pHmMode === "month" ? "Godina" : "Mjesec";
+      if (nextBtn) nextBtn.disabled = pHmOffset >= 0;
+
+      const consPct = Math.round((hm.pActive / Math.max(1, hm.pDays)) * 100);
+      const avgPerDay = (hm.pTot / Math.max(1, hm.pDays)).toFixed(1);
+      const lbl1 = document.getElementById("hmStripLbl1");
+      const val1 = document.getElementById("hmStripVal1");
+      const val2 = document.getElementById("hmStripVal2");
+      const row = document.getElementById("hmStripRow");
+      if (lbl1) lbl1.textContent = `Aktivni dani (${consPct}%)`;
+      if (val1) { val1.textContent = `${hm.pActive} / ${hm.pDays}`; animEl(val1, "soft-pop"); }
+      if (val2) { val2.textContent = `${hm.pMaxRun} ${hm.pMaxRun===1?"dan":"dana"}`; animEl(val2, "soft-pop"); }
+      if (row) row.innerHTML = `Ukupno obavljeno: <strong>${hm.pTot}</strong> namaza • Prosjek: <strong>${avgPerDay} / dan</strong>`;
+
+      if (!card) return;
+      if (dir) {
+        smoothMorph(card, null, dir, () => { card.innerHTML = hm.body; bindHeatmapCells(); });
+      } else {
+        card.innerHTML = hm.body;
+        bindHeatmapCells();
+      }
+    }
+
+    function renderPracticeStats() {
+      const box = document.getElementById("pStatsBody");
+      if (!box) return;
+      const n = new Date(); n.setHours(12, 0, 0, 0);
+      const y = n.getFullYear(), m = n.getMonth(), todayD = n.getDate();
+      const mNames = ["Januar","Februar","Mart","April","Maj","Juni","Juli","August","Septembar","Oktobar","Novembar","Decembar"];
+
+      let mTot = 0, mFull = 0;
+      const perP = [0, 0, 0, 0, 0];
+      for (let d = 1; d <= todayD; d++) {
+        const obj = readPrayerDayObj(new Date(y, m, d));
+        let c = 0;
+        P_KEYS.forEach((k, idx) => { if (obj[k]) { perP[idx]++; c++; } });
+        mTot += c; if (c === 5) mFull++;
+      }
+      const mGoal = todayD * 5;
+      const mPct = Math.min(100, Math.round((mTot / Math.max(1, mGoal)) * 100));
+      const mMissed = Math.max(0, mGoal - mTot);
+
+      let streak = 0; const cur = new Date(n);
+      if (countDayDone(readPrayerDayObj(cur)) < 5) cur.setDate(cur.getDate() - 1);
+      for (let i = 0; i < 365; i++) { if (countDayDone(readPrayerDayObj(cur)) < 5) break; streak++; cur.setDate(cur.getDate() - 1); }
+
+      const dLbls = ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"];
+      const dow = (n.getDay() + 6) % 7;
+      const mon = new Date(n); mon.setDate(n.getDate() - dow);
+      let wTot = 0, wCols = "";
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(mon); dt.setDate(mon.getDate() + i);
+        const cnt = countDayDone(readPrayerDayObj(dt));
+        wTot += cnt;
+        wCols += `<div class="bar-col ${i === dow ? "today" : ""}">
+          <span class="bar-cnt">${cnt}/5</span>
+          <div class="bar-track"><div class="bar-fill ${cnt === 5 ? "full" : ""}" data-h="${(cnt / 5) * 100}"></div></div>
+          <span class="bar-day">${dLbls[i]}</span>
+        </div>`;
+      }
+
+      const circ = 2 * Math.PI * 38;
+      const fullFrac = (mFull * 5) / Math.max(1, mGoal);
+      const partFrac = Math.max(0, mTot - mFull * 5) / Math.max(1, mGoal);
+      const missFrac = Math.max(0, 1 - fullFrac - partFrac);
+      const arc = (frac, off, col) => frac <= 0 ? "" : `<circle cx="50" cy="50" r="38" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${(frac*circ).toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-off*circ).toFixed(2)}"/>`;
+      const donutSvg = `<svg class="donut-anim" width="96" height="96" viewBox="0 0 100 100" style="flex-shrink:0;"><g transform="rotate(-90 50 50)">${arc(fullFrac,0,"var(--gold)")}${arc(partFrac,fullFrac,"var(--accent)")}${arc(missFrac,fullFrac+partFrac,"var(--line)")}</g><text id="stDonutPct" x="50" y="51" text-anchor="middle" fill="var(--text-strong)" font-family="'Barlow Condensed',sans-serif" font-size="21" font-weight="600">0%</text><text x="50" y="64" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-weight="700">${mTot}/${mGoal}</text></svg>`;
+
+      const prayerRows = P_KEYS.map((k, idx) => {
+        const pct = Math.round((perP[idx] / Math.max(1, todayD)) * 100);
+        return `<div class="h-bar-row">
+          <div class="h-bar-top"><span>${P_NAMES[idx]}</span><span>${perP[idx]}/${todayD} (${pct}%)</span></div>
+          <div class="h-bar-track"><div class="h-bar-fill" data-w="${pct}"></div></div>
+        </div>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="bento-stats">
+          <div class="bento-stat">
+            <div class="bs-top"><span class="bs-eyebrow">Ovaj mjesec</span><span class="r-badge b-muakkadah" id="stMBadge">0%</span></div>
+            <div class="bs-val" id="stMTot">0 nam.</div>
+            <div class="bs-sub">${mNames[m]} • od ${mGoal}</div>
+          </div>
+          <div class="bento-stat ram">
+            <div class="bs-top"><span class="bs-eyebrow">Aktivni niz</span><span class="r-badge b-extra">5/5: ${mFull}d</span></div>
+            <div class="bs-val" id="stWStr">0 dana</div>
+            <div class="bs-sub">Sedmica: ${wTot} / 35</div>
+          </div>
+        </div>
+
+        <div class="donut-card">
+          ${donutSvg}
+          <div class="donut-legend">
+            <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--gold)"></span>Dani 5/5</span><span class="dl-val">${mFull} / ${todayD}</span></div>
+            <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--accent)"></span>Obavljeno</span><span class="dl-val">${mTot} nam.</span></div>
+            <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--line)"></span>Preostalo / prop.</span><span class="dl-val">${mMissed}</span></div>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top:8px;"><span>Zadnjih 7 dana</span><span class="sec-meta">${wTot} / 35</span></div>
+        <div class="bar-chart">${wCols}</div>
+
+        <div class="sec-head" style="margin-top:14px;"><span>Po namazu</span><span class="sec-meta">${mNames[m]}</span></div>
+        <div class="h-bar-list">${prayerRows}</div>
+      `;
+
+      const rcBtn = document.getElementById("openRecapBtn");
+      if (rcBtn) {
+        rcBtn.innerHTML = `
+          <span style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span class="re-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span>
+            <span><div class="vird-title" style="font-size:13px;">Mjesečni sažetak • ${mNames[m]}</div><div class="vird-sub">Lična muhaseba namaza i virda</div></span>
+          </span>
+          <span class="vird-badge">Otvori &#8250;</span>`;
+      }
 
       requestAnimationFrame(() => requestAnimationFrame(() => {
         box.querySelectorAll(".bar-fill[data-h]").forEach(el => el.style.height = `${el.dataset.h}%`);
         box.querySelectorAll(".h-bar-fill[data-w]").forEach(el => el.style.width = `${el.dataset.w}%`);
-        if (statsMode === "month") {
-          const g = todayD * 5;
-          let mt = 0, mf = 0;
-          for (let d = 1; d <= new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate(); d++) {
-            const c = countDayDone(readPrayerDayObj(new Date(n.getFullYear(), n.getMonth(), d)));
-            mt += c; if (c === 5) mf++;
-          }
-          const mp = Math.min(100, Math.round((mt / Math.max(1, g)) * 100));
-          animateNumEl(document.getElementById("stMTot"), 0, mt, v => String(v), 420);
-          animateNumEl(document.getElementById("stMFull"), 0, mf, v => String(v), 420);
-          animateNumEl(document.getElementById("stMPct"), 0, mp, v => `${v}%`, 420);
-          animateNumEl(document.getElementById("stDonutPct"), 0, mp, v => `${v}%`, 420);
-        }
+        animateNumEl(document.getElementById("stMTot"), 0, mTot, v => `${v} nam.`, 420);
+        animateNumEl(document.getElementById("stMBadge"), 0, mPct, v => `${v}%`, 420);
+        animateNumEl(document.getElementById("stDonutPct"), 0, mPct, v => `${v}%`, 420);
+        animateNumEl(document.getElementById("stWStr"), 0, streak, v => `${v} ${v===1?"dan":"dana"}`, 420);
       }));
     }
 
-    document.getElementById("openStatsBtn")?.addEventListener("click", () => { tapVib(); renderStats("week"); openModal(statsModal); });
-    document.getElementById("closeStatsBtn").addEventListener("click", () => closeModal(statsModal));
-    statsModal.addEventListener("click", e => { if (e.target === statsModal) closeModal(statsModal); });
+    function renderPracticeHeatmapTab() {
+      const box = document.getElementById("pHeatBody");
+      if (!box) return;
+      const hm = getHeatmapData(true);
+      const n = new Date(); n.setHours(12, 0, 0, 0);
+      const y = n.getFullYear(), m = n.getMonth(), todayD = n.getDate();
 
-    const ST_ORDER = ["week", "prayers", "month"];
-    document.querySelectorAll("[data-stmode]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const next = btn.dataset.stmode;
-        if (next === statsMode) return;
-        const dir = ST_ORDER.indexOf(next) > ST_ORDER.indexOf(statsMode) ? "next" : "prev";
-        tapVib(); renderStats(next, dir);
+      const consPct = Math.round((hm.pActive / Math.max(1, hm.pDays)) * 100);
+      const avgPerDay = (hm.pTot / Math.max(1, hm.pDays)).toFixed(1);
+
+      const perP = [0, 0, 0, 0, 0];
+      for (let d = 1; d <= todayD; d++) {
+        const obj = readPrayerDayObj(new Date(y, m, d));
+        P_KEYS.forEach((k, idx) => { if (obj[k]) perP[idx]++; });
+      }
+      let bestI = 0, weakI = 0;
+      for (let i = 1; i < 5; i++) {
+        if (perP[i] > perP[bestI]) bestI = i;
+        if (perP[i] < perP[weakI]) weakI = i;
+      }
+      const bestPct = Math.round((perP[bestI] / Math.max(1, todayD)) * 100);
+      const weakPct = Math.round((perP[weakI] / Math.max(1, todayD)) * 100);
+      const isFajrOrIsha = weakI === 0 || weakI === 4;
+
+      let tw = 0, lw = 0;
+      for (let i = 0; i < 7; i++) {
+        const dt1 = new Date(n); dt1.setDate(n.getDate() - i);
+        const dt2 = new Date(n); dt2.setDate(n.getDate() - 7 - i);
+        tw += countDayDone(readPrayerDayObj(dt1));
+        lw += countDayDone(readPrayerDayObj(dt2));
+      }
+      const diffW = tw - lw;
+      const kazaCnt = Math.max(0, parseInt(safeGet("vk_kaza_count") || "0", 10) || 0);
+
+      const icoStar = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      const icoTrend = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`;
+      const icoMoon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+      box.innerHTML = `
+        <div class="date-nav" style="padding:2px 6px;margin:0 0 8px;">
+          <div class="month-stack" id="pHmTitleStack">
+            <div class="m-main" id="pHmTitle" style="font-size:14.5px;">${hm.title}${pHmOffset < 0 ? ' <span class="return-pill">&#8634; Trenutni</span>' : ""}</div>
+            <div class="m-sub" id="pHmSub">${hm.sub}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="g-toggle active" id="pHmModeBtn">${pHmMode === "month" ? "Godina" : "Mjesec"}</button>
+            <div class="nav-stepper">
+              <button type="button" class="nav-arrow" id="pHmPrev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <span class="nav-sep"></span>
+              <button type="button" class="nav-arrow" id="pHmNext" ${pHmOffset >= 0 ? "disabled" : ""}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="heat-wrap" id="pHeatCard">${hm.body}</div>
+
+        <div class="glass night-strip" style="margin-top:10px;">
+          <div class="st-col">
+            <div class="st-lbl" id="hmStripLbl1">Aktivni dani (${consPct}%)</div>
+            <div class="st-val" id="hmStripVal1">${hm.pActive} / ${hm.pDays}</div>
+          </div>
+          <div class="st-col right">
+            <div class="st-lbl">Najduži niz 5/5</div>
+            <div class="st-val gold" id="hmStripVal2">${hm.pMaxRun} ${hm.pMaxRun===1?"dan":"dana"}</div>
+          </div>
+          <div class="night-dur-row" id="hmStripRow">Ukupno obavljeno: <strong>${hm.pTot}</strong> namaza • Prosjek: <strong>${avgPerDay} / dan</strong></div>
+        </div>
+
+        <div class="sec-head" style="margin-top:14px;"><span>Muhaseba &amp; Balans</span><span class="sec-meta">Ovaj mjesec</span></div>
+        <div class="glass ins-card">
+          <div class="ins-row">
+            <span class="ins-ico ${weakPct<70?"warn":""}">${icoStar}</span>
+            <div style="flex:1;min-width:0;">
+              <div class="ins-ttl">Najjači: ${P_NAMES[bestI]} (${bestPct}%) • Oprez: ${P_NAMES[weakI]} (${weakPct}%)</div>
+              <div class="ins-sub">${isFajrOrIsha && weakPct < 85 ? "Sabah i Jacija su glavno mjerilo iskrenosti imana." : "Ustrajnost u svakom vaktu donosi mir srca."}</div>
+            </div>
+          </div>
+          <div class="ins-row">
+            <span class="ins-ico">${icoTrend}</span>
+            <div style="flex:1;min-width:0;">
+              <div class="ins-ttl">Zadnjih 7 dana: ${tw} / 35</div>
+              <div class="ins-sub">${lw > 0 ? (diffW >= 0 ? `+${diffW} namaza više u odnosu na prethodnih 7 dana.` : `${diffW} namaza u odnosu na prethodnih 7 dana.`) : "Prati ritam iz sedmice u sedmicu."}</div>
+            </div>
+            ${lw > 0 ? `<span class="r-badge ${diffW>=0?"b-muakkadah":"b-fard"}">${diffW>=0?"+":""}${diffW}</span>` : ""}
+          </div>
+          <div class="ins-row" id="hmKazaJump" style="cursor:pointer;">
+            <span class="ins-ico">${icoMoon}</span>
+            <div style="flex:1;min-width:0;">
+              <div class="ins-ttl">Kaza posta: ${kazaCnt === 0 ? "Izmireno ✓" : `${kazaCnt} dana za napostiti`}</div>
+              <div class="ins-sub">Dodirni za raspored sunnet posta i kaze</div>
+            </div>
+            <span style="color:var(--muted);font-size:15px;">&#8250;</span>
+          </div>
+        </div>
+      `;
+
+      bindHeatmapCells();
+      document.getElementById("hmKazaJump")?.addEventListener("click", () => { tapVib(); switchTab("guide"); switchGSub("post"); });
+      document.getElementById("pHmTitleStack")?.addEventListener("click", () => {
+        if (pHmOffset === 0) return;
+        const dir = pHmOffset > 0 ? "prev" : "next";
+        tapVib(); pHmOffset = 0; refreshHeatmap(dir);
       });
+      document.getElementById("pHmModeBtn")?.addEventListener("click", () => {
+        pHmMode = pHmMode === "month" ? "year" : "month";
+        pHmOffset = 0; tapVib(); refreshHeatmap("pop");
+      });
+      document.getElementById("pHmPrev")?.addEventListener("click", () => { tapVib(); pHmOffset--; refreshHeatmap("prev"); });
+      document.getElementById("pHmNext")?.addEventListener("click", () => { if (pHmOffset < 0) { tapVib(); pHmOffset++; refreshHeatmap("next"); } });
+
+      const hCard = document.getElementById("pHeatCard");
+      if (hCard) {
+        let sx = 0, sy = 0, st = 0;
+        hCard.addEventListener("touchstart", e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); } }, { passive: true });
+        hCard.addEventListener("touchend", e => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25 && Date.now() - st < 650) {
+            if (dx > 0) { tapVib(); pHmOffset--; refreshHeatmap("prev"); }
+            else if (pHmOffset < 0) { tapVib(); pHmOffset++; refreshHeatmap("next"); }
+          }
+        }, { passive: true });
+      }
+    }
+
+    document.getElementById("pRingCard")?.addEventListener("click", () => switchPSub("pgrafik"));
+
+    function updatePracticeRing() {
+      const fDone = document.querySelectorAll("#pTrackList .pt-pill.done").length;
+      const vRows = document.querySelectorAll("#virdList .vird-row");
+      const vDone = document.querySelectorAll("#virdList .vird-row.done").length;
+      const vTot = vRows.length || 4;
+      const tot = 5 + vTot, done = fDone + vDone;
+      const pct = Math.round((done / tot) * 100);
+      const fillPct = done > 0 ? Math.max(3, pct) : 0;
+
+      const card = document.getElementById("pRingCard");
+      const fill = document.getElementById("pRingFill");
+      const live = document.getElementById("pRingLive");
+      const tip = document.getElementById("pRingTipRot");
+      if (card) card.classList.toggle("hit", done === tot && tot > 0);
+      if (fill) { fill.style.strokeDashoffset = (100 - fillPct).toFixed(1); fill.style.opacity = fillPct > 0 ? "1" : "0"; }
+      if (live) { live.style.strokeDashoffset = (100 - fillPct).toFixed(1); live.style.opacity = fillPct > 0 ? "1" : "0"; }
+      if (tip) { tip.classList.toggle("show", fillPct > 0); tip.style.transform = `rotate(${(pct * 3.6).toFixed(1)}deg)`; }
+
+      const n = new Date(); n.setHours(12, 0, 0, 0);
+      const y = n.getFullYear(), m = n.getMonth(), todayD = n.getDate();
+      let mTot = 0;
+      for (let d = 1; d <= todayD; d++) mTot += countDayDone(readPrayerDayObj(new Date(y, m, d)));
+      const mPct = Math.min(100, Math.round((mTot / Math.max(1, todayD * 5)) * 100));
+
+      let streak = 0; const cur = new Date(n);
+      if (countDayDone(readPrayerDayObj(cur)) < 5) cur.setDate(cur.getDate() - 1);
+      for (let i = 0; i < 365; i++) { if (countDayDone(readPrayerDayObj(cur)) < 5) break; streak++; cur.setDate(cur.getDate() - 1); }
+
+      const elPct = document.getElementById("pRingPct");
+      const elS = document.getElementById("pRingStreakVal");
+      const elM = document.getElementById("pRingMonthVal");
+      const elFP = document.getElementById("pRingFarzPill");
+      const elVP = document.getElementById("pRingVirdPill");
+      if (elPct) elPct.textContent = `${pct}%`;
+      if (elS) elS.textContent = `${streak}d`;
+      if (elM) elM.textContent = `${mPct}%`;
+      if (elFP) elFP.innerHTML = `Farz <strong>${fDone}/5</strong>`;
+      if (elVP) elVP.innerHTML = `Vird <strong>${vDone}/${vTot}</strong>`;
+    }
+
+    // Mjesečni Story Sažetak (#recapModal)
+    const recapModal = document.getElementById("recapModal");
+    let rcState = { slide: 0, paused: false, timer: null, d: null };
+    function stopRecapAuto() { if (rcState.timer) { clearTimeout(rcState.timer); rcState.timer = null; } }
+    function computeMonthPrayerRecap() {
+      const n = new Date(), y = n.getFullYear(), m = n.getMonth(), todayD = n.getDate();
+      const mNames = ["Januar","Februar","Mart","April","Maj","Juni","Juli","August","Septembar","Oktobar","Novembar","Decembar"];
+      const perPrayer = [0, 0, 0, 0, 0];
+      let tot = 0, fullDays = 0, run = 0, maxRun = 0;
+      for (let d = 1; d <= todayD; d++) {
+        const obj = readPrayerDayObj(new Date(y, m, d));
+        let c = 0;
+        P_KEYS.forEach((k, idx) => { if (obj[k]) { perPrayer[idx]++; c++; } });
+        tot += c;
+        if (c === 5) { fullDays++; run++; if (run > maxRun) maxRun = run; }
+        else run = 0;
+      }
+      const pct = Math.min(100, Math.round((tot / Math.max(1, todayD * 5)) * 100));
+      return { mName: mNames[m], y, todayD, tot, goal: todayD * 5, fullDays, maxRun, pct, perPrayer };
+    }
+    function scheduleRecapNext() {
+      stopRecapAuto();
+      if (rcState.paused || rcState.slide >= 3) return;
+      rcState.timer = setTimeout(() => {
+        if (!recapModal?.classList.contains("open") || rcState.paused) return;
+        rcState.slide++; renderRecapSlide();
+      }, 5500);
+    }
+    function renderRecapSlide() {
+      const r = rcState.d; if (!r) return;
+      const idx = rcState.slide;
+      document.getElementById("rcStage").classList.toggle("is-paused", rcState.paused);
+      document.getElementById("rcMonthLbl").textContent = `${r.mName} ${r.y}.`;
+      document.getElementById("rcPauseBtn").textContent = rcState.paused ? "▶" : "⏸";
+      document.getElementById("rcPrevBtn").disabled = idx === 0;
+      document.getElementById("rcNextBtn").textContent = idx === 3 ? "Zatvori" : "Dalje ›";
+      document.querySelectorAll("#rcBars .rc-bar").forEach((b, i) => {
+        b.classList.remove("cur", "done"); void b.offsetWidth;
+        if (i < idx) b.classList.add("done"); else if (i === idx) b.classList.add("cur");
+      });
+      const body = document.getElementById("rcBody");
+      if (idx === 0) {
+        body.innerHTML = `<div class="rc-slide-in">
+          <div class="rc-ring-wrap"><div class="rc-pulse-ring"></div><div class="rc-pulse-ring r2"></div>
+            <div class="rc-big" id="rcCnt">${r.tot}</div><div class="rc-big-sub">od ${r.goal} namaza</div>
+          </div>
+          <div class="rc-title">${r.mName} • Muhaseba</div>
+          <div class="rc-desc">Ostvario si <strong>${r.pct}%</strong> redovnosti kroz prvih ${r.todayD} dana mjeseca.</div>
+        </div>`;
+        animateNumEl(document.getElementById("rcCnt"), 0, r.tot, v => String(v), 580);
+      } else if (idx === 1) {
+        body.innerHTML = `<div class="rc-slide-in">
+          <div class="rc-ring-wrap"><div class="rc-pulse-ring"></div><div class="rc-pulse-ring r2"></div>
+            <div class="rc-big" style="color:var(--gold);">${r.fullDays}</div><div class="rc-big-sub">dana 5 / 5</div>
+          </div>
+          <div class="rc-title">Ustrajnost srca</div>
+          <div class="rc-desc">Najduži niz potpunih dana u ovom mjesecu: <strong>${r.maxRun} ${r.maxRun===1?"dan":"dana"}</strong>.</div>
+        </div>`;
+      } else if (idx === 2) {
+        const rows = P_KEYS.map((k, i) => {
+          const p = Math.round((r.perPrayer[i] / Math.max(1, r.todayD)) * 100);
+          return `<div class="h-bar-row"><div class="h-bar-top"><span>${P_NAMES[i]}</span><span>${r.perPrayer[i]}/${r.todayD} (${p}%)</span></div><div class="h-bar-track"><div class="h-bar-fill" data-w="${p}"></div></div></div>`;
+        }).join("");
+        body.innerHTML = `<div class="rc-slide-in">
+          <div class="rc-title">Svaki namaz zasebno</div>
+          <div class="rc-desc" style="margin-bottom:14px;">Gdje si najjači, a gdje trebaš pojačati oprez (posebno Sabah i Jacija).</div>
+          <div style="width:100%;max-width:290px;margin:0 auto;text-align:left;">${rows}</div>
+        </div>`;
+        requestAnimationFrame(() => requestAnimationFrame(() => body.querySelectorAll(".h-bar-fill[data-w]").forEach(el => el.style.width = `${el.dataset.w}%`)));
+      } else {
+        body.innerHTML = `<div class="rc-slide-in">
+          <div class="rc-title">Sažetak mjeseca</div>
+          <div class="rc-grid2">
+            <div class="rc-tile"><div class="rc-tile-v">${r.tot}</div><div class="rc-tile-l">Namaza</div></div>
+            <div class="rc-tile"><div class="rc-tile-v" style="color:var(--gold);">${r.fullDays}</div><div class="rc-tile-l">Dana 5/5</div></div>
+            <div class="rc-tile"><div class="rc-tile-v">${r.maxRun}d</div><div class="rc-tile-l">Najduži niz</div></div>
+            <div class="rc-tile"><div class="rc-tile-v">${r.pct}%</div><div class="rc-tile-l">Prosjek</div></div>
+          </div>
+          <div class="rc-desc" style="margin-top:14px;"><em>„Allahu su najdraža djela na kojima se ustraje, makar bila i mala.“</em> (Buhari 6464 • Muslim 783)</div>
+        </div>`;
+      }
+      scheduleRecapNext();
+    }
+    document.getElementById("openRecapBtn")?.addEventListener("click", () => {
+      rcState = { slide: 0, paused: false, timer: null, d: computeMonthPrayerRecap() };
+      tapVib(); openModal(recapModal); renderRecapSlide();
     });
-    (function initStatsSwipe() {
-      const sb = document.getElementById("statsBody");
-      let sx = 0, sy = 0, st = 0;
-      sb.addEventListener("touchstart", e => {
-        if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
-      }, { passive: true });
-      sb.addEventListener("touchend", e => {
+    document.getElementById("closeRecapBtn")?.addEventListener("click", () => closeModal(recapModal));
+    recapModal?.addEventListener("click", e => { if (e.target === recapModal) closeModal(recapModal); });
+    document.getElementById("rcPauseBtn")?.addEventListener("click", () => { rcState.paused = !rcState.paused; renderRecapSlide(); });
+    document.getElementById("rcPrevBtn")?.addEventListener("click", () => { if (rcState.slide > 0) { rcState.slide--; renderRecapSlide(); } });
+    document.getElementById("rcReplayBtn")?.addEventListener("click", () => { rcState.slide = 0; rcState.paused = false; renderRecapSlide(); });
+    document.getElementById("rcNextBtn")?.addEventListener("click", () => { if (rcState.slide >= 3) closeModal(recapModal); else { rcState.slide++; renderRecapSlide(); } });
+    (function initRecapSwipe() {
+      const b = document.getElementById("rcBody");
+      if (!b) return;
+      let sx = 0, st = 0;
+      b.addEventListener("touchstart", e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; st = Date.now(); } }, { passive: true });
+      b.addEventListener("touchend", e => {
         if (!e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy, dt = Date.now() - st;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.45 && (dt < 550 || Math.abs(dx) > 75)) {
-          const i = ST_ORDER.indexOf(statsMode), ni = dx < 0 ? i + 1 : i - 1;
-          if (ni >= 0 && ni < ST_ORDER.length) document.querySelector(`[data-stmode="${ST_ORDER[ni]}"]`)?.click();
+        const dx = e.changedTouches[0].clientX - sx, dt = Date.now() - st;
+        if (Math.abs(dx) > 40) {
+          if (dx < 0 && rcState.slide < 3) { rcState.slide++; renderRecapSlide(); }
+          else if (dx > 0 && rcState.slide > 0) { rcState.slide--; renderRecapSlide(); }
+        } else if (dt < 260) {
+          const mid = b.getBoundingClientRect().left + b.offsetWidth / 2;
+          if (e.changedTouches[0].clientX > mid) { if (rcState.slide < 3) { rcState.slide++; renderRecapSlide(); } }
+          else if (rcState.slide > 0) { rcState.slide--; renderRecapSlide(); }
         }
       }, { passive: true });
     })();
@@ -7073,8 +7819,8 @@
 
       const getDtForIdx = idx => { const d = new Date(mon); d.setDate(mon.getDate() + idx); return d; };
       const getKeyForDt = dt => `vk_prayers_${dt.getFullYear()}_${dt.getMonth()+1}_${dt.getDate()}`;
-      const loadObj = dt => { try { return JSON.parse(safeGet(getKeyForDt(dt)) || "{}"); } catch (e) { return {}; } };
-      const isDayComplete = dt => { const obj = loadObj(dt); return pKeys.every(k => !!obj[k]); };
+      const loadObj = dt => readPrayerDayObj(dt);
+      const isDayComplete = dt => { const obj = readPrayerDayObj(dt); return pKeys.every(k => !!obj[k]); };
 
       function paintPrayers(dirCls) {
         const selDt = getDtForIdx(selIdx);
@@ -7131,8 +7877,12 @@
             if (!isDayComplete(cur)) break;
             streak++; cur.setDate(cur.getDate() - 1);
           }
-          if (streakTxtEl) streakTxtEl.textContent = streak > 0 ? `Niz: ${streak} ${streak === 1 ? "dan" : "dana"}` : "Sedmični pregled";
+          const strTxt = streak > 0 ? `Niz: ${streak} ${streak === 1 ? "dan" : "dana"}` : "Sedmični pregled";
+          if (streakTxtEl) streakTxtEl.textContent = strTxt;
+          const rStr = document.getElementById("pRingStreakTxt");
+          if (rStr) rStr.innerHTML = `Niz <strong>${streak}d</strong>`;
         }
+        if (typeof updatePracticeRing === "function") updatePracticeRing();
       }
 
       btns.forEach(b => {
@@ -7151,6 +7901,7 @@
         });
       });
       paintPrayers();
+      window.refreshPrayersUI = () => paintPrayers();
     })();
 
     // === TVOJI YOUTUBE LINKOVI (samo zalijepi puni YouTube URL ili ID između navodnika) ===
@@ -10136,6 +10887,7 @@
       if (el.id === "qiblaModal") stopCompass();
       if (el.id === "coachModal") stopCoachAuto();
       if (el.id === "fastCoachModal") stopFastCoachAuto();
+      if (el.id === "recapModal") stopRecapAuto();
       if (el.id === "guideModal") {
         sheetSwipeBind = null;
         document.getElementById("guideModalText")?.querySelectorAll("iframe").forEach(f => f.remove());
@@ -10175,12 +10927,23 @@
 
     // Toast & Islamski Nur efekat (120Hz, bez teškog canvasa)
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, undoLabel, undoFn) {
       const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+      if (undoFn) {
+        t.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="toast-undo" id="toastUndoBtn">${escapeHtml(undoLabel || "Poništi")}</button>`;
+        t.classList.add("has-undo");
+        document.getElementById("toastUndoBtn")?.addEventListener("click", () => {
+          clearTimeout(toastTimer);
+          t.classList.remove("show", "has-undo");
+          undoFn();
+        }, { once: true });
+      } else {
+        t.textContent = msg;
+        t.classList.remove("has-undo");
+      }
+      t.classList.add("show");
+      toastTimer = setTimeout(() => t.classList.remove("show", "has-undo"), undoFn ? 5500 : 2100);
     }
     function showNurCelebrate(msg, anchorEl) {
       if (msg) showToast(msg);
@@ -10237,6 +11000,8 @@
       sourceIn.value = cfg.calcSource;
       safeSaveCfg();
       if (navigator.vibrate) navigator.vibrate(12);
+      const clk = document.getElementById("clock");
+      if (clk) { clk.classList.remove("is-morph"); void clk.offsetWidth; clk.classList.add("is-morph"); }
       showToast(cfg.calcSource === "izbih" ? "✓ Takvim IZBiH (vaktija.ba)" : `✓ Astronomski (${cfg.fajrAngle}°)`);
       renderDaily();
     });
@@ -10255,7 +11020,6 @@
       ram_during: v => buildRamDuringView(v),
       tawheed_shirk: v => buildTawheedView(v),
       nullifiers_10: v => buildNullifiersView(v),
-      wala_qadar: v => buildWalaQadarView(v),
       usul_sunnah: v => buildUsulSunnahView(v),
       zakat_hajj: v => buildZakatHajjView(v),
       asma_sifat: v => buildAsmaSifatView(v),
@@ -10448,37 +11212,53 @@
       sheetSwipeBind = tabBtns.length > 1 ? { sKey, tabBtns } : null;
 
       if (sKey === "adhkar_daily" || sKey === "adhkar" || sKey === "adhkar_sleep") {
-        document.querySelectorAll("#guideModalText .adhkar-card").forEach(card => {
+        const nowD = new Date();
+        const adhStorageKey = `vk_adhkar_${nowD.getFullYear()}_${nowD.getMonth()+1}_${nowD.getDate()}`;
+        const tabTag = document.querySelector("#guideModalText .rk-btn.active")?.dataset.tabv || "def";
+        let adhMap = {};
+        try { adhMap = JSON.parse(safeGet(adhStorageKey) || "{}"); } catch (e) {}
+
+        document.querySelectorAll("#guideModalText .adhkar-card").forEach((card, idx) => {
+          const btn = card.querySelector(".adhkar-count-btn");
+          if (!btn) return;
+          const target = Number(btn.dataset.target);
+          const itemKey = `${sKey}_${tabTag}_${idx}`;
+          const paintCard = (val) => {
+            btn.dataset.cur = val;
+            if (val >= target) {
+              btn.textContent = `✓ ${target}/${target}`;
+              btn.classList.add("done");
+              card.classList.add("done");
+            } else {
+              btn.textContent = `${val} / ${target}`;
+              btn.classList.remove("done");
+              card.classList.remove("done");
+            }
+          };
+          if (adhMap[itemKey] > 0) paintCard(Math.min(target, Number(adhMap[itemKey])));
+
           card.addEventListener("click", (e) => {
-            const btn = card.querySelector(".adhkar-count-btn");
-            if (!btn) return;
-            const target = Number(btn.dataset.target);
             let cur = Number(btn.dataset.cur);
             if (cur >= target) {
               if (e.target.closest(".adhkar-count-btn")) {
                 cur = 0;
-                btn.dataset.cur = 0;
-                btn.textContent = `0 / ${target}`;
-                btn.classList.remove("done");
-                card.classList.remove("done");
+                delete adhMap[itemKey];
+                safeSet(adhStorageKey, JSON.stringify(adhMap));
+                paintCard(0);
               }
               return;
             }
             cur++;
-            btn.dataset.cur = cur;
+            adhMap[itemKey] = cur;
+            safeSet(adhStorageKey, JSON.stringify(adhMap));
+            paintCard(cur);
             if (cur >= target) {
-              btn.textContent = `✓ ${target}/${target}`;
-              btn.classList.add("done");
-              card.classList.add("done");
               const allBtns = [...document.querySelectorAll("#guideModalText .adhkar-count-btn")];
               const allDone = sKey === "adhkar_daily" && allBtns.length > 0 && allBtns.every(b => b.classList.contains("done"));
               if (allDone && window.markDailyVirdDone) window.markDailyVirdDone("adhkar");
               if (navigator.vibrate) navigator.vibrate([18, 35, 18]);
               showNurCelebrate(allDone ? "MašaAllah! Zikr upisan u Dnevni Vird ✓" : "Tekabbelallah! • Zikr završen", btn);
-            } else {
-              btn.textContent = `${cur} / ${target}`;
-              if (navigator.vibrate) navigator.vibrate(10);
-            }
+            } else if (navigator.vibrate) navigator.vibrate(10);
           });
         });
       }
@@ -10591,32 +11371,57 @@
     })();
 
     // Pametna pretraga svih tema, Kruga Poslanika ﷺ i keširanih hadisa
-    (function initKnowledgeSearch() {
-      const inp = document.getElementById("kSearchInput");
-      const clr = document.getElementById("kSearchClr");
-      const resBox = document.getElementById("kSearchRes");
-      const tabsBar = document.getElementById("kSubTabs");
-      const progStrip = document.getElementById("kProgStrip");
-      const panels = ["ksubTevhid", "ksubMenhedz", "ksubAhlak"].map(id => document.getElementById(id));
-      if (!inp) return;
+    // Univerzalna brza pretraga (Bottom Sheet preko bilo kojeg taba)
+    (function initGlobalSearch() {
+      const searchModal = document.getElementById("searchModal");
+      const inp = document.getElementById("gsInput");
+      const clr = document.getElementById("gsClr");
+      const pillsBox = document.getElementById("gsPills");
+      const resBox = document.getElementById("gsResults");
+      const catsBar = document.getElementById("gsCats");
+      if (!searchModal || !inp) return;
 
+      let cat = "all", INDEX = null;
       const norm = s => String(s || "").toLowerCase()
         .replace(/[čć]/g, "c").replace(/[ž]/g, "z").replace(/[š]/g, "s").replace(/đ/g, "dj");
 
-      const INDEX = Object.entries(SALAH_DATA).map(([k, item]) => ({
+      const IBADET_KEYS = new Set(["conditions","wudu","istinja","prayer","pillars","recitation","masbuq","sahw","adhkar_daily","adhkar","adhkar_sleep","purif","travel","eid_prayer","janazah","fard_sabah","fard_podne","fard_ikindija","fard_aksam","fard_jacija","hypocrisy_fajr_isha","note_fard","note_muakkadah","note_extra","note_witr","witr","tahajjud","duha","sunnah_rules","forbidden","isha_time","friday","ram_before","ram_during","ram_last10","ram_after","ram_excuses","missed_prayers","women_purif","adhan_mosque","tehijjet_wudu","istikhara","video_guides","zakat_hajj"]);
+      const ZNANJE_KEYS = new Set(["usul_3","tawheed_shirk","asma_sifat","nullifiers_10","shahadah_hakimiyyah","akida_traps","tawassul_shafaah","sihr_amajlije","iman_deep","angels_books_prophets","akhira_qiyamah","signs_hour","qadar_deep","usul_sunnah","seerah_summary","sahabah_ummah","wala_only","deviant_sects","menhedz_nasiha","faq_music","faq_major_harams","faq_bidah_bosnia","faq_holidays","book_roadmap"]);
+
+      const getCat = k => IBADET_KEYS.has(k) ? "ibadet" : ZNANJE_KEYS.has(k) ? "znanje" : "ahlak";
+      const catLabel = c => c === "ibadet" ? "Namaz & Post" : c === "znanje" ? "Tevhid & Menhedž" : "Ahlak & Dove";
+
+      const getIndex = () => INDEX || (INDEX = Object.entries(SALAH_DATA).map(([k, item]) => ({
         kind: "salah",
+        cat: getCat(k),
         key: k,
         title: item.title,
         sub: item.sub,
         hay: norm(`${item.title} ${item.sub} ${item.render().replace(/<[^>]+>/g, " ")}`)
-      }));
+      })));
+
+      const QUICK_TAGS = ["Sihr", "Vitr", "Dova", "Širk", "Kunut", "Istihara", "Muzika", "Zekat", "Knjige"];
+      pillsBox.innerHTML = QUICK_TAGS.map(t => `<button type="button" class="gs-pill" data-gstag="${t}">${t}</button>`).join("");
+      pillsBox.querySelectorAll("[data-gstag]").forEach(b => {
+        b.addEventListener("mousedown", e => e.preventDefault());
+        b.addEventListener("click", () => { tapVib(); inp.value = b.dataset.gstag; runSearch(); });
+      });
+
+      const hi = (str, rawQ) => {
+        const safe = escapeHtml(str);
+        const qClean = rawQ.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return qClean ? safe.replace(new RegExp(`(${qClean})`, "gi"), `<span class="gs-hi">$1</span>`) : safe;
+      };
+
+      const syncPills = () => pillsBox.classList.toggle("open", document.activeElement === inp && inp.value.trim().length === 0);
 
       function getDynamicHits(q) {
         const extra = [];
         if (typeof CIRCLE_PEOPLE === "object") {
           Object.entries(CIRCLE_PEOPLE).forEach(([k, p]) => {
-            const hay = norm(`${p.name} ${p.tag} ${p.rel} ${p.bio}`);
-            if (hay.includes(q)) extra.push({ kind: "circle", key: k, title: p.name, sub: `Krug Poslanika ﷺ • ${p.tag}` });
+            if (!q || norm(`${p.name} ${p.tag} ${p.rel} ${p.bio}`).includes(q)) {
+              extra.push({ kind: "circle", cat: "hadith", key: k, title: p.name, sub: `Krug Poslanika ﷺ • ${p.tag}` });
+            }
           });
         }
         try {
@@ -10624,111 +11429,100 @@
             const lsKey = localStorage.key(i);
             if (!lsKey || !lsKey.startsWith("vk_he_one_")) continue;
             const it = JSON.parse(localStorage.getItem(lsKey) || "null");
-            if (it && norm(`${it.title} ${it.body} ${it.explanation || ""}`).includes(q)) {
-              extra.push({ kind: "hadith", key: String(it.id), title: it.title, sub: `${it.catLabel || "Hadis"} • Keširano` });
+            if (it && (!q || norm(`${it.title} ${it.body} ${it.explanation || ""}`).includes(q))) {
+              extra.push({ kind: "hadith", cat: "hadith", key: String(it.id), title: it.title, sub: `${it.catLabel || "Hadis"} • Keširano` });
             }
           }
         } catch (e) {}
         return extra;
       }
 
-      const QUICK_TAGS = ["Sihr", "Dova", "Vitr", "Širk", "Knjige", "Muzika", "Istihara", "Zekat"];
-      const pillsBox = document.createElement("div");
-      pillsBox.className = "k-search-pills";
-      pillsBox.innerHTML = QUICK_TAGS.map(t => `<button type="button" class="k-sp-pill" data-qtag="${t}">${t}</button>`).join("");
-      inp.closest(".k-search-wrap")?.insertAdjacentElement("afterend", pillsBox);
-      pillsBox.querySelectorAll("[data-qtag]").forEach(b => b.addEventListener("mousedown", e => e.preventDefault()));
-      pillsBox.querySelectorAll("[data-qtag]").forEach(b => b.addEventListener("click", () => {
-        tapVib();
-        inp.value = b.dataset.qtag;
-        runSearch();
-      }));
-
-      const hiText = (str, rawQ) => {
-        const safe = escapeHtml(str);
-        const qClean = rawQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        return qClean ? safe.replace(new RegExp(`(${qClean})`, "gi"), `<span class="k-hi">$1</span>`) : safe;
-      };
-
-      function syncSearchPills() {
-        const focused = document.activeElement === inp;
-        const empty = inp.value.trim().length < 2;
-        pillsBox.classList.toggle("open", focused && empty);
-      }
-      inp.addEventListener("focus", syncSearchPills);
-      inp.addEventListener("blur", () => setTimeout(syncSearchPills, 120));
-
       function runSearch() {
         const rawTrim = inp.value.trim();
         const q = norm(rawTrim);
-        clr.classList.toggle("show", q.length > 0);
-        const active = q.length >= 2;
-        syncSearchPills();
-        resBox.classList.toggle("hidden", !active);
-        tabsBar.classList.toggle("hidden", active);
-        if (progStrip) progStrip.classList.toggle("hidden", active);
-        panels.forEach(p => {
-          if (active) p.classList.add("hidden");
-          else p.classList.toggle("hidden", p.id !== KSUB_PANELS[activeKSubTab]);
-        });
-        if (!active) { resBox.innerHTML = ""; return; }
+        clr.classList.toggle("show", rawTrim.length > 0);
+        syncPills();
 
-        const hits = [...getDynamicHits(q), ...INDEX.filter(it => it.hay.includes(q))].slice(0, 16);
+        let hits = [];
+        if (cat === "all" || cat === "hadith") hits.push(...getDynamicHits(q));
+        if (cat !== "hadith") {
+          const base = getIndex().filter(it => (cat === "all" || it.cat === cat) && (!q || it.hay.includes(q)));
+          hits.push(...base);
+        }
+        hits = hits.slice(0, 20);
+
         if (!hits.length) {
-          resBox.innerHTML = `<div class="k-empty-res soft-pop">Nema pronađenih tema za „${escapeHtml(rawTrim)}“.</div>`;
+          resBox.innerHTML = `<div class="k-empty-res soft-pop">Nema rezultata${rawTrim ? ` za „${escapeHtml(rawTrim)}“` : ""}.</div>`;
           return;
         }
-        resBox.innerHTML = `<div class="acc-list">` + hits.map((h, i) => `
-          <div class="glass k-shortcut k-res-row" style="--i:${i};" data-skind="${h.kind}" data-skey="${escapeHtml(h.key)}">
-            <div class="acc-top">
-              <div class="acc-left">
-                <span class="card-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-                <div><div class="acc-title">${hiText(h.title, rawTrim)}</div><div class="acc-sub">${escapeHtml(h.sub)}</div></div>
-              </div>
-              <div class="acc-right"><span class="acc-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+        resBox.innerHTML = hits.map((h, i) => `
+          <div class="row gs-row" style="--i:${i};" data-skind="${h.kind}" data-skey="${escapeHtml(h.key)}">
+            <div style="min-width:0;flex:1;">
+              <div class="row-name" style="font-size:13.5px;font-weight:700;">${hi(h.title, rawTrim)}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(h.sub)}</div>
             </div>
-          </div>`).join("") + `</div>`;
+            <span class="r-badge b-tahajjud" style="min-width:0;font-size:10px;padding:3px 8px;">${h.kind==="salah"?catLabel(h.cat):(h.kind==="circle"?"Ashab":"Hadis")}</span>
+          </div>`).join("");
 
         resBox.querySelectorAll("[data-skey]").forEach(el => {
           el.addEventListener("click", () => {
-            const kind = el.dataset.skind;
-            const k = el.dataset.skey;
-            if (kind === "circle") {
-              circleState.filter = CIRCLE_LAYOUTS.all.nodes[k] ? "all" : (CIRCLE_PEOPLE[k]?.cat || "all");
-              circleState.selected = k;
-              document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b.dataset.cflt === circleState.filter));
-              renderCircleMap();
-              openModal(circleModal);
-              return;
-            }
-            if (kind === "hadith") {
-              try {
-                const it = JSON.parse(safeGet(`vk_he_one_${k}`) || "null");
-                if (it) {
-                  swapKCard(document.getElementById("kCard"), renderKnowledgeMarkup(it));
-                  openModal(hadithModal);
-                  if (!kState.loaded) ensureKnowledgeLoaded(null, true);
-                }
-              } catch (e) {}
-              return;
-            }
-            const item = SALAH_DATA[k];
-            if (!item) return;
-            document.getElementById("guideModalTitle").textContent = item.title;
-            document.getElementById("guideModalSub").textContent = item.sub;
-            document.getElementById("guideModalBadge").innerHTML = "";
-            const gTxt = document.getElementById("guideModalText");
-            gTxt.classList.remove("plain");
-            gTxt.innerHTML = item.render();
-            attachSheetTabs(k);
-            if (document.querySelector(`#knowledgeView [data-salah="${k}"]`)) markTopicRead(k);
-            guideModal.querySelector(".sheet").scrollTop = 0;
-            openModal(guideModal);
+            const kind = el.dataset.skind, k = el.dataset.skey;
+            closeModal(searchModal);
+            setTimeout(() => {
+              if (kind === "circle") {
+                circleState.filter = CIRCLE_LAYOUTS.all.nodes[k] ? "all" : (CIRCLE_PEOPLE[k]?.cat || "all");
+                circleState.selected = k;
+                document.querySelectorAll("[data-cflt]").forEach(b => b.classList.toggle("active", b.dataset.cflt === circleState.filter));
+                renderCircleMap(); openModal(circleModal);
+                return;
+              }
+              if (kind === "hadith") {
+                try {
+                  const it = JSON.parse(safeGet(`vk_he_one_${k}`) || "null");
+                  if (it) {
+                    swapKCard(document.getElementById("kCard"), renderKnowledgeMarkup(it));
+                    openModal(hadithModal);
+                    if (!kState.loaded) ensureKnowledgeLoaded(null, true);
+                  }
+                } catch (e) {}
+                return;
+              }
+              const item = SALAH_DATA[k];
+              if (!item) return;
+              document.getElementById("guideModalTitle").textContent = item.title;
+              document.getElementById("guideModalSub").textContent = item.sub;
+              document.getElementById("guideModalBadge").innerHTML = "";
+              const gTxt = document.getElementById("guideModalText");
+              gTxt.classList.remove("plain");
+              gTxt.innerHTML = item.render();
+              attachSheetTabs(k);
+              if (document.querySelector(`#knowledgeView [data-salah="${k}"]`)) markTopicRead(k);
+              guideModal.querySelector(".sheet").scrollTop = 0;
+              openModal(guideModal);
+            }, 190);
           });
         });
       }
+
+      window.openUniversalSearch = () => {
+        tapVib();
+        openModal(searchModal);
+        runSearch();
+        setTimeout(() => inp.focus(), 230);
+      };
+
+      catsBar.querySelectorAll("[data-gscat]").forEach(b => b.addEventListener("click", () => {
+        cat = b.dataset.gscat;
+        catsBar.querySelectorAll(".k-cat").forEach(x => x.classList.toggle("active", x === b));
+        b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        tapVib(); runSearch();
+      }));
+      inp.addEventListener("focus", syncPills);
+      inp.addEventListener("blur", () => setTimeout(syncPills, 120));
       inp.addEventListener("input", runSearch);
       clr.addEventListener("click", () => { inp.value = ""; runSearch(); inp.focus(); });
+      document.getElementById("closeSearchBtn")?.addEventListener("click", () => closeModal(searchModal));
+      searchModal.addEventListener("click", e => { if (e.target === searchModal) closeModal(searchModal); });
     })();
 
     // === ANIMIRANI VODIČ ZA POST (Horizont & Zablude po Selefu) ===
@@ -11603,7 +12397,46 @@
         }).catch(() => {});
       }
     }
-    document.getElementById("openSettingsBtn").addEventListener("click", () => { updateStorageStatusUI(); openModal(modal); });
+    function getBackupLevel() {
+      let prayersCnt = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith("vk_prayers_y_")) {
+            try { prayersCnt += Object.keys(JSON.parse(localStorage.getItem(k) || "{}")).length; } catch (e) {}
+          } else if (k && (k.startsWith("vk_prayers_") || k.startsWith("vk_vird_"))) prayersCnt++;
+        }
+      } catch (e) {}
+      if (prayersCnt < 14) return 0;
+      const days = (Date.now() - (cfg.lastBackupAt || 0)) / 86400000;
+      if (!cfg.lastBackupAt) return prayersCnt >= 30 ? 2 : 1;
+      return days >= 30 ? 2 : days >= 7 ? 1 : 0;
+    }
+    function syncBackupDot() {
+      const btn = document.getElementById("openSettingsBtn");
+      if (!btn) return;
+      const lvl = getBackupLevel();
+      btn.classList.toggle("has-badge", lvl > 0);
+      btn.classList.toggle("is-soft", lvl === 1);
+    }
+    syncBackupDot();
+
+    document.getElementById("openGlobalSearchBtn")?.addEventListener("click", () => window.openUniversalSearch?.());
+
+    let bkGuided = false;
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      updateStorageStatusUI();
+      openModal(modal);
+      if (getBackupLevel() > 0 && !bkGuided) {
+        bkGuided = true;
+        setTimeout(() => {
+          const ex = document.getElementById("exportBackupBtn");
+          ex?.scrollIntoView({ behavior: "smooth", block: "center" });
+          ex?.classList.add("bk-highlight");
+          setTimeout(() => ex?.classList.remove("bk-highlight"), 4100);
+        }, 280);
+      }
+    });
     document.getElementById("closeSettingsBtn").addEventListener("click", () => closeModal(modal));
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(modal); });
 
@@ -11686,8 +12519,8 @@
     }
 
     function attachCompassListeners() {
-      window.addEventListener("deviceorientationabsolute", onOrientation);
-      window.addEventListener("deviceorientation", onOrientation);
+      if ("ondeviceorientationabsolute" in window) window.addEventListener("deviceorientationabsolute", onOrientation);
+      else window.addEventListener("deviceorientation", onOrientation);
       compassSensorTimer = setTimeout(() => {
         if (smoothHeading === null && compassActive) {
           compassStatus.textContent = "Kompas senzor ne šalje podatke — koristite uputstvo sa Suncem iznad.";
@@ -11798,8 +12631,10 @@
     });
 
     document.getElementById("tasbihResetBtn").addEventListener("click", () => {
+      const snap = { ...tState };
       tState.stage = 0; tState.count = 0;
       renderTasbih();
+      if (snap.count > 0) showToast("Tesbih resetovan", "Poništi", () => { tState = snap; renderTasbih(); });
     });
 
     // Boje i postavke listeneri
@@ -11878,6 +12713,7 @@
         URL.revokeObjectURL(a.href);
         cfg.lastBackupAt = Date.now();
         safeSaveCfg();
+        syncBackupDot();
         updateStorageStatusUI();
         showToast("✓ Backup preuzet");
       } catch (e) { showToast("Greška pri izvozu"); }
@@ -11901,7 +12737,11 @@
           if (!cnt) return showToast("Neispravan backup fajl");
           cfg = safeLoadCfg();
           citySelect.value = cfg.cityIndex;
-          syncInputs(); applyTheme();
+          syncInputs(); applyTheme(); paintReadMarks();
+          window.refreshPrayersUI?.();
+          window.refreshVirdUI?.();
+          updateQuizBestUI?.();
+          syncBackupDot();
           if (activeTab === "monthly") renderMonthly(); else renderDaily();
           showToast(`✓ Uvezeno ${cnt} stavki — osvježi ako treba`);
         } catch (err) { showToast("Greška pri čitanju JSON fajla"); }
@@ -11943,6 +12783,16 @@
       if (activeTab === "monthly") renderMonthly(); else renderDaily();
     });
 
+    presetIn?.addEventListener("change", () => {
+      if (presetIn.value === "custom") return;
+      const [fa, ia] = presetIn.value.split("_").map(Number);
+      cfg.fajrAngle = fa; cfg.ishaAngle = ia;
+      if (cfg.calcSource === "izbih") cfg.calcSource = "astro";
+      syncInputs(); safeSaveCfg();
+      if (activeTab === "monthly") renderMonthly(); else renderDaily();
+      showToast(`✓ Uglovi: ${fa}° / ${ia}°`);
+    });
+
     [fajrIn, ishaIn, asrIn, hijriIn, latIn, lngIn, sourceIn, ramIn].forEach(el => {
       el.addEventListener("change", () => {
         cfg.fajrAngle = parseFloat(fajrIn.value) || 14.6;
@@ -11953,7 +12803,7 @@
         cfg.lng = parseFloat(lngIn.value) || cfg.lng;
         cfg.calcSource = sourceIn.value;
         cfg.ramadanMode = ramIn.value;
-        safeSaveCfg();
+        syncInputs(); safeSaveCfg();
         if (activeTab === "monthly") renderMonthly(); else renderDaily();
       });
     });
@@ -12277,6 +13127,10 @@
           cfg = safeLoadCfg();
           citySelect.value = cfg.cityIndex;
           syncInputs(); applyTheme(); paintReadMarks(); renderDaily();
+          window.refreshPrayersUI?.();
+          window.refreshVirdUI?.();
+          updateQuizBestUI?.();
+          syncBackupDot();
           showToast("✓ Podaci vraćeni iz sigurnosne pohrane");
         }
       }

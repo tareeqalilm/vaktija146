@@ -12,13 +12,13 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "vaktija-icon.png",
+      "src": "vaktija-icon.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "vaktija-icon.png",
+      "src": "vaktija-icon.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

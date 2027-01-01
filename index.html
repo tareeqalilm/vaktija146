@@ -57,6 +57,7 @@
       background-color: var(--bg-base);
       color: var(--text);
       overflow-x: hidden;
+      overscroll-behavior-x: none;
     }
 
     .bg-layer {
@@ -138,6 +139,7 @@
       position: relative;
       z-index: 1;
       max-width: 460px;
+      touch-action: pan-y;
       margin: 0 auto;
       padding: calc(10px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
     }
@@ -277,10 +279,12 @@
       justify-content: center;
       padding: 0;
       border-radius: 999px;
+      touch-action: manipulation;
       cursor: pointer;
       transition: color 0.2s ease, opacity 0.2s ease;
     }
     .dock-btn svg {
+      pointer-events: none;
       transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), stroke-width 0.2s ease;
       will-change: transform;
     }
@@ -312,7 +316,7 @@
     .hero {
       position: relative;
       border-radius: 22px;
-      padding: 23px 16px 15px;
+      padding: 12px 16px 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -323,42 +327,77 @@
       cursor: pointer;
       transition: transform 0.14s var(--ease);
     }
-    .hero-fast-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 34px;
-      height: 34px;
+    .hero-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-src-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hero-src-left span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-src-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      border: none;
-      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+    .hero-head-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .hero-src-act {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .hero-fast-badge {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
       display: none;
       align-items: center;
       justify-content: center;
       color: var(--accent-light);
-      opacity: 0.88;
+      opacity: 0.92;
       cursor: pointer;
       z-index: 2;
       transition: transform 0.16s var(--ease), opacity 0.2s, background 0.2s;
     }
     .hero-fast-badge.show { display: inline-flex; }
-    .hero-fast-badge:active {
-      transform: scale(0.86);
-      background: var(--accent-soft);
-      opacity: 1;
-    }
+    .hero-fast-badge:active { transform: scale(0.86); opacity: 1; }
     .hero-fast-badge.gold {
       color: var(--gold);
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, transparent 70%);
+      border-color: rgba(251, 191, 36, 0.36);
+      background: rgba(251, 191, 36, 0.14);
     }
-    .hero-fast-badge.gold:active { background: rgba(251, 191, 36, 0.16); }
     .hero-fast-badge::after {
       content: "";
       position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 4.5px;
-      height: 4.5px;
+      top: 4px;
+      right: 4px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
       background: currentColor;
       animation: fastBreathe 2.6s ease-in-out infinite;
@@ -3130,6 +3169,81 @@
       color: var(--gold);
       font-variant-numeric: tabular-nums;
     }
+
+    /* 120Hz Morph, Shimmer, Check-Pop i Donut */
+    .prayer-card, .month-card, .guide-card { position: relative; will-change: height; }
+    .morph-ghost {
+      position: absolute; pointer-events: none; margin: 0; z-index: 1;
+      will-change: transform, opacity;
+      border: none !important; background: transparent !important; box-shadow: none !important;
+    }
+    .morph-in-next  { animation: morphInNext 0.32s var(--ease) both; will-change: transform, opacity; }
+    .morph-in-prev  { animation: morphInPrev 0.32s var(--ease) both; will-change: transform, opacity; }
+    .morph-out-next { animation: morphOutNext 0.32s var(--ease) both; will-change: transform, opacity; }
+    .morph-out-prev { animation: morphOutPrev 0.32s var(--ease) both; will-change: transform, opacity; }
+    .morph-in-pop   { animation: morphInPop 0.22s var(--ease) 0.08s both; will-change: transform, opacity; }
+    .morph-out-pop  { animation: morphOutPop 0.11s ease-out both; will-change: transform, opacity; }
+    .title-slide-next { animation: titleInNext 0.30s var(--ease) both; }
+    .title-slide-prev { animation: titleInPrev 0.30s var(--ease) both; }
+    .soft-pop { animation: softPop 0.22s var(--ease) both; }
+    .slide-r { animation: subSlideR 0.22s var(--ease) both; }
+    .slide-l { animation: subSlideL 0.22s var(--ease) both; }
+    @keyframes morphInNext  { from { opacity: 0.25; transform: translateX(104%); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes morphOutNext { from { opacity: 1; transform: translateX(0); } to { opacity: 0.15; transform: translateX(-104%); } }
+    @keyframes morphInPrev  { from { opacity: 0.25; transform: translateX(-104%); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes morphOutPrev { from { opacity: 1; transform: translateX(0); } to { opacity: 0.15; transform: translateX(104%); } }
+    @keyframes morphInPop   { from { opacity: 0; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
+    @keyframes morphOutPop  { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.975); } }
+    @keyframes titleInNext  { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes titleInPrev  { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes softPop { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+    .row-prog-fill, .k-prog-fill, .coach-prog-fill, .bar-fill, .h-bar-fill { position: relative; overflow: hidden; }
+    .row-prog-fill::after, .k-prog-fill::after, .coach-prog-fill::after, .bar-fill::after, .h-bar-fill::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, transparent 22%, rgba(255,255,255,0.16) 40%, rgba(255,255,255,0.46) 50%, rgba(255,255,255,0.16) 60%, transparent 78%, transparent 100%);
+      transform: translateX(-100%);
+      will-change: transform;
+      animation: eePulse 2.7s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+    @keyframes eePulse { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .k-prog-fill.is-full, .vird-badge.is-full {
+      background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b);
+      background-size: 200% 100%;
+      color: #1a1200;
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+      animation: barShimmer 2.4s linear infinite;
+    }
+    @keyframes barShimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+    .hero.ramadan-on { animation: heroBreathe 3.4s ease-in-out infinite; }
+    @keyframes heroBreathe {
+      0%, 100% { box-shadow: 0 6px 24px rgba(251, 191, 36, 0.10), inset 0 1px 0 rgba(255,255,255,0.10); }
+      50% { box-shadow: 0 8px 32px rgba(251, 191, 36, 0.22), inset 0 1px 0 rgba(255,255,255,0.18); }
+    }
+
+    @keyframes chkPop { 0% { transform: scale(0.75); } 60% { transform: scale(1.22); } 100% { transform: scale(1.06); } }
+    .vird-row.done .vird-chk, .pt-pill.done .pt-dot { animation: chkPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .vird-row.done .vird-txt { opacity: 0.54; text-decoration: none; }
+    .vird-line { position: relative; display: inline-block; max-width: 100%; }
+    .vird-line::after {
+      content: ""; position: absolute; left: 0; top: 53%; height: 1.5px; width: 0%;
+      background: var(--accent-light); transition: width 0.28s var(--ease);
+    }
+    .vird-row.done .vird-line::after { width: 100%; }
+
+    .donut-card {
+      border-radius: 18px; padding: 13px 14px; display: flex; align-items: center; gap: 14px;
+      margin-bottom: 10px; background: var(--surface-sub); border: 1px solid var(--line);
+    }
+    .donut-legend { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .dl-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
+    .dl-left { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--muted); font-weight: 600; }
+    .dl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dl-val { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text-strong); flex-shrink: 0; }
+    @keyframes donutPop { from { opacity: 0; transform: scale(0.86) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+    .donut-anim { animation: donutPop 0.42s var(--ease) both; transform-origin: center; }
   </style>
 </head>
 <body>
@@ -3173,9 +3287,15 @@
     <!-- 1. DNEVNI PRIKAZ -->
     <div id="dailyView" class="view">
       <div class="glass hero" id="heroCard">
-        <button type="button" class="hero-fast-badge" id="heroFastBadge" aria-label="Post / Ramazan">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
+        <div class="hero-head" id="heroSourceHead">
+          <span class="hero-src-left" id="heroSrcLeft"><span class="hero-src-dot"></span><span>Astronomski 14.6°</span></span>
+          <span class="hero-head-right">
+            <span class="hero-src-act" id="heroSrcAct">IZBiH &#8644;</span>
+            <button type="button" class="hero-fast-badge" id="heroFastBadge" aria-label="Post / Ramazan">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </span>
+        </div>
         <div class="clock" id="clock">--:--:--</div>
         <div id="statusPills"></div>
         <div class="hero-split">
@@ -4277,12 +4397,17 @@
 
       <div class="sec-title">Izgled i Boje</div>
       <div class="swatches">
-        <button type="button" class="swatch" data-color="#34d399" style="background:#34d399"></button>
-        <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8"></button>
-        <button type="button" class="swatch" data-color="#a78bfa" style="background:#a78bfa"></button>
-        <button type="button" class="swatch" data-color="#fbbf24" style="background:#fbbf24"></button>
-        <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444"></button>
-        <button type="button" class="swatch" data-color="#2dd4bf" style="background:#2dd4bf"></button>
+        <button type="button" class="swatch" data-color="#34d399" style="background:#34d399" title="Smaragd"></button>
+        <button type="button" class="swatch" data-color="#2dd4bf" style="background:#2dd4bf" title="Tirkiz"></button>
+        <button type="button" class="swatch" data-color="#22d3ee" style="background:#22d3ee" title="Cijan"></button>
+        <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8" title="Nebesko"></button>
+        <button type="button" class="swatch" data-color="#818cf8" style="background:#818cf8" title="Indigo"></button>
+        <button type="button" class="swatch" data-color="#a78bfa" style="background:#a78bfa" title="Lavanda"></button>
+        <button type="button" class="swatch" data-color="#f472b6" style="background:#f472b6" title="Ruža"></button>
+        <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444" title="Koralj"></button>
+        <button type="button" class="swatch" data-color="#fb923c" style="background:#fb923c" title="Bakar"></button>
+        <button type="button" class="swatch" data-color="#fbbf24" style="background:#fbbf24" title="Jantar"></button>
+        <button type="button" class="swatch" data-color="#a3e635" style="background:#a3e635" title="Limeta"></button>
         <label class="color-picker-wrap">
           <input type="color" id="customColorInput" value="#34d399" />
           <span>Po želji</span>
@@ -4354,6 +4479,14 @@
         <label for="showReadToggle">Oznake i napredak (Znanje)</label>
         <label class="switch">
           <input type="checkbox" id="showReadToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="wakeLockToggle">Drži ekran budnim (Zikr / Učitelj)</label>
+        <label class="switch">
+          <input type="checkbox" id="wakeLockToggle" />
           <span class="slider"></span>
         </label>
       </div>
@@ -4431,6 +4564,7 @@
       <div class="dev-note">
         Prikazuje FPS, frame ms, GPU čip, JS memoriju i bateriju %. Dodirni okvir u donjem uglu za detalje. (mAh i °C preglednik ne izlaže.)
       </div>
+      <div class="sheet-note" id="setStorageStatus" style="margin-top:6px;margin-bottom:8px;"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
         <button type="button" class="coach-btn primary" id="exportBackupBtn" style="padding:10px;">Izvezi Backup</button>
         <button type="button" class="coach-btn" id="importBackupBtn" style="padding:10px;">Uvezi Backup</button>
@@ -4750,11 +4884,129 @@
       screenMode: "standalone",
       showSeconds: true,
       showReadMarks: false,
+      keepAwake: false,
+      lastBackupAt: 0,
       devHud: false
     };
 
+    const IDB_NAME = "vaktija_fokus_db", IDB_STORE = "kv";
+    const IDB_MIRROR_KEYS = ["vaktija_cfg_v6", "vk_kaza_count", "vk_read_topics", "vaktija_tasbih_v1", "vk_quiz_best"];
+    function isIdbKey(k) { return IDB_MIRROR_KEYS.includes(k) || /^vk_(prayers|vird)_/.test(k); }
+
+    function idbOp(mode, fn) {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => {
+            const tx = req.result.transaction(IDB_STORE, mode);
+            fn(tx.objectStore(IDB_STORE), resolve);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+    function mirrorToIdb(key, val) {
+      idbOp("readwrite", (st, res) => { const r = st.put(val, key); r.onsuccess = () => res(true); r.onerror = () => res(false); });
+    }
+    function readAllFromIdb() {
+      return idbOp("readonly", (st, res) => {
+        const out = {}, req = st.openCursor();
+        req.onsuccess = e => {
+          const cur = e.target.result;
+          if (cur) { out[cur.key] = cur.value; cur.continue(); } else res(out);
+        };
+        req.onerror = () => res(null);
+      });
+    }
+
     function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); } catch (e) {}
+      if (isIdbKey(k)) mirrorToIdb(k, v);
+    }
+
+    function animEl(el, cls = "soft-pop") {
+      if (!el) return;
+      el.classList.remove("slide-r", "slide-l", "soft-pop", "title-slide-next", "title-slide-prev");
+      void el.offsetWidth;
+      el.classList.add(cls);
+      el.addEventListener("animationend", () => el.classList.remove("slide-r", "slide-l", "soft-pop", "title-slide-next", "title-slide-prev"), { once: true });
+    }
+
+    function smoothMorph(cardEl, gridEl, dir, renderFn) {
+      if (!cardEl) { renderFn(); return; }
+      const isSelf = !gridEl || gridEl === cardEl;
+      clearTimeout(cardEl._rhTimer);
+      if (cardEl._finishMorph) cardEl._finishMorph();
+
+      const prevH = cardEl.getBoundingClientRect().height;
+      const cs = getComputedStyle(cardEl);
+      let ghost;
+      if (isSelf) {
+        ghost = document.createElement("div");
+        ghost.innerHTML = cardEl.innerHTML;
+        ghost.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+        ghost.querySelectorAll(".glass").forEach(n => n.classList.remove("glass"));
+        ghost.style.top = cs.paddingTop;
+        ghost.style.left = cs.paddingLeft;
+        ghost.style.width = `${cardEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)}px`;
+      } else {
+        ghost = gridEl.cloneNode(true);
+        ghost.removeAttribute("id");
+        ghost.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+        ghost.classList.remove("glass", "prayer-card", "month-card", "morph-in-next", "morph-in-prev", "morph-in-pop");
+        ghost.style.top = `${gridEl.offsetTop}px`;
+        ghost.style.left = `${gridEl.offsetLeft}px`;
+        ghost.style.width = `${gridEl.offsetWidth}px`;
+        ghost.style.height = `${gridEl.offsetHeight}px`;
+      }
+      ghost.classList.add("morph-ghost", `morph-out-${dir}`);
+
+      cardEl.style.position = "relative";
+      cardEl.style.transition = "none";
+      cardEl.style.height = "";
+      renderFn();
+      const nextH = cardEl.getBoundingClientRect().height;
+
+      let inWrap = null;
+      if (isSelf) {
+        inWrap = document.createElement("div");
+        while (cardEl.firstChild) inWrap.appendChild(cardEl.firstChild);
+        cardEl.appendChild(inWrap);
+        void inWrap.offsetWidth;
+        inWrap.classList.add(`morph-in-${dir}`);
+      } else {
+        gridEl.classList.remove("morph-in-next", "morph-in-prev", "morph-in-pop");
+        void gridEl.offsetWidth;
+        gridEl.classList.add(`morph-in-${dir}`);
+      }
+      cardEl.prepend(ghost);
+
+      cardEl.style.overflow = "hidden";
+      cardEl.style.height = `${prevH}px`;
+      void cardEl.offsetHeight;
+      cardEl.style.transition = "height 0.34s cubic-bezier(0.22, 1, 0.36, 1)";
+      cardEl.style.height = `${nextH}px`;
+
+      cardEl._finishMorph = () => {
+        cardEl._finishMorph = null;
+        ghost.remove();
+        if (inWrap && inWrap.parentNode === cardEl) {
+          while (inWrap.firstChild) cardEl.insertBefore(inWrap.firstChild, inWrap);
+          inWrap.remove();
+        } else if (!isSelf && gridEl) {
+          gridEl.classList.remove("morph-in-next", "morph-in-prev", "morph-in-pop");
+        }
+        cardEl.style.height = "";
+        cardEl.style.overflow = "";
+        cardEl.style.transition = "";
+      };
+      cardEl._rhTimer = setTimeout(cardEl._finishMorph, 360);
+    }
 
     function safeLoadCfg() {
       const raw = safeGet("vaktija_cfg_v6") || safeGet("vaktija_cfg_v5");
@@ -5384,7 +5636,20 @@
         const hDay = parseInt(hb.dataset.hday || "1", 10);
         hb.innerHTML = `${getMoonSvg(hDay)}<span>${hb.dataset.hijri}</span>`;
       }
+      const isCustom = !!CITIES[cfg.cityIndex]?.custom;
       const srcLabel = sourceTag === "izbih" ? "IZBiH" : `${cfg.fajrAngle}°`;
+      const heroSrcLeft = document.getElementById("heroSrcLeft");
+      const heroSrcAct = document.getElementById("heroSrcAct");
+      if (heroSrcLeft) {
+        heroSrcLeft.innerHTML = `<span class="hero-src-dot"></span><span>${sourceTag === "izbih" ? "Takvim IZBiH" : (isCustom ? `GPS (${cfg.fajrAngle}°)` : `Astronomski ${cfg.fajrAngle}°`)}</span>`;
+      }
+      if (heroSrcAct) {
+        heroSrcAct.textContent = isCustom ? "GPS" : (sourceTag === "izbih" ? `${cfg.fajrAngle}° ⇄` : "IZBiH ⇄");
+      }
+      if (target.getDay() === 5 && dayOffset === 0) {
+        const vSub = document.querySelector("#virdCard .vird-sub");
+        if (vSub) vSub.textContent = `Džuma mubarek • Sahat dove: ${formatHM(times[4].h - 1)}–${formatHM(times[4].h)}`;
+      }
       const q = getQiblaInfo(cfg.lat, cfg.lng);
       document.getElementById("coordInfo").textContent =
         `${srcLabel} • Kibla: ${Math.round(q.deg)}° ${q.dirLabel} • ${cfg.lat.toFixed(2)}, ${cfg.lng.toFixed(2)}`;
@@ -5966,6 +6231,7 @@
     const screenIn = document.getElementById("screenMode");
     const showSecIn = document.getElementById("showSecToggle");
     const showReadIn = document.getElementById("showReadToggle");
+    const wakeLockIn = document.getElementById("wakeLockToggle");
     const sourceIn = document.getElementById("calcSource");
     const ramIn = document.getElementById("ramadanMode");
     const devHudIn = document.getElementById("devHudToggle");
@@ -5989,6 +6255,7 @@
       screenIn.value = cfg.screenMode || "standalone";
       showSecIn.checked = cfg.showSeconds !== false;
       showReadIn.checked = !!cfg.showReadMarks;
+      wakeLockIn.checked = !!cfg.keepAwake;
       sourceIn.value = cfg.calcSource;
       ramIn.value = cfg.ramadanMode;
       devHudIn.checked = !!cfg.devHud;
@@ -5997,7 +6264,23 @@
     applyTheme();
 
     document.querySelectorAll(".dock-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      let tx = 0, ty = 0, moved = false, skipUntil = 0;
+      btn.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        tx = e.touches[0].clientX; ty = e.touches[0].clientY; moved = false;
+      }, { passive: true });
+      btn.addEventListener("touchmove", e => {
+        if (e.touches.length === 1 && (Math.abs(e.touches[0].clientX - tx) > 12 || Math.abs(e.touches[0].clientY - ty) > 12)) moved = true;
+      }, { passive: true });
+      btn.addEventListener("touchend", () => {
+        if (moved) return;
+        skipUntil = Date.now() + 450;
+        switchTab(btn.dataset.tab);
+      }, { passive: true });
+      btn.addEventListener("click", () => {
+        if (Date.now() < skipUntil) return;
+        switchTab(btn.dataset.tab);
+      });
     });
 
     const GUIDE_NOTES = {
@@ -6030,17 +6313,17 @@
 
     function updateGuideNote(filterKey) {
       const data = filterKey && GUIDE_NOTES[filterKey];
-      if (!data) {
-        guideNoteEl.className = "hadith-note";
-        guideNoteEl.innerHTML = "";
-        delete guideNoteEl.dataset.skey;
-        return;
-      }
-      guideNoteEl.className = "hadith-note " + data.cls;
-      guideNoteEl.innerHTML = data.html;
-      guideNoteEl.dataset.skey = data.sKey;
-      void guideNoteEl.offsetWidth;
-      guideNoteEl.classList.add("show");
+      smoothMorph(document.getElementById("guideWrap"), null, "pop", () => {
+        if (!data) {
+          guideNoteEl.className = "hadith-note";
+          guideNoteEl.innerHTML = "";
+          delete guideNoteEl.dataset.skey;
+          return;
+        }
+        guideNoteEl.className = "hadith-note show " + data.cls;
+        guideNoteEl.innerHTML = data.html;
+        guideNoteEl.dataset.skey = data.sKey;
+      });
     }
 
     guideNoteEl.addEventListener("click", () => {
@@ -6139,27 +6422,35 @@
     function enableSubSwipe(viewId, keys, getCur, switchFn) {
       const el = document.getElementById(viewId);
       if (!el) return;
-      let sx = 0, sy = 0, st = 0, blocked = false;
+      let sx = 0, sy = 0, lx = 0, ly = 0, st = 0, blocked = true;
       el.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1 || document.querySelector(".modal-backdrop.open") || e.target.closest("input, select")) {
           blocked = true; return;
         }
         blocked = false;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
+        sx = lx = e.touches[0].clientX;
+        sy = ly = e.touches[0].clientY;
         st = Date.now();
       }, { passive: true });
-      el.addEventListener("touchend", (e) => {
-        if (blocked || !e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - sx;
-        const dy = e.changedTouches[0].clientY - sy;
-        const dt = Date.now() - st;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.45 && (dt < 550 || Math.abs(dx) > 75)) {
+      el.addEventListener("touchmove", (e) => {
+        if (blocked || e.touches.length !== 1) return;
+        lx = e.touches[0].clientX;
+        ly = e.touches[0].clientY;
+      }, { passive: true });
+      const endSwipe = (e) => {
+        if (blocked) return;
+        blocked = true;
+        const ex = e.changedTouches?.length ? e.changedTouches[0].clientX : lx;
+        const ey = e.changedTouches?.length ? e.changedTouches[0].clientY : ly;
+        const dx = ex - sx, dy = ey - sy, dt = Date.now() - st;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2 && (dt < 700 || Math.abs(dx) > 65)) {
           const curIdx = keys.indexOf(getCur());
           const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
           if (nextIdx >= 0 && nextIdx < keys.length) switchFn(keys[nextIdx]);
         }
-      }, { passive: true });
+      };
+      el.addEventListener("touchend", endSwipe, { passive: true });
+      el.addEventListener("touchcancel", endSwipe, { passive: true });
     }
     enableSubSwipe("guideView", ["rekati", "namaz", "post"], () => activeSubTab, switchGSub);
     enableSubSwipe("knowledgeView", ["tevhid", "menhedz", "ahlak"], () => activeKSubTab, switchKSub);
@@ -6186,6 +6477,10 @@
       try { state = JSON.parse(safeGet(vKey) || "{}"); } catch (e) {}
       const rows = document.querySelectorAll("#virdList .vird-row");
       const badge = document.getElementById("virdBadge");
+      rows.forEach(r => {
+        const vt = r.querySelector(".vird-txt");
+        if (vt && !vt.querySelector(".vird-line")) vt.innerHTML = `<span class="vird-line">${vt.innerHTML}</span>`;
+      });
 
       function paintVird() {
         let doneCount = 0;
@@ -6197,6 +6492,7 @@
         if (badge) {
           badge.textContent = `${doneCount} / ${rows.length}`;
           badge.classList.toggle("done", doneCount === rows.length);
+          badge.classList.toggle("is-full", doneCount === rows.length);
         }
       }
       rows.forEach(r => {
@@ -6345,10 +6641,27 @@
           mTot += cnt; if (cnt === 5) mFull++;
           cells += `<div class="heat-cell ${cnt ? "lv" + cnt : ""} ${d === todayD ? "today" : ""}">${d}</div>`;
         }
+        const mGoal = todayD * 5;
+        const mPct = Math.min(100, Math.round((mTot / Math.max(1, mGoal)) * 100));
+        const mMissed = Math.max(0, mGoal - mTot);
+        const circ = 2 * Math.PI * 38;
+        const fullFrac = (mFull * 5) / Math.max(1, mGoal);
+        const partFrac = Math.max(0, mTot - mFull * 5) / Math.max(1, mGoal);
+        const missFrac = Math.max(0, 1 - fullFrac - partFrac);
+        const arc = (frac, off, col) => frac <= 0 ? "" : `<circle cx="50" cy="50" r="38" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${(frac*circ).toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-off*circ).toFixed(2)}"/>`;
+        const donutSvg = `<svg class="donut-anim" width="96" height="96" viewBox="0 0 100 100" style="flex-shrink:0;"><g transform="rotate(-90 50 50)">${arc(fullFrac,0,"var(--gold)")}${arc(partFrac,fullFrac,"var(--accent)")}${arc(missFrac,fullFrac+partFrac,"var(--line)")}</g><text x="50" y="51" text-anchor="middle" fill="var(--text-strong)" font-family="'Barlow Condensed',sans-serif" font-size="21" font-weight="600">${mPct}%</text><text x="50" y="64" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-weight="700">${mTot}/${mGoal}</text></svg>`;
         html = `<div class="stat-trio">
             <div class="stat-box"><div class="stat-num">${mTot}</div><div class="stat-lbl">Ovaj mj.</div></div>
             <div class="stat-box"><div class="stat-num gold">${mFull}</div><div class="stat-lbl">Dana 5/5</div></div>
-            <div class="stat-box"><div class="stat-num">${Math.round((mTot / (todayD * 5)) * 100)}%</div><div class="stat-lbl">Prosjek</div></div>
+            <div class="stat-box"><div class="stat-num">${mPct}%</div><div class="stat-lbl">Prosjek</div></div>
+          </div>
+          <div class="donut-card">
+            ${donutSvg}
+            <div class="donut-legend">
+              <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--gold)"></span>Dani 5/5</span><span class="dl-val">${mFull} / ${todayD}</span></div>
+              <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--accent)"></span>Obavljeno</span><span class="dl-val">${mTot} nam.</span></div>
+              <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--line)"></span>Preostalo / prop.</span><span class="dl-val">${mMissed}</span></div>
+            </div>
           </div>
           <div class="heat-wrap">
             <div class="heat-head"><span>P</span><span>U</span><span>S</span><span>Č</span><span>P</span><span>S</span><span>N</span></div>
@@ -9052,15 +9365,15 @@
     }
 
     let kReqSeq = 0;
-    function swapKCard(kCard, html) {
-      kCard.classList.remove("is-loading", "k-fade");
+    function swapKCard(kCard, html, dir) {
+      kCard.classList.remove("is-loading", "k-fade", "slide-r", "slide-l");
       kCard.innerHTML = html;
       kCard.scrollTop = 0;
       void kCard.offsetWidth;
-      kCard.classList.add("k-fade");
+      kCard.classList.add(dir === "next" ? "slide-r" : dir === "prev" ? "slide-l" : "k-fade");
     }
 
-    async function showKnowledgeAt(index) {
+    async function showKnowledgeAt(index, dir) {
       const kCard = document.getElementById("kCard");
       if (!kState.list.length) {
         swapKCard(kCard, `<div class="k-loading">Učitavanje...</div>`);
@@ -9072,14 +9385,14 @@
       const entry = kState.list[kState.idx];
       if (entry.kind === "local" || entry.cat === "ulema") {
         kState.currentItem = entry.item || entry;
-        swapKCard(kCard, renderKnowledgeMarkup(kState.currentItem));
+        swapKCard(kCard, renderKnowledgeMarkup(kState.currentItem), dir);
       } else {
         const cached = safeGet(`vk_he_one_${entry.id}`);
         if (!cached) kCard.classList.add("is-loading");
         const item = await fetchHadeethOne(entry.id, entry.catId);
         if (reqId !== kReqSeq) return;
         kState.currentItem = item || SCHOLARS_DATA[kState.idx % SCHOLARS_DATA.length];
-        swapKCard(kCard, renderKnowledgeMarkup(kState.currentItem));
+        swapKCard(kCard, renderKnowledgeMarkup(kState.currentItem), dir);
       }
     }
 
@@ -9131,29 +9444,61 @@
       const btn = e.target.closest(".k-cat");
       if (!btn) return;
       document.querySelectorAll(".k-cat").forEach(b => b.classList.toggle("active", b === btn));
+      btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       ensureKnowledgeLoaded(btn.dataset.kcat);
     });
-    document.getElementById("kPrevBtn").addEventListener("click", () => { tapVib(); showKnowledgeAt(kState.idx - 1); });
-    document.getElementById("kNextBtn").addEventListener("click", () => { tapVib(); showKnowledgeAt(kState.idx + 1); });
+    document.getElementById("kPrevBtn").addEventListener("click", () => { tapVib(); showKnowledgeAt(kState.idx - 1, "prev"); });
+    document.getElementById("kNextBtn").addEventListener("click", () => { tapVib(); showKnowledgeAt(kState.idx + 1, "next"); });
+    (function initHadithSwipe() {
+      const card = document.getElementById("kCard");
+      if (!card) return;
+      let sx = 0, sy = 0, st = 0;
+      card.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }
+      }, { passive: true });
+      card.addEventListener("touchend", e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.45 && Date.now() - st < 650) {
+          tapVib();
+          showKnowledgeAt(dx < 0 ? kState.idx + 1 : kState.idx - 1, dx < 0 ? "next" : "prev");
+        }
+      }, { passive: true });
+    })();
     document.getElementById("kRandBtn").addEventListener("click", () => {
       tapVib();
       if (kState.list.length > 1) showKnowledgeAt(Math.floor(Math.random() * kState.list.length));
     });
+
+    let wakeLockSentinel = null;
+    async function syncWakeLock() {
+      try {
+        const keepModal = document.querySelector("#guideModal.open, #coachModal.open, #fastCoachModal.open, #tasbihModal.open, #hadithModal.open");
+        if (cfg.keepAwake && keepModal && !document.hidden && "wakeLock" in navigator) {
+          if (!wakeLockSentinel) wakeLockSentinel = await navigator.wakeLock.request("screen");
+        } else if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
 
     function openModal(el) {
       if (!el || el.classList.contains("open")) return;
       const sh = el.querySelector(".sheet");
       if (sh) sh.classList.toggle("is-scrolled", sh.scrollTop > 8);
       el.classList.add("open");
+      syncWakeLock();
       try { history.pushState({ modalId: el.id }, ""); } catch (e) {}
     }
     function closeModal(el, fromPopState) {
       if (!el || !el.classList.contains("open")) return;
       if (el.id === "qiblaModal") stopCompass();
       if (el.id === "coachModal") stopCoachAuto();
-	  if (el.id === "fastCoachModal") stopFastCoachAuto();
+      if (el.id === "fastCoachModal") stopFastCoachAuto();
       if (el.id === "guideModal") document.getElementById("guideModalText")?.querySelectorAll("iframe").forEach(f => f.remove());
       el.classList.remove("open");
+      syncWakeLock();
       if (!fromPopState && history.state && history.state.modalId === el.id) {
         try { history.back(); } catch (e) {}
       }
@@ -9427,7 +9772,10 @@
       const pTxt = document.getElementById("kProgTxt");
       const pFill = document.getElementById("kProgFill");
       if (pTxt) pTxt.textContent = `${done} / ${total}`;
-      if (pFill && total > 0) pFill.style.width = `${Math.round((done / total) * 100)}%`;
+      if (pFill && total > 0) {
+        pFill.style.width = `${Math.round((done / total) * 100)}%`;
+        pFill.classList.toggle("is-full", done === total);
+      }
     }
     function markTopicRead(k) {
       if (!k || readTopics[k]) return;
@@ -10364,7 +10712,37 @@
 
     // Modal Postavke
     const modal = document.getElementById("settingsModal");
-    document.getElementById("openSettingsBtn").addEventListener("click", () => openModal(modal));
+    function updateStorageStatusUI() {
+      const box = document.getElementById("setStorageStatus");
+      if (!box) return;
+      let bytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.startsWith("vaktija_") || k.startsWith("vk_"))) bytes += (k.length + (localStorage.getItem(k)?.length || 0)) * 2;
+        }
+      } catch (e) {}
+      const sizeStr = bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
+      const pctUsed = Math.min(100, (bytes / (5 * 1024 * 1024)) * 100).toFixed(2);
+      const bkTxt = cfg.lastBackupAt ? new Date(cfg.lastBackupAt).toLocaleDateString("bs") : "Još nikad";
+      box.innerHTML =
+        `✓ Auto-spašavanje aktivno (Telefon + IndexedDB)<br>` +
+        `Zauzeto: <strong>${sizeStr}</strong> / 5 MB (${pctUsed}%)<span id="idbQuotaSpan"></span><br>` +
+        `Zadnji backup: <strong>${bkTxt}</strong><span id="persistStatSpan"></span>`;
+      if (navigator.storage?.persisted) {
+        navigator.storage.persisted().then(ok => {
+          const ps = document.getElementById("persistStatSpan");
+          if (ps) ps.textContent = ok ? " • Trajna pohrana: ✓" : " • Trajna pohrana: Standardna";
+        }).catch(() => {});
+      }
+      if (navigator.storage?.estimate) {
+        navigator.storage.estimate().then(est => {
+          const sp = document.getElementById("idbQuotaSpan");
+          if (sp && est.usage != null) sp.textContent = ` • PWA keš: ${(est.usage / 1024).toFixed(0)} KB`;
+        }).catch(() => {});
+      }
+    }
+    document.getElementById("openSettingsBtn").addEventListener("click", () => { updateStorageStatusUI(); openModal(modal); });
     document.getElementById("closeSettingsBtn").addEventListener("click", () => closeModal(modal));
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(modal); });
 
@@ -10619,6 +10997,11 @@
       safeSaveCfg();
       document.documentElement.classList.toggle("show-read", !!cfg.showReadMarks);
     });
+    wakeLockIn.addEventListener("change", () => {
+      cfg.keepAwake = wakeLockIn.checked;
+      safeSaveCfg();
+      syncWakeLock();
+    });
     document.getElementById("exportBackupBtn")?.addEventListener("click", () => {
       try {
         const dump = {};
@@ -10632,6 +11015,9 @@
         a.download = `vaktija-backup-${new Date().toISOString().slice(0,10)}.json`;
         a.click();
         URL.revokeObjectURL(a.href);
+        cfg.lastBackupAt = Date.now();
+        safeSaveCfg();
+        updateStorageStatusUI();
         showToast("✓ Backup preuzet");
       } catch (e) { showToast("Greška pri izvozu"); }
     });
@@ -10712,13 +11098,52 @@
     });
 
     const tapVib = () => { if (navigator.vibrate) navigator.vibrate(7); };
-    document.getElementById("prevDay").addEventListener("click", () => { tapVib(); dayOffset--; renderDaily(); });
-    document.getElementById("nextDay").addEventListener("click", () => { tapVib(); dayOffset++; renderDaily(); });
-    document.getElementById("dateNavLeft").addEventListener("click", () => { tapVib(); dayOffset = 0; renderDaily(); });
+    const morphDay = dir => {
+      smoothMorph(document.querySelector(".prayer-card"), document.getElementById("prayerList"), dir, () => renderDaily());
+      animEl(document.getElementById("dateNavLeft"), `title-slide-${dir}`);
+      animEl(document.querySelector(".night-strip"), "soft-pop");
+    };
+    const morphMonth = dir => {
+      smoothMorph(document.querySelector(".month-card"), document.querySelector(".month-table-wrap"), dir, () => renderMonthly());
+      animEl(document.getElementById("monthTitle"), `title-slide-${dir}`);
+      animEl(document.querySelector(".month-insight"), "soft-pop");
+    };
 
-    document.getElementById("prevMonth").addEventListener("click", () => { tapVib(); monthOffset--; renderMonthly(); });
-    document.getElementById("nextMonth").addEventListener("click", () => { tapVib(); monthOffset++; renderMonthly(); });
-    document.getElementById("monthTitle").addEventListener("click", () => { tapVib(); monthOffset = 0; renderMonthly(); });
+    document.getElementById("prevDay").addEventListener("click", () => { tapVib(); dayOffset--; morphDay("prev"); });
+    document.getElementById("nextDay").addEventListener("click", () => { tapVib(); dayOffset++; morphDay("next"); });
+    document.getElementById("dateNavLeft").addEventListener("click", () => {
+      if (dayOffset === 0) return;
+      const dir = dayOffset > 0 ? "prev" : "next";
+      tapVib(); dayOffset = 0; morphDay(dir);
+    });
+
+    document.getElementById("prevMonth").addEventListener("click", () => { tapVib(); monthOffset--; morphMonth("prev"); });
+    document.getElementById("nextMonth").addEventListener("click", () => { tapVib(); monthOffset++; morphMonth("next"); });
+    document.getElementById("monthTitle").addEventListener("click", () => {
+      if (monthOffset === 0) return;
+      const dir = monthOffset > 0 ? "prev" : "next";
+      tapVib(); monthOffset = 0; morphMonth(dir);
+    });
+
+    (function initCardSwipes() {
+      const bindSwipe = (el, onLeft, onRight) => {
+        if (!el) return;
+        let sx = 0, sy = 0, st = 0;
+        el.addEventListener("touchstart", e => {
+          if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }
+        }, { passive: true });
+        el.addEventListener("touchend", e => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.35 && Date.now() - st < 700) {
+            tapVib();
+            if (dx < 0) onLeft(); else onRight();
+          }
+        }, { passive: true });
+      };
+      bindSwipe(document.querySelector(".prayer-card"), () => { dayOffset++; morphDay("next"); }, () => { dayOffset--; morphDay("prev"); });
+      bindSwipe(document.querySelector(".month-card"), () => { monthOffset++; morphMonth("next"); }, () => { monthOffset--; morphMonth("prev"); });
+    })();
 
     document.getElementById("gpsBtn").addEventListener("click", () => {
       if (!navigator.geolocation) return alert("GPS nije podržan.");
@@ -10971,12 +11396,31 @@
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) { clearInterval(timerId); timerId = null; stopCompass(); stopDevHud(true); }
       else { renderDaily(); startClock(); if (cfg.devHud) startDevHud(); }
+      syncWakeLock();
     });
 
     renderDaily();
     startClock();
     initDailyTeaser();
     if (cfg.devHud) startDevHud();
+    (async function initPersistence() {
+      try { if (navigator.storage?.persist) await navigator.storage.persist(); } catch (e) {}
+      const idbDump = await readAllFromIdb();
+      if (idbDump) {
+        let restored = 0;
+        Object.entries(idbDump).forEach(([k, v]) => {
+          if (typeof v === "string" && !safeGet(k)) {
+            try { localStorage.setItem(k, v); restored++; } catch (e) {}
+          }
+        });
+        if (restored > 0) {
+          cfg = safeLoadCfg();
+          citySelect.value = cfg.cityIndex;
+          syncInputs(); applyTheme(); paintReadMarks(); renderDaily();
+          showToast("✓ Podaci vraćeni iz sigurnosne pohrane");
+        }
+      }
+    })();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }

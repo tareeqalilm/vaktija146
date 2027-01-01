@@ -1170,9 +1170,9 @@
     .ps-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
     .ps-days { display: flex; align-items: center; gap: 5px; }
     .ps-day {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
       background: var(--surface-sub);
       border: 1px solid var(--line);
       font-size: 9.5px;
@@ -1181,13 +1181,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease), border-color 0.2s, box-shadow 0.2s, color 0.2s;
     }
+    .ps-day:active { transform: scale(0.86); }
     .ps-day.today { border-color: var(--accent-border); color: var(--text); }
     .ps-day.full {
       background: rgba(251, 191, 36, 0.18);
       border-color: rgba(251, 191, 36, 0.45);
       color: var(--gold);
     }
+    .ps-day.selected {
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 1.5px var(--accent-light);
+      color: var(--text-strong);
+    }
+    .ps-day.future { opacity: 0.34; cursor: default; pointer-events: none; }
     .reset-btn {
       width: 100%;
       margin-top: 10px;
@@ -1872,13 +1881,16 @@
       flex-shrink: 0;
     }
     #hadithModal .k-card {
+      position: relative;
       flex: 1;
       min-height: 0;
+      overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
       transition: opacity 0.16s ease;
     }
+    #coachBody, #fastBody, #quizCardBox { position: relative; will-change: height; }
     #hadithModal .k-card.is-loading { opacity: 0.42; pointer-events: none; }
     #hadithModal .k-card.k-fade { animation: kFadeIn 0.2s var(--ease); }
     @keyframes kFadeIn {
@@ -4937,6 +4949,24 @@
       el.addEventListener("animationend", () => el.classList.remove("slide-r", "slide-l", "soft-pop", "title-slide-next", "title-slide-prev"), { once: true });
     }
 
+    function animateNumEl(el, fromVal, toVal, fmtFn, dur = 380) {
+      if (!el || isNaN(fromVal) || isNaN(toVal) || fromVal === toVal) {
+        if (el) el.textContent = fmtFn(toVal);
+        return;
+      }
+      if (el._numRaf) cancelAnimationFrame(el._numRaf);
+      const start = performance.now();
+      const step = ts => {
+        const p = Math.min(1, (ts - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = Math.round(fromVal + (toVal - fromVal) * eased);
+        el.textContent = fmtFn(p >= 1 ? toVal : cur);
+        if (p < 1) el._numRaf = requestAnimationFrame(step);
+        else el._numRaf = null;
+      };
+      el._numRaf = requestAnimationFrame(step);
+    }
+
     function smoothMorph(cardEl, gridEl, dir, renderFn) {
       if (!cardEl) { renderFn(); return; }
       const isSelf = !gridEl || gridEl === cardEl;
@@ -4984,7 +5014,9 @@
         void gridEl.offsetWidth;
         gridEl.classList.add(`morph-in-${dir}`);
       }
+      const savedScroll = (!isSelf && gridEl) ? gridEl.scrollTop : 0;
       cardEl.prepend(ghost);
+      if (savedScroll > 0) ghost.scrollTop = savedScroll;
 
       cardEl.style.overflow = "hidden";
       cardEl.style.height = `${prevH}px`;
@@ -5716,10 +5748,15 @@
         const m1 = Math.round((first[4] - first[1]) * 60);
         const m2 = Math.round((last[4] - last[1]) * 60);
         const diffM = m2 - m1;
-        const sign = diffM >= 0 ? "+" : "-";
-        const absM = Math.abs(diffM);
-        const diffStr = absM >= 60 ? `${sign}${Math.floor(absM / 60)}h ${absM % 60}m` : `${sign}${absM}m`;
-        document.getElementById("mDayDeltaVal").textContent = isNaN(diffM) ? "--" : diffStr;
+        const fmtDelta = val => {
+          if (isNaN(val)) return "--";
+          const sg = val >= 0 ? "+" : "-", ab = Math.abs(val);
+          return ab >= 60 ? `${sg}${Math.floor(ab / 60)}h ${ab % 60}m` : `${sg}${ab}m`;
+        };
+        const deltaEl = document.getElementById("mDayDeltaVal");
+        const prevM = deltaEl.dataset.mins !== undefined ? parseInt(deltaEl.dataset.mins, 10) : diffM;
+        deltaEl.dataset.mins = isNaN(diffM) ? "" : String(diffM);
+        animateNumEl(deltaEl, isNaN(prevM) ? diffM : prevM, diffM, fmtDelta);
 
         const mmStr = String(month + 1).padStart(2, "0");
         let wTxt = "Nema u mj.";
@@ -6707,28 +6744,45 @@
       }, { passive: true });
     })();
 
-    // Praćenje 5 dnevnih farz namaza (resetuje se svaki dan)
+    // Praćenje 5 dnevnih farz namaza (sa klikom na P U S Č P S N za pregled i dopunu prošlih dana)
     (function initDailyPrayers() {
-      const n = new Date();
-      const pKey = `vk_prayers_${n.getFullYear()}_${n.getMonth()+1}_${n.getDate()}`;
-      let pState = {};
-      try { pState = JSON.parse(safeGet(pKey) || "{}"); } catch (e) {}
+      const n = new Date(); n.setHours(12, 0, 0, 0);
+      const dowToday = (n.getDay() + 6) % 7;
+      let selIdx = dowToday;
+      const mon = new Date(n); mon.setDate(n.getDate() - dowToday);
+      const dayNamesFull = ["Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota", "Nedjelja"];
+
       const btns = document.querySelectorAll("#pTrackList .pt-pill");
       const badge = document.getElementById("pTrackBadge");
       const streakDaysEl = document.getElementById("pStreakDays");
       const streakTxtEl = document.getElementById("pStreakTxt");
+      const trackCard = document.querySelector(".prayer-track-card");
+      const titleEl = trackCard?.querySelector(".vird-title");
+      const subEl = trackCard?.querySelector(".vird-sub");
       const pKeys = ["sabah", "podne", "ikindija", "aksam", "jacija"];
 
-      function isDayComplete(dt) {
-        try {
-          const raw = safeGet(`vk_prayers_${dt.getFullYear()}_${dt.getMonth()+1}_${dt.getDate()}`);
-          if (!raw) return false;
-          const obj = JSON.parse(raw);
-          return pKeys.every(k => !!obj[k]);
-        } catch (e) { return false; }
-      }
+      const getDtForIdx = idx => { const d = new Date(mon); d.setDate(mon.getDate() + idx); return d; };
+      const getKeyForDt = dt => `vk_prayers_${dt.getFullYear()}_${dt.getMonth()+1}_${dt.getDate()}`;
+      const loadObj = dt => { try { return JSON.parse(safeGet(getKeyForDt(dt)) || "{}"); } catch (e) { return {}; } };
+      const isDayComplete = dt => { const obj = loadObj(dt); return pKeys.every(k => !!obj[k]); };
 
-      function paintPrayers() {
+      function paintPrayers(dirCls) {
+        const selDt = getDtForIdx(selIdx);
+        const pState = loadObj(selDt);
+        const isToday = selIdx === dowToday;
+
+        if (titleEl) {
+          titleEl.innerHTML = isToday
+            ? "Današnji Farz namazi"
+            : `${dayNamesFull[selIdx]} (${String(selDt.getDate()).padStart(2,"0")}.${String(selDt.getMonth()+1).padStart(2,"0")}.) <span class="return-pill" id="pTrackBackToday" style="cursor:pointer;margin-left:4px;">&#8634; Danas</span>`;
+          document.getElementById("pTrackBackToday")?.addEventListener("click", () => {
+            const prev = selIdx; selIdx = dowToday; tapVib();
+            paintPrayers(selIdx > prev ? "slide-r" : "slide-l");
+          });
+        }
+        if (subEl) subEl.textContent = isToday ? "Prvi za šta se polaže račun (dodirni P–N za prošle dane)" : "Pregled i naknadno bilježenje za odabrani dan";
+        if (dirCls) animEl(document.getElementById("pTrackList"), dirCls);
+
         let done = 0;
         btns.forEach(b => {
           const ok = !!pState[b.dataset.p];
@@ -6738,39 +6792,51 @@
         if (badge) {
           badge.textContent = `${done} / ${btns.length}`;
           badge.classList.toggle("done", done === btns.length);
+          badge.classList.toggle("is-full", done === btns.length);
         }
         if (streakDaysEl) {
           const dLbls = ["P", "U", "S", "Č", "P", "S", "N"];
-          const dow = (n.getDay() + 6) % 7;
-          const mon = new Date(n); mon.setHours(12, 0, 0, 0); mon.setDate(n.getDate() - dow);
           let wHtml = "";
           for (let i = 0; i < 7; i++) {
-            const dt = new Date(mon); dt.setDate(mon.getDate() + i);
+            const dt = getDtForIdx(i);
             const full = isDayComplete(dt);
-            wHtml += `<span class="ps-day ${i === dow ? "today" : ""} ${full ? "full" : ""}">${dLbls[i]}</span>`;
+            const isFut = i > dowToday;
+            wHtml += `<button type="button" class="ps-day ${i === dowToday ? "today" : ""} ${i === selIdx ? "selected" : ""} ${full ? "full" : ""} ${isFut ? "future" : ""}" data-pday="${i}">${dLbls[i]}</button>`;
           }
           streakDaysEl.innerHTML = wHtml;
+          streakDaysEl.querySelectorAll("[data-pday]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const ni = Number(btn.dataset.pday);
+              if (ni > dowToday || ni === selIdx) return;
+              const dir = ni > selIdx ? "slide-r" : "slide-l";
+              selIdx = ni; tapVib(); paintPrayers(dir);
+            });
+          });
+
           let streak = 0;
-          const cur = new Date(n); cur.setHours(12, 0, 0, 0);
+          const cur = new Date(n);
           if (!isDayComplete(cur)) cur.setDate(cur.getDate() - 1);
           for (let i = 0; i < 60; i++) {
             if (!isDayComplete(cur)) break;
-            streak++;
-            cur.setDate(cur.getDate() - 1);
+            streak++; cur.setDate(cur.getDate() - 1);
           }
           if (streakTxtEl) streakTxtEl.textContent = streak > 0 ? `Niz: ${streak} ${streak === 1 ? "dan" : "dana"}` : "Sedmični pregled";
         }
       }
+
       btns.forEach(b => {
         b.addEventListener("click", () => {
+          const selDt = getDtForIdx(selIdx);
+          const pKey = getKeyForDt(selDt);
+          const pState = loadObj(selDt);
           pState[b.dataset.p] = !pState[b.dataset.p];
           safeSet(pKey, JSON.stringify(pState));
           if (pState[b.dataset.p]) {
-          const doneNow = [...btns].filter(x => !!pState[x.dataset.p]).length;
-          if (navigator.vibrate) navigator.vibrate([12, 24, 12]);
-          showNurCelebrate(doneNow === btns.length ? "MašaAllah! Svih 5 namaza obavljeno ✓" : `Kabul olsun! • ${b.textContent.trim()}`, b);
-        } else if (navigator.vibrate) navigator.vibrate(7);
-        paintPrayers();
+            const doneNow = [...btns].filter(x => !!pState[x.dataset.p]).length;
+            if (navigator.vibrate) navigator.vibrate([12, 24, 12]);
+            showNurCelebrate(doneNow === btns.length ? "MašaAllah! Svih 5 namaza obavljeno ✓" : `Kabul olsun! • ${b.textContent.trim()}`, b);
+          } else tapVib();
+          paintPrayers();
         });
       });
       paintPrayers();
@@ -7181,7 +7247,7 @@
       if (ab) { ab.textContent = "▶ Auto"; ab.classList.remove("playing"); }
     }
 
-    function renderCoach() {
+    function renderCoach(dir) {
       const steps = buildCoachSteps(coachState.rakahs);
       if (coachState.step >= steps.length) coachState.step = steps.length - 1;
       if (coachState.step < 0) coachState.step = 0;
@@ -7196,18 +7262,22 @@
       document.getElementById("coachPrevBtn").disabled = coachState.step === 0;
       document.getElementById("coachNextBtn").textContent = coachState.step === steps.length - 1 ? "Kraj ✓" : "Dalje ›";
 
-      document.getElementById("coachBody").innerHTML = `
-        <div class="s-step" style="margin-bottom:0;">
-          <div class="s-step-head">
-            <div class="s-step-title">${st.title}</div>
-            <span class="s-tag ${st.tag[0]}">${st.tag[1]}</span>
-          </div>
-          <div class="s-step-body">${st.doTxt}</div>
-          <div class="ar-line" style="margin-top:8px;">${st.ar}</div>
-          <div class="tr-line">${st.tr}</div>
-          <div class="coach-salaf">${st.salaf}</div>
-        </div>
-      `;
+      const box = document.getElementById("coachBody");
+      const paint = () => {
+        box.innerHTML = `
+          <div class="s-step" style="margin-bottom:0;">
+            <div class="s-step-head">
+              <div class="s-step-title">${st.title}</div>
+              <span class="s-tag ${st.tag[0]}">${st.tag[1]}</span>
+            </div>
+            <div class="s-step-body">${st.doTxt}</div>
+            <div class="ar-line" style="margin-top:8px;">${st.ar}</div>
+            <div class="tr-line">${st.tr}</div>
+            <div class="coach-salaf">${st.salaf}</div>
+          </div>`;
+      };
+      if (dir) smoothMorph(box, null, dir, paint);
+      else paint();
     }
 
     function openCoach(rakahs) {
@@ -7225,28 +7295,30 @@
     document.querySelectorAll("[data-crk]").forEach(btn => {
       btn.addEventListener("click", () => {
         stopCoachAuto();
-        coachState.rakahs = Number(btn.dataset.crk);
+        const nextRk = Number(btn.dataset.crk);
+        const dir = nextRk > coachState.rakahs ? "next" : (nextRk < coachState.rakahs ? "prev" : "pop");
+        coachState.rakahs = nextRk;
         coachState.step = 0;
-        renderCoach();
+        renderCoach(dir);
       });
     });
     document.getElementById("coachPrevBtn").addEventListener("click", () => {
       stopCoachAuto();
       tapVib();
       coachState.step = Math.max(0, coachState.step - 1);
-      renderCoach();
+      renderCoach("prev");
     });
     document.getElementById("coachNextBtn").addEventListener("click", () => {
       stopCoachAuto();
       tapVib();
       const steps = buildCoachSteps(coachState.rakahs);
       if (coachState.step >= steps.length - 1) {
-      showNurCelebrate("MašaAllah! Nek' je primljen namaz", document.getElementById("coachStage"));
-      closeModal(coachModal);
-      return;
-    }
+        showNurCelebrate("MašaAllah! Nek' je primljen namaz", document.getElementById("coachStage"));
+        closeModal(coachModal);
+        return;
+      }
       coachState.step++;
-      renderCoach();
+      renderCoach("next");
     });
     document.getElementById("coachAutoBtn").addEventListener("click", (e) => {
       if (coachState.timer) { stopCoachAuto(); return; }
@@ -7257,9 +7329,23 @@
         const steps = buildCoachSteps(coachState.rakahs);
         if (coachState.step >= steps.length - 1) { stopCoachAuto(); return; }
         coachState.step++;
-        renderCoach();
+        renderCoach("next");
       }, 4500);
     });
+    (function initCoachSwipe() {
+      const box = document.getElementById("coachBody");
+      if (!box) return;
+      let sx = 0, sy = 0, st = 0;
+      box.addEventListener("touchstart", e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); } }, { passive: true });
+      box.addEventListener("touchend", e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.35 && Date.now() - st < 650) {
+          if (dx < 0) document.getElementById("coachNextBtn").click();
+          else if (coachState.step > 0) document.getElementById("coachPrevBtn").click();
+        }
+      }, { passive: true });
+    })();
 
     // Provjereni podaci po Kur'anu, Sunnetu i ulemi selefa
     const stepHtml = (title, tagCls, tagTxt, body, src) => `
@@ -9367,10 +9453,31 @@
     let kReqSeq = 0;
     function swapKCard(kCard, html, dir) {
       kCard.classList.remove("is-loading", "k-fade", "slide-r", "slide-l");
-      kCard.innerHTML = html;
-      kCard.scrollTop = 0;
-      void kCard.offsetWidth;
-      kCard.classList.add(dir === "next" ? "slide-r" : dir === "prev" ? "slide-l" : "k-fade");
+      clearTimeout(kCard._kTimer);
+      kCard.querySelectorAll(":scope > .morph-ghost").forEach(g => g.remove());
+
+      const prevWrap = kCard.querySelector(":scope > .k-inner");
+      const prevScroll = kCard.scrollTop;
+
+      if (dir && prevWrap) {
+        const ghost = document.createElement("div");
+        ghost.className = `morph-ghost morph-out-${dir}`;
+        ghost.innerHTML = prevWrap.innerHTML;
+        ghost.style.top = `${15 - prevScroll}px`;
+        ghost.style.left = "15px";
+        ghost.style.width = `${kCard.clientWidth - 30}px`;
+
+        kCard.innerHTML = `<div class="k-inner morph-in-${dir}">${html}</div>`;
+        kCard.scrollTop = 0;
+        kCard.prepend(ghost);
+        kCard._kTimer = setTimeout(() => {
+          ghost.remove();
+          kCard.querySelector(".k-inner")?.classList.remove(`morph-in-${dir}`);
+        }, 340);
+      } else {
+        kCard.innerHTML = `<div class="k-inner k-fade">${html}</div>`;
+        kCard.scrollTop = 0;
+      }
     }
 
     async function showKnowledgeAt(index, dir) {
@@ -10021,7 +10128,7 @@
       const ab = document.getElementById("fastAutoBtn");
       if (ab) { ab.textContent = "▶ Auto"; ab.classList.remove("playing"); }
     }
-    function renderFastCoach() {
+    function renderFastCoach(dir) {
       const st = FAST_COACH_STEPS[fastCoachState.step];
       document.getElementById("fastStepCount").textContent = `${fastCoachState.step + 1} / ${FAST_COACH_STEPS.length}`;
       document.getElementById("fastPhaseLbl").textContent = st.phase;
@@ -10029,13 +10136,18 @@
       document.getElementById("fastProgFill").style.width = `${((fastCoachState.step + 1) / FAST_COACH_STEPS.length) * 100}%`;
       document.getElementById("fastPrevBtn").disabled = fastCoachState.step === 0;
       document.getElementById("fastNextBtn").textContent = fastCoachState.step === FAST_COACH_STEPS.length - 1 ? "Kraj ✓" : "Dalje ›";
-      document.getElementById("fastBody").innerHTML = `
-        <div class="s-step" style="margin-bottom:0;">
-          <div class="s-step-head"><div class="s-step-title">${st.title}</div><span class="s-tag ${st.tag[0]}">${st.tag[1]}</span></div>
-          <div class="s-step-body">${st.body}</div>
-          <div class="coach-salaf">${st.salaf}</div>
-        </div>`;
-      formatGuideCards(document.getElementById("fastBody"));
+      const box = document.getElementById("fastBody");
+      const paint = () => {
+        box.innerHTML = `
+          <div class="s-step" style="margin-bottom:0;">
+            <div class="s-step-head"><div class="s-step-title">${st.title}</div><span class="s-tag ${st.tag[0]}">${st.tag[1]}</span></div>
+            <div class="s-step-body">${st.body}</div>
+            <div class="coach-salaf">${st.salaf}</div>
+          </div>`;
+        formatGuideCards(box);
+      };
+      if (dir) smoothMorph(box, null, dir, paint);
+      else paint();
     }
     document.getElementById("openFastCoachBanner")?.addEventListener("click", () => {
       stopFastCoachAuto(); fastCoachState.step = 0; renderFastCoach(); openModal(fastCoachModal);
@@ -10043,7 +10155,7 @@
     document.getElementById("closeFastCoachBtn").addEventListener("click", () => { stopFastCoachAuto(); closeModal(fastCoachModal); });
     fastCoachModal.addEventListener("click", e => { if (e.target === fastCoachModal) { stopFastCoachAuto(); closeModal(fastCoachModal); } });
     document.getElementById("fastPrevBtn").addEventListener("click", () => {
-      stopFastCoachAuto(); tapVib(); fastCoachState.step = Math.max(0, fastCoachState.step - 1); renderFastCoach();
+      stopFastCoachAuto(); tapVib(); fastCoachState.step = Math.max(0, fastCoachState.step - 1); renderFastCoach("prev");
     });
     document.getElementById("fastNextBtn").addEventListener("click", () => {
       stopFastCoachAuto(); tapVib();
@@ -10051,14 +10163,14 @@
         showNurCelebrate("BarakAllahu fik! • Spreman za post", document.querySelector(".fast-stage"));
         closeModal(fastCoachModal); return;
       }
-      fastCoachState.step++; renderFastCoach();
+      fastCoachState.step++; renderFastCoach("next");
     });
     document.getElementById("fastAutoBtn").addEventListener("click", e => {
       if (fastCoachState.timer) { stopFastCoachAuto(); return; }
       const ab = e.currentTarget; ab.textContent = "⏸ Pauza"; ab.classList.add("playing");
       fastCoachState.timer = setInterval(() => {
         if (fastCoachState.step >= FAST_COACH_STEPS.length - 1) { stopFastCoachAuto(); return; }
-        fastCoachState.step++; renderFastCoach();
+        fastCoachState.step++; renderFastCoach("next");
       }, 4800);
     });
 
@@ -10320,67 +10432,82 @@
     }
     updateQuizBestUI();
 
-    function startQuizRound() {
+    function startQuizRound(dir) {
       const copy = [...QUIZ_BANK];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       quizState = { pool: copy.slice(0, 5), idx: 0, score: 0, answered: false };
-      renderQuizStep();
+      renderQuizStep(dir);
     }
 
-    function renderQuizStep() {
+    function renderQuizStep(dir) {
       const qObj = quizState.pool[quizState.idx];
       quizState.answered = false;
       document.getElementById("quizProgTxt").textContent = `Pitanje ${quizState.idx + 1} / ${quizState.pool.length}`;
       document.getElementById("quizScoreTxt").textContent = `Tačno: ${quizState.score}`;
+      if (dir) animEl(document.getElementById("quizProgTxt"), "soft-pop");
       const nextBtn = document.getElementById("quizNextBtn");
       nextBtn.disabled = true;
       nextBtn.textContent = quizState.idx === quizState.pool.length - 1 ? "Završi ✓" : "Sljedeće ›";
 
       const box = document.getElementById("quizCardBox");
-      box.innerHTML = `
-        <div class="quiz-q">${escapeHtml(qObj.q)}</div>
-        <div class="quiz-opts">
-          ${qObj.opts.map((o, i) => `<button type="button" class="quiz-opt" data-qopt="${i}">${escapeHtml(o)}</button>`).join("")}
-        </div>
-        <div id="quizExplSlot"></div>
-      `;
+      const paint = () => {
+        box.innerHTML = `
+          <div class="quiz-q">${escapeHtml(qObj.q)}</div>
+          <div class="quiz-opts">
+            ${qObj.opts.map((o, i) => `<button type="button" class="quiz-opt" data-qopt="${i}">${escapeHtml(o)}</button>`).join("")}
+          </div>
+          <div id="quizExplSlot"></div>
+        `;
+        box.querySelectorAll(".quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            const pick = Number(btn.dataset.qopt);
+            const isOk = pick === qObj.ans;
+            if (isOk) {
+              quizState.score++;
+              const scEl = document.getElementById("quizScoreTxt");
+              scEl.textContent = `Tačno: ${quizState.score}`;
+              animEl(scEl, "soft-pop");
+              if (navigator.vibrate) navigator.vibrate([12, 24, 12]);
+              showNurCelebrate(null, btn);
+            } else if (navigator.vibrate) navigator.vibrate(25);
 
-      box.querySelectorAll(".quiz-opt").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (quizState.answered) return;
-          quizState.answered = true;
-          const pick = Number(btn.dataset.qopt);
-          const isOk = pick === qObj.ans;
-          if (isOk) {
-            quizState.score++;
-            document.getElementById("quizScoreTxt").textContent = `Tačno: ${quizState.score}`;
-            if (navigator.vibrate) navigator.vibrate([12, 24, 12]);
-            showNurCelebrate(null, btn);
-          } else if (navigator.vibrate) navigator.vibrate(25);
+            box.querySelectorAll(".quiz-opt").forEach((b, i) => {
+              if (i === qObj.ans) b.classList.add("correct");
+              else if (i === pick) b.classList.add("wrong");
+              else b.classList.add("dim");
+            });
 
-          box.querySelectorAll(".quiz-opt").forEach((b, i) => {
-            if (i === qObj.ans) b.classList.add("correct");
-            else if (i === pick) b.classList.add("wrong");
-            else b.classList.add("dim");
+            const prevH = box.getBoundingClientRect().height;
+            document.getElementById("quizExplSlot").innerHTML = `
+              <div class="quiz-expl">
+                <strong>${isOk ? "✓ Tačno!" : "✗ Pogrešno:"}</strong> ${escapeHtml(qObj.expl)}
+                <span class="s-src">${escapeHtml(qObj.src)}</span>
+              </div>`;
+            const nextH = box.getBoundingClientRect().height;
+            box.style.overflow = "hidden";
+            box.style.height = `${prevH}px`;
+            void box.offsetHeight;
+            box.style.transition = "height 0.32s cubic-bezier(0.22, 1, 0.36, 1)";
+            box.style.height = `${nextH}px`;
+            setTimeout(() => { box.style.height = ""; box.style.overflow = ""; box.style.transition = ""; }, 340);
+
+            nextBtn.disabled = false;
           });
-          document.getElementById("quizExplSlot").innerHTML = `
-            <div class="quiz-expl">
-              <strong>${isOk ? "✓ Tačno!" : "✗ Pogrešno:"}</strong> ${escapeHtml(qObj.expl)}
-              <span class="s-src">${escapeHtml(qObj.src)}</span>
-            </div>
-          `;
-          nextBtn.disabled = false;
         });
-      });
+      };
+      if (dir) smoothMorph(box, null, dir, paint);
+      else paint();
     }
 
     document.getElementById("openQuizBanner")?.addEventListener("click", () => { startQuizRound(); openModal(quizModal); });
     document.getElementById("closeQuizBtn").addEventListener("click", () => closeModal(quizModal));
     quizModal.addEventListener("click", e => { if (e.target === quizModal) closeModal(quizModal); });
-    document.getElementById("quizRestartBtn").addEventListener("click", () => { tapVib(); startQuizRound(); });
+    document.getElementById("quizRestartBtn").addEventListener("click", () => { tapVib(); startQuizRound("pop"); });
     document.getElementById("quizNextBtn").addEventListener("click", () => {
       tapVib();
       if (quizState.idx >= quizState.pool.length - 1) {
@@ -10391,7 +10518,7 @@
         return;
       }
       quizState.idx++;
-      renderQuizStep();
+      renderQuizStep("next");
     });
 
     // === KRUG POSLANIKA ﷺ (Interaktivna mapa porodice, halifa i ashaba) ===
@@ -11101,12 +11228,15 @@
     const morphDay = dir => {
       smoothMorph(document.querySelector(".prayer-card"), document.getElementById("prayerList"), dir, () => renderDaily());
       animEl(document.getElementById("dateNavLeft"), `title-slide-${dir}`);
-      animEl(document.querySelector(".night-strip"), "soft-pop");
+      animEl(document.getElementById("midNight"), "soft-pop");
+      animEl(document.getElementById("lastThird"), "soft-pop");
+      animEl(document.getElementById("dayNightDur"), "soft-pop");
     };
     const morphMonth = dir => {
       smoothMorph(document.querySelector(".month-card"), document.querySelector(".month-table-wrap"), dir, () => renderMonthly());
       animEl(document.getElementById("monthTitle"), `title-slide-${dir}`);
-      animEl(document.querySelector(".month-insight"), "soft-pop");
+      animEl(document.getElementById("mWhiteVal"), "soft-pop");
+      animEl(document.getElementById("mShiftSummary"), "soft-pop");
     };
 
     document.getElementById("prevDay").addEventListener("click", () => { tapVib(); dayOffset--; morphDay("prev"); });

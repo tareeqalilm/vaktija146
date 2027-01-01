@@ -561,9 +561,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 20px;
+      padding: 2px 10px;
       margin-bottom: 8px;
-      gap: 10px;
+      gap: 8px;
     }
     .date-text {
       display: inline-flex;
@@ -1179,15 +1179,15 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .ps-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-    .ps-days { display: flex; align-items: center; gap: 5px; }
+    .ps-lbl { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ps-days { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .ps-day {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
+      width: 21px;
+      height: 22px;
+      border-radius: 7px;
       background: var(--surface-sub);
       border: 1px solid var(--line);
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--muted);
       display: inline-flex;
@@ -3361,6 +3361,80 @@
     .dl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dl-val { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text-strong); flex-shrink: 0; }
     @keyframes donutPop { from { opacity: 0; transform: scale(0.86) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+    /* Vizuelni blokovi u modalima (Bento 3, Živi Timeline, Poređenja, Kopiraj, Džuma čeklista) */
+    .bento-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 11px; }
+    .b3-tile {
+      padding: 9px 7px; border-radius: 15px; background: var(--surface-sub);
+      border: 1px solid var(--line); text-align: center; min-width: 0;
+    }
+    .b3-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b3-val { font-family: "Barlow Condensed", system-ui, sans-serif; font-size: 18px; font-weight: 600; color: var(--accent-light); margin-top: 2px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b3-val.gold { color: var(--gold); }
+    .b3-val.warn { color: var(--warn); }
+
+    .tl-box { padding: 11px 13px 10px; border-radius: 16px; background: var(--surface-sub); border: 1px solid var(--line); margin-bottom: 11px; }
+    .tl-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .tl-top span:last-child { color: var(--gold); font-variant-numeric: tabular-nums; font-size: 10.5px; }
+    .tl-bar { position: relative; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: visible; }
+    html.ui-light .tl-bar { background: rgba(0,0,0,0.08); }
+    .tl-zone { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+    .tl-zone.acc { background: linear-gradient(90deg, var(--accent), var(--accent-light)); opacity: 0.85; }
+    .tl-zone.gold { background: linear-gradient(90deg, #f59e0b, #fde68a); opacity: 0.90; }
+    .tl-zone.bad { background: rgba(239, 68, 68, 0.78); }
+    .tl-tick { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--glass-solid); opacity: 0.9; transform: translateX(-50%); z-index: 1; }
+    .tl-now {
+      position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%;
+      background: #ffffff; border: 2.5px solid var(--accent);
+      box-shadow: 0 0 9px var(--accent-light);
+      transform: translate(-50%, -50%); z-index: 2;
+    }
+    .tl-marks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; text-align: center; font-size: 10px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tl-marks span { display: flex; flex-direction: column; line-height: 1.25; }
+    .tl-marks b { color: var(--text); font-size: 11px; }
+    .tl-leg { display: flex; justify-content: center; gap: 14px; margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10px; font-weight: 600; color: var(--muted); }
+    .tl-leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .tl-leg i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .cmp-col { padding: 11px 10px; border-radius: 15px; border: 1px solid var(--line); background: var(--surface-sub); min-width: 0; }
+    .cmp-col.ok { border-color: rgba(16, 185, 129, 0.32); background: rgba(16, 185, 129, 0.07); }
+    .cmp-col.bad { border-color: rgba(239, 68, 68, 0.32); background: rgba(239, 68, 68, 0.07); }
+    .cmp-h { font-size: 11.5px; font-weight: 800; margin-bottom: 7px; display: flex; align-items: center; gap: 5px; }
+    .cmp-col.ok .cmp-h { color: #6ee7b7; }
+    .cmp-col.bad .cmp-h { color: #fca5a5; }
+    html.ui-light .cmp-col.ok .cmp-h { color: #047857; }
+    html.ui-light .cmp-col.bad .cmp-h { color: #b91c1c; }
+    .cmp-li { font-size: 11.5px; line-height: 1.42; color: var(--muted); padding: 3px 0; border-bottom: 1px dashed var(--line); }
+    .cmp-li:last-child { border-bottom: none; padding-bottom: 0; }
+    .cmp-li strong { color: var(--text); }
+
+    .rk-flow { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .rk-opt { padding: 10px 11px; border-radius: 14px; background: var(--surface-sub); border: 1px solid var(--line); }
+    .rk-opt-lbl { font-size: 11px; font-weight: 700; color: var(--accent-light); margin-bottom: 6px; }
+    .rk-blks { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rk-blk { padding: 4px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 700; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-light); }
+    .rk-blk.selam { background: rgba(251, 191, 36, 0.13); border-color: rgba(251, 191, 36, 0.34); color: var(--gold); }
+    .rk-arr { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+    .copy-btn {
+      padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-sub); color: var(--muted); font-size: 10px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0; transition: background 0.16s, color 0.16s, transform 0.12s var(--ease);
+    }
+    .copy-btn:active { transform: scale(0.92); }
+    .copy-btn.ok { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-light); }
+
+    .fri-chk-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 11px;
+      border-radius: 14px; background: var(--surface-sub); border: 1px solid var(--line);
+      margin-bottom: 7px; cursor: pointer; transition: background 0.18s, border-color 0.18s;
+    }
+    .fri-chk-row.done { background: var(--accent-soft); border-color: var(--accent-border); }
+    .fri-chk-row.done .vird-chk { background: var(--accent); border-color: var(--accent); color: #04120c; animation: chkPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    html.ui-light .fri-chk-row.done .vird-chk { color: #fff; }
+    .fri-chk-row.done .fri-t { opacity: 0.56; text-decoration: line-through; }
+    .fri-t { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .fri-s { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
     .donut-anim { animation: donutPop 0.34s var(--ease) both; transform-origin: center; }
     @keyframes heatPop {
       from { opacity: 0.25; transform: scale(0.72); }
@@ -7723,6 +7797,114 @@
     function getNightTimesSafe() { return computeNightMarkers(new Date(), lastRenderedTimes || computeTimesSync(new Date()).list); }
     function getTodayArrSafe() { return lastRenderedTimes || computeTimesSync(new Date()).list; }
 
+    const bento3Html = tiles => `<div class="bento-3">${tiles.map(([lbl, val, cls]) =>
+      `<div class="b3-tile"><div class="b3-lbl">${lbl}</div><div class="b3-val ${cls||""}">${val}</div></div>`
+    ).join("")}</div>`;
+
+    const cmpGridHtml = (okTtl, okItems, badTtl, badItems) => `<div class="cmp-grid">
+      <div class="cmp-col ok"><div class="cmp-h">✓ ${okTtl}</div>${okItems.map(x => `<div class="cmp-li">${x}</div>`).join("")}</div>
+      <div class="cmp-col bad"><div class="cmp-h">✗ ${badTtl}</div>${badItems.map(x => `<div class="cmp-li">${x}</div>`).join("")}</div>
+    </div>`;
+
+    function timelineBarHtml(mode) {
+      const now = new Date();
+      const nowH = now.getHours() + now.getMinutes() / 60;
+      const t = getTodayArrSafe();
+      if (mode === "night") {
+        const tom = new Date(now); tom.setDate(tom.getDate() + 1);
+        const fajr0 = t[0].h, magH = t[4].h, ishaH = t[5].h;
+        const tomFajr = nowH < fajr0 ? fajr0 : computeTimesSync(tom).list[0].h;
+        const nLen = (24 - magH) + tomFajr;
+        const pct = h => {
+          const rel = h >= magH ? (h - magH) : ((24 - magH) + h);
+          return Math.max(0, Math.min(100, (rel / nLen) * 100));
+        };
+        const ishaPct = pct(ishaH);
+        const inNight = nowH >= magH || nowH < fajr0;
+        const nowPct = inNight ? pct(nowH) : -1;
+        const nMarkers = computeNightMarkers(now, t, true);
+        return `<div class="tl-box">
+          <div class="tl-top"><span>Raspored noći</span><span>${inNight ? `Sad: ${formatHM(nowH)}` : `Noć: ${formatHM(magH)} → ${formatHM(tomFajr)}`}</span></div>
+          <div class="tl-bar">
+            <div class="tl-zone acc" style="left:${ishaPct.toFixed(1)}%;width:${(50 - ishaPct).toFixed(1)}%;"></div>
+            <div class="tl-zone gold" style="left:66.6%;width:33.4%;"></div>
+            <div class="tl-tick" style="left:50%;"></div>
+            <div class="tl-tick" style="left:66.6%;"></div>
+            ${nowPct >= 0 ? `<div class="tl-now" style="left:${nowPct.toFixed(1)}%;"></div>` : ""}
+          </div>
+          <div class="tl-marks">
+            <span>Akšam<b>${formatHM(magH)}</b></span>
+            <span>Jacija<b>${formatHM(ishaH)}</b></span>
+            <span>Pola noći<b>${formatHM(nMarkers.midNight)}</b></span>
+            <span>Zadnja 1/3<b>${formatHM(nMarkers.lastThird)}</b></span>
+          </div>
+          <div class="tl-leg">
+            <span><i style="background:var(--accent-light);"></i>Vrijeme jacije</span>
+            <span><i style="background:var(--gold);"></i>Tehedžud &amp; kraj vitra</span>
+          </div>
+        </div>`;
+      }
+      const fH = t[0].h, sH = t[1].h, dH = t[2].h, mH = t[4].h;
+      const dLen = Math.max(1, mH - fH);
+      const pct = h => Math.max(0, Math.min(100, ((h - fH) / dLen) * 100));
+      const inDay = nowH >= fH && nowH <= mH;
+      const nowPct = inDay ? pct(nowH) : -1;
+      return `<div class="tl-box">
+        <div class="tl-top"><span>Dnevna linija vakta</span><span>${inDay ? `Sad: ${formatHM(nowH)}` : `Dan: ${formatHM(sH)} → ${formatHM(mH)}`}</span></div>
+        <div class="tl-bar">
+          <div class="tl-zone bad" style="left:${pct(sH).toFixed(1)}%;width:${Math.max(2.5, pct(sH+0.25)-pct(sH)).toFixed(1)}%;"></div>
+          <div class="tl-zone acc" style="left:${pct(sH+0.25).toFixed(1)}%;width:${Math.max(2, pct(dH-10/60)-pct(sH+0.25)).toFixed(1)}%;"></div>
+          <div class="tl-zone bad" style="left:${pct(dH-10/60).toFixed(1)}%;width:${Math.max(2.5, pct(dH)-pct(dH-10/60)).toFixed(1)}%;"></div>
+          <div class="tl-zone bad" style="left:${pct(mH-0.25).toFixed(1)}%;width:${Math.max(2.5, 100-pct(mH-0.25)).toFixed(1)}%;"></div>
+          ${nowPct >= 0 ? `<div class="tl-now" style="left:${nowPct.toFixed(1)}%;"></div>` : ""}
+        </div>
+        <div class="tl-marks">
+          <span>Izlazak<b>${formatHM(sH)}</b></span>
+          <span>Duha<b>${formatHM(sH+0.25)}</b></span>
+          <span>Zeval<b>${formatHM(dH-10/60)}</b></span>
+          <span>Akšam<b>${formatHM(mH)}</b></span>
+        </div>
+        <div class="tl-leg">
+          <span><i style="background:var(--accent-light);"></i>Duha namaz</span>
+          <span><i style="background:#ef4444;"></i>Zabrana nafile</span>
+        </div>
+      </div>`;
+    }
+
+    function buildRecitationView(tab) {
+      const sw = `<div class="rk-switch" style="gap:4px;">
+        <button type="button" class="rk-btn ${tab==="all"?"active":""}" data-tabv="all" style="font-size:11px;padding:7px 2px;">Sve</button>
+        <button type="button" class="rk-btn ${tab==="stand"?"active":""}" data-tabv="stand" style="font-size:11px;padding:7px 2px;">Kijam &amp; Ruku'</button>
+        <button type="button" class="rk-btn ${tab==="sit"?"active":""}" data-tabv="sit" style="font-size:11px;padding:7px 2px;">Sjedenje &amp; Kraj</button>
+      </div>`;
+      const s1 = `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Početna dova (Istiftah)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+        `<div class="ar-line">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ</div>` +
+        `<div class="tr-line">Subhanekellahumme ve bihamdike, ve tebarekesmuke, ve te'ala džedduke, ve la ilahe gajruk.</div>` +
+        `<div class="s-step-body"><span class="s-src">Ebu Davud 776 • Tirmizi 242</span></div></div>` +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Na ruku'u (1× vadžib • 3× sunnet)</div><span class="s-tag t-wajib">Vadžib</span></div>` +
+        `<div class="ar-line">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div><div class="tr-line">Subhane Rabbijel-Azim</div>` +
+        `<div class="s-step-body">Slavljen neka je moj Gospodar Veličanstveni.<span class="s-src">Muslim 772 • Ebu Davud 870</span></div></div>` +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Na sedždi (1× vadžib • 3× sunnet)</div><span class="s-tag t-wajib">Vadžib</span></div>` +
+        `<div class="ar-line">سُبْحَانَ رَبِّيَ الْأَعْلَى</div><div class="tr-line">Subhane Rabbijel-E'ala</div>` +
+        `<div class="s-step-body">Slavljen neka je moj Gospodar Uzvišeni.<span class="s-src">Muslim 772 • Ebu Davud 870</span></div></div>` +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Između dvije sedžde</div><span class="s-tag t-wajib">Vadžib*</span></div>` +
+        `<div class="ar-line">رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي</div><div class="tr-line">Rabbighfir li, Rabbighfir li.</div>` +
+        `<div class="s-step-body">*Vadžib po hanbelijama/Ibn Bazu; sunnet po većini.<span class="s-src">Ebu Davud 874 • Ibn Madže 897 • Nesai 1145</span></div></div>`;
+      const s2 = `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Tešehhud (Et-Tehijjatu)</div><span class="s-tag t-rukn">Zadnje: Rukn</span></div>` +
+        `<div class="ar-line">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>` +
+        `<div class="tr-line">Et-tehijjatu lillahi ves-salevatu vet-tajjibat. Es-selamu 'alejke ejjuhen-nebijju ve rahmetullahi ve berekatuh. Es-selamu 'alejna ve 'ala 'ibadillahis-salihin. Ešhedu en la ilahe illallah ve ešhedu enne Muhammeden 'abduhu ve resuluh.</div>` +
+        `<div class="s-step-body"><span class="s-src">Buhari 831 • Muslim 402</span></div></div>` +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Salavati (Ibrahimijja)</div><span class="s-tag t-rukn">Rukn*</span></div>` +
+        `<div class="ar-line">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ</div>` +
+        `<div class="tr-line">Allahumme salli 'ala Muhammedin ve 'ala ali Muhammed, kema sallejte 'ala Ibrahime ve 'ala ali Ibrahim, inneke Hamidun Medžid. Allahumme barik 'ala Muhammedin ve 'ala ali Muhammed, kema barekte 'ala Ibrahime ve 'ala ali Ibrahim, inneke Hamidun Medžid.</div>` +
+        `<div class="s-step-body">*Rukn zadnjeg sjedenja po hanbelijskom/Ibn Baz stavu; sunnet po dijelu uleme.<span class="s-src">Buhari 3370 • Muslim 406</span></div></div>` +
+        `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Zaštita od 4 stvari (prije selama)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
+        `<div class="ar-line">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ</div>` +
+        `<div class="tr-line">Allahumme inni e'uzu bike min 'azabi džehennem, ve min 'azabil-kabr, ve min fitnetil-mahja vel-memat, ve min šerri fitnetil-mesihid-dedždžal.</div>` +
+        `<div class="s-step-body">Allahu, utječem Ti se od kazne Džehennema, kaburske kazne, iskušenja života i smrti, i zla fitne Dedždžala.<span class="s-src">Sahih Muslim 588</span></div></div>`;
+      return sw + (tab === "stand" ? s1 : tab === "sit" ? s2 : s1 + s2);
+    }
+
     const SALAH_DATA = {
       conditions: {
         title: "Uslovi namaza (9)",
@@ -7745,6 +7927,7 @@
         title: "Abdest po Sunnetu",
         sub: "1× obavezno • 2× ili 3× sunnet",
         render: () =>
+          bento3Html([["Farz", "1× pranje", "warn"], ["Sunnet", "2× ili 3×", ""], ["Glava/Uši", "Samo 1×", "gold"]]) +
           `<div class="sheet-note"><strong>Konsenzus (idžma'):</strong> <strong>1×</strong> pranje svakog obaveznog dijela je farz (Buhari 157), a <strong>2× ili 3×</strong> je sunnet (Buhari 159, Muslim 226). Više od 3× je pokuđeno.</div>` +
           stepHtml("1. Nijet i Bismilla", "t-cond", "Nijet: Farz", "• <strong>Nijet u srcu:</strong> obavezno (Buhari 1).<br>• <strong>Bismillah:</strong> vadžib ako se sjetiš (Ahmed) / sunnet (većina).", "Ebu Davud 101 • Ibn Madže 399") +
           stepHtml("2. Pranje šaka", "t-sunnah", "Sunnet", "Operi šake do zglobova (1–3×). <em>Obavezno 3× poslije buđenja prije umakanja u posudu.</em>", "Buhari 159, 162 • Muslim 226, 278") +
@@ -7787,35 +7970,7 @@
       recitation: {
         title: "Šta se uči u namazu",
         sub: "Vjerodostojni zikrovi sa izvorima",
-        render: () =>
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Početna dova (Istiftah)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
-          `<div class="ar-line">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ</div>` +
-          `<div class="tr-line">Subhanekellahumme ve bihamdike, ve tebarekesmuke, ve te'ala džedduke, ve la ilahe gajruk.</div>` +
-          `<div class="s-step-body"><span class="s-src">Ebu Davud 776 • Tirmizi 242</span></div></div>` +
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Na ruku'u (1× vadžib • 3× sunnet)</div><span class="s-tag t-wajib">Vadžib</span></div>` +
-          `<div class="ar-line">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div>` +
-          `<div class="tr-line">Subhane Rabbijel-Azim</div>` +
-          `<div class="s-step-body">Slavljen neka je moj Gospodar Veličanstveni.<span class="s-src">Muslim 772 • Ebu Davud 870</span></div></div>` +
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Na sedždi (1× vadžib • 3× sunnet)</div><span class="s-tag t-wajib">Vadžib</span></div>` +
-          `<div class="ar-line">سُبْحَانَ رَبِّيَ الْأَعْلَى</div>` +
-          `<div class="tr-line">Subhane Rabbijel-E'ala</div>` +
-          `<div class="s-step-body">Slavljen neka je moj Gospodar Uzvišeni.<span class="s-src">Muslim 772 • Ebu Davud 870</span></div></div>` +
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Između dvije sedžde</div><span class="s-tag t-wajib">Vadžib*</span></div>` +
-          `<div class="ar-line">رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي</div>` +
-          `<div class="tr-line">Rabbighfir li, Rabbighfir li.</div>` +
-          `<div class="s-step-body">*Vadžib po hanbelijama/Ibn Bazu; sunnet po većini.<span class="s-src">Ebu Davud 874 • Ibn Madže 897 • Nesai 1145</span></div></div>` +
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Tešehhud (Et-Tehijjatu)</div><span class="s-tag t-rukn">Zadnje: Rukn</span></div>` +
-          `<div class="ar-line">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>` +
-          `<div class="tr-line">Et-tehijjatu lillahi ves-salevatu vet-tajjibat. Es-selamu 'alejke ejjuhen-nebijju ve rahmetullahi ve berekatuh. Es-selamu 'alejna ve 'ala 'ibadillahis-salihin. Ešhedu en la ilahe illallah ve ešhedu enne Muhammeden 'abduhu ve resuluh.</div>` +
-          `<div class="s-step-body"><span class="s-src">Buhari 831 • Muslim 402</span></div></div>` +
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Salavati (Ibrahimijja)</div><span class="s-tag t-rukn">Rukn*</span></div>` +
-          `<div class="ar-line">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ</div>` +
-          `<div class="tr-line">Allahumme salli 'ala Muhammedin ve 'ala ali Muhammed, kema sallejte 'ala Ibrahime ve 'ala ali Ibrahim, inneke Hamidun Medžid. Allahumme barik 'ala Muhammedin ve 'ala ali Muhammed, kema barekte 'ala Ibrahime ve 'ala ali Ibrahim, inneke Hamidun Medžid.</div>` +
-          `<div class="s-step-body">*Rukn zadnjeg sjedenja po hanbelijskom/Ibn Baz stavu; sunnet po dijelu uleme.<span class="s-src">Buhari 3370 • Muslim 406</span></div></div>` +
-          `<div class="s-step"><div class="s-step-head"><div class="s-step-title">Zaštita od 4 stvari (prije selama)</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
-          `<div class="ar-line">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ</div>` +
-          `<div class="tr-line">Allahumme inni e'uzu bike min 'azabi džehennem, ve min 'azabil-kabr, ve min fitnetil-mahja vel-memat, ve min šerri fitnetil-mesihid-dedždžal.</div>` +
-          `<div class="s-step-body">Allahu, utječem Ti se od kazne Džehennema, kaburske kazne, iskušenja života i smrti, i zla fitne Dedždžala.<span class="s-src">Sahih Muslim 588</span></div></div>`
+        render: () => buildRecitationView("all")
       },
       masbuq: {
         title: "Kašnjenje na namaz (Mesbuk)",
@@ -7997,6 +8152,7 @@
         title: "Namaz na putovanju (Musafir)",
         sub: "Skraćivanje i spajanje namaza",
         render: () =>
+          bento3Html([["Kasr", "4 → 2 rek.", ""], ["Akšam/Sabah", "Ostaju 3 / 2", "gold"], ["Sunneti", "Sabah + Vitr", ""]]) +
           `<div class="sheet-note">Većina učenjaka (Ibn Baz) navodi <strong>~80 km</strong> kao udaljenost putovanja, dok šejh Ibn Usejmin ističe da je mjerilo <strong>običaj ljudi ('urf)</strong>.</div>` +
           stepHtml("Skraćivanje (Kasr)", "t-sunnah", "4 → 2 rekata",
             "Podne, Ikindija i Jacija skraćuju se na <strong>2 rekata</strong>. Sabah ostaje 2, a Akšam ostaje 3 rekata.",
@@ -8222,11 +8378,21 @@
         title: "Vitr namaz",
         sub: "Kako se klanja, Kunut dova i zikr nakon selama",
         render: () =>
-          `<div class="sheet-note">„Učinite zadnji namaz noći neparnim (vitr).“ (<strong>Buhari 998 • Muslim 751</strong>) — Klanja se od jacije do zore; ko se nada ustati krajem noći, bolje ga je ostaviti za kraj noći (<em>Muslim 755</em>).</div>` +
-          stepHtml("1. Broj rekata, način i sure", "t-cond", "1, 3, 5, 7, 9",
-            "• <strong>Broj rekata:</strong> Može <strong>1 rekat</strong> sam, ili <strong>3 rekata</strong> — kao <strong>2+1</strong> sa dva selama (praksa Ibn Omera r.a.), ili <strong>3 spojena sa jednim selamom</strong> na kraju (bez prvog sjedenja da ne liči akšamu).<br>" +
-            "• <strong>Sure na 3 rekata (Sunnet):</strong> 1. rekat <em>El-E'ala</em> (Sebbihisme), 2. rekat <em>El-Kafirun</em>, 3. rekat <em>El-Ihlas</em> (na 1 rekatu: Fatiha + El-Ihlas ili druga sura).",
-            "Buhari 990, 991 • Muslim 749 • Nesai 1698, 1699, 1700 (sahih)") +
+          bento3Html([["Rekati", "1, 3, 5...", "gold"], ["Vakat", "Jacija → Zora", ""], ["Status", "Mu'ekkeda", ""]]) +
+          timelineBarHtml("night") +
+          `<div class="rk-flow">
+            <div class="rk-opt">
+              <div class="rk-opt-lbl">1. Način: 2 + 1 sa dva selama (Ibn Omer r.a.)</div>
+              <div class="rk-blks"><span class="rk-blk">2 rekata</span><span class="rk-arr">→</span><span class="rk-blk selam">Selam</span><span class="rk-arr">→</span><span class="rk-blk">1 rekat + Kunut</span><span class="rk-arr">→</span><span class="rk-blk selam">Selam</span></div>
+              <div class="rk-sub"><strong>Sure (Sunnet):</strong> 1. rekat <em>El-E'ala</em> • 2. rekat <em>El-Kafirun</em> • 3. rekat <em>El-Ihlas</em>. Može i samo 1 rekat (Fatiha + El-Ihlas).</div>
+            </div>
+            <div class="rk-opt">
+              <div class="rk-opt-lbl">2. Način: 3 spojena sa jednim selamom</div>
+              <div class="rk-blks"><span class="rk-blk">3 rekata bez 1. sjedenja</span><span class="rk-arr">→</span><span class="rk-blk">Kunut na 3.</span><span class="rk-arr">→</span><span class="rk-blk selam">Selam</span></div>
+              <div class="rk-sub">Ne sjedi se na 2. rekatu kako ne bi ličio akšam-namazu (<em>Buhari 990 • Nesai 1699</em>).</div>
+            </div>
+          </div>` +
+          `<div class="sheet-note">„Učinite zadnji namaz noći neparnim (vitr).“ (<strong>Buhari 998 • Muslim 751</strong>) — Ko se nada ustati krajem noći, bolje ga je ostaviti za kraj noći (<em>Muslim 755</em>).</div>` +
           stepHtml("2. Kako se uči Kunut (Prije / Poslije ruku'a)", "t-wajib", "Po Selefu",
             "• <strong>Status Kunuta:</strong> Nije obavezan (vadžib) — Poslanik ﷺ ga je nekad učio, a nekad izostavljao; redovniji je u Ramazanu (Ibn Tejmijje, Ibn Baz, Ibn Usejmin).<br>" +
             "• <strong>Poslije ruku'a (pretežnije):</strong> Na zadnjem rekatu učiniš ruku' → digneš se uz <em>Semi'allahu limen hamideh</em> i <em>Rabbena ve lekel-hamd</em> → podigneš ruke i proučiš Kunut → ideš na sedždu.<br>" +
@@ -8248,13 +8414,13 @@
         title: "Tehedžud (Noćni namaz)",
         sub: "Najbolji namaz poslije farza",
         render: () => {
-          const n = getNightTimesSafe();
-          return `<div class="sheet-note">Večeras je <strong>zadnja trećina noći od ${formatHM(n.lastThird)}</strong> (polovina noći: ${formatHM(n.midNight)}).</div>` +
+          return bento3Html([["Način", "2 + 2...", ""], ["Najbolje", "Zadnja 1/3", "gold"], ["Pečat", "Vitr", ""]]) +
+            timelineBarHtml("night") +
             stepHtml("Način klanjanja", "t-sunnah", "2+2...",
               "Noćni namaz se klanja <strong>dva po dva rekata</strong>, a kada se bojiš nastupa zore, zaključi sa 1 rekatom vitra.",
               "Buhari 990 • Muslim 749") +
-            stepHtml("Najbolje vrijeme", "t-cond", "Zadnja 1/3",
-              "U zadnjoj trećini noći Gospodar silazi na dunjalučko nebo i pita: <em>„Ko Me doziva pa da mu se odazovem?“</em>",
+            stepHtml("Najbolje vrijeme (Silazak Gospodara)", "t-cond", "Zadnja 1/3",
+              "U zadnjoj trećini noći Gospodar silazi na dunjalučko nebo i pita: <em>„Ko Me doziva pa da mu se odazovem? Ko traži od Mene pa da mu dam? Ko traži oprosta pa da mu oprostim?“</em>",
               "Buhari 1145 • Muslim 758");
         }
       },
@@ -8262,13 +8428,13 @@
         title: "Duha namaz",
         sub: "Jutarnji dobrovoljni namaz",
         render: () => {
-          const t = getTodayArrSafe();
-          return `<div class="sheet-note">Danas je Duha vrijeme približno od <strong>${formatHM(t[1].h + 0.25)}</strong> do <strong>${formatHM(t[2].h - 10/60)}</strong>.</div>` +
-            stepHtml("Vrijednost", "t-sunnah", "2 do 8 rekata",
-              "Svakog jutra za svaki od 360 zglobova duguje se sadaka — <strong>2 rekata Duha namaza zamjenjuju sve to</strong>.",
+          return bento3Html([["Rekati", "2 – 8", "gold"], ["Vrijednost", "360 sadaka", ""], ["Status", "Sunnet", ""]]) +
+            timelineBarHtml("day") +
+            stepHtml("Vrijednost (Sadaka za 360 zglobova)", "t-sunnah", "Muslim 720",
+              "Svakog jutra na svaki zglob čovjeka duguje se sadaka — <strong>2 rekata Duha namaza zamjenjuju sve to</strong>.",
               "Sahih Muslim 720") +
-            stepHtml("Najbolji trenutak", "t-cond", "Kad sunce upekne",
-              "Kad sunce dobro odskoči i dan se ugrije, klanja se 2, 4, 6 ili 8 rekata (dva po dva).",
+            stepHtml("Najbolji trenutak (El-Evvabin)", "t-cond", "Kad upekne",
+              "Najvrednije je klanjati kad sunce odskoči i dan ugrije (~sredina između izlaska i podneva), po 2 rekata.",
               "Sahih Muslim 748");
         }
       },
@@ -8295,10 +8461,11 @@
       },
       forbidden: {
         title: "Vremena zabrane nafile",
-        sub: "5 termina za opću nafilu • Izuzeci po Selefu",
+        sub: "3 stroga + 2 šira termina • Izuzeci po Selefu",
         render: () => {
           const t = getTodayArrSafe();
-          return `<div class="sheet-note"><strong>Zabrana važi za opću nafilu bez povoda (mutlak).</strong><br>Po najispravnijem stavu (Ibn Tejmijje, Ibn Baz, Ibn Usejmin), <strong>dozvoljeni su</strong> kaza farzovi (Buhari 597) i namazi s povodom (<em>zevatul-esbab</em>): Tehijjetul-mesdžid, 2 rekata poslije abdesta, Dženaza i Tavaf.</div>` +
+          return timelineBarHtml("day") +
+            cmpGridHtml("Dozvoljeno i tada", ["<strong>Kaza farz</strong> (Buhari 597)", "<strong>Tehijjetul-mesdžid</strong>", "<strong>2 rek. abdesta</strong>", "<strong>Dženaza & Tavaf</strong>"], "Zabranjeno (Opća nafila)", ["<strong>Pri izlasku</strong> (~15 min)", "<strong>U zenitu / zevalu</strong> (~10m)", "<strong>Pri zalasku</strong> (~15 min)", "<strong>Poslije sabaha/ikindije</strong>"]) +
             buildNumList([
               [`Poslije sabahskog farza do ${formatHM(t[1].h + 0.25)}`, "Širi period zabrane nakon klanjanja sabaha (Buhari 586, Muslim 827)"],
               [`Izlazak sunca: ${formatHM(t[1].h)} – ${formatHM(t[1].h + 0.25)}`, "Najstroži termin dok sunce ne odskoči (Muslim 831)"],
@@ -8312,8 +8479,7 @@
         title: "Vrijeme jacije (po Sunnetu)",
         sub: "Osnovno vrijeme traje do polovine noći",
         render: () => {
-          const n = getNightTimesSafe();
-          return `<div class="sheet-note">Večeras je <strong>polovina noći u ${formatHM(n.midNight)}</strong> (sredina između akšama i zore).</div>` +
+          return timelineBarHtml("night") +
             stepHtml("Hadis o kraju jacije", "t-wajib", "Do ponoći",
               "Poslanik ﷺ je rekao: <strong>„Vrijeme jacije traje do polovine noći.“</strong> Bez opravdanog razloga ne treba je odgađati poslije polovine noći.",
               "Sahih Muslim 612");
@@ -8321,17 +8487,25 @@
       },
       friday: {
         title: "Adabi Petka (Džuma)",
-        sub: "Sunneti najodabranijeg dana u sedmici",
+        sub: "Interaktivna čeklista za najodabraniji dan",
         render: () => {
-          const t = getTodayArrSafe();
+          const t = getTodayArrSafe(), now = new Date();
           const friWin = `${formatHM(t[4].h - 1)} – ${formatHM(t[4].h)}`;
-          return buildNumList([
-            ["Gusul (kupanje), čista odjeća i miris", "Buhari 880 • Muslim 846"],
-            ["Učenje sure El-Kehf", "El-Hakim 2/399 (sahih po Albaniju)"],
-            ["Puno salavata na Poslanika ﷺ", "Ebu Davud 1047 (sahih)"],
-            ["Rani dolazak i slušanje hutbe", `Džuma/Podne: ${formatHM(t[2].h)} (Buhari 881 • Muslim 850)`],
-            [`Sahat primanja dove (${friWin})`, "Zadnji sat pred akšam po većini ashaba (Ebu Davud 1048 • Nesai 1389 — sahih) te od sjedanja imama na minber do kraja namaza (Muslim 853)."]
-          ], "cond");
+          const fKey = `vk_fri_${now.getFullYear()}_${now.getMonth()+1}_${now.getDate()}`;
+          let st = {}; try { st = JSON.parse(safeGet(fKey) || "{}"); } catch (e) {}
+          const items = [
+            ["gusul", "Gusul (kupanje), čista odjeća i miris", "Buhari 880 • Muslim 846"],
+            ["kehf", "Učenje sure El-Kehf (svjetlo između dva petka)", "El-Hakim 2/399 (sahih po Albaniju)"],
+            ["salawat", "Puno salavata na Poslanika ﷺ", "Ebu Davud 1047 (sahih)"],
+            ["early", `Rani dolazak na džumu (${formatHM(t[2].h)}) i slušanje hutbe`, "Buhari 881 • Muslim 850"],
+            ["dua", `Zadnji sahat dove (${friWin}) i uz minber`, "Buhari 935 • Muslim 853 • Ebu Davud 1048"]
+          ];
+          return bento3Html([["Džuma", formatHM(t[2].h), ""], ["Sahat dove", friWin, "gold"], ["Danas", `${items.filter(([k])=>st[k]).length} / 5`, ""]]) +
+            `<div class="fri-chk-list" data-frikey="${fKey}">` +
+            items.map(([k, ttl, sub]) => `<div class="fri-chk-row ${st[k]?"done":""}" data-fk="${k}">
+              <span class="vird-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <div><div class="fri-t">${ttl}</div><div class="fri-s">${sub}</div></div>
+            </div>`).join("") + `</div>`;
         }
       },
       ram_before: {
@@ -8797,6 +8971,7 @@
         title: "Sihr, urok i praznovjerje",
         sub: "Liječenje po Sunnetu vs zapisi, amajlije i gatanje",
         render: () =>
+          cmpGridHtml("Šerijatska rukja", ["<strong>El-Fatiha</strong> & Ajetul-Kursija", "<strong>3 zaštitne sure</strong> (3×)", "<strong>Jutarnji/večernji zikr</strong>", "<strong>„Allahumme barik“</strong>"], "Haram & Širk", ["<strong>Zapisi i amajlije</strong>", "<strong>Gatanje, šolja, horoskop</strong>", "<strong>Crveni konac / plavo oko</strong>", "<strong>Salijevanje olova</strong>"]) +
           `<div class="sheet-note">Jedini zaštitnik i Liječnik je Allah. Svaka zaštita traži se isključivo putem Kur'ana, zikra i dozvoljene medicine — nikad preko zapisa, vračara i čvorova.</div>` +
           stepHtml("1. Šta je strogo zabranjeno (Haram / Širk)", "t-rukn", "Zabrana",
             "• <strong>Amajlije, zapisi i „olovo“:</strong> „Ko okači amajliju (temimu), učinio je širk“ (bilo oko vrata, u autu, na djetetu ili u kući). Po jačem stavu selefa (Ibn Mes'ud r.a., Ibrahim en-Neha'i, Ibn Baz, Ibn Usejmin), <strong>zabranjeno je nositi čak i zapise s kur'anskim ajetima</strong> kako bi se zatvorila vrata širku i ponižavanju Kur'ana.<br>" +
@@ -9238,6 +9413,7 @@
             "Tirmizi 806 • Ebu Davud 1375, 1439");
       }
       return sw +
+        cmpGridHtml("NE kvari post", ["<strong>Jelo iz zaborava</strong> (nastavi)", "<strong>Buđenje džunup</strong>", "<strong>Misvak / pranje zuba</strong>", "<strong>Tuširanje, kapi oči/uši</strong>", "<strong>Vađenje krvi</strong> za nalaz"], "KVARI post", ["<strong>Namjerno jelo / piće</strong>", "<strong>Pušenje</strong>", "<strong>Namjerno povraćanje</strong>", "<strong>Hajz ili nifas</strong>", "<strong>Spolni odnos</strong> (kefaret)"]) +
         `<div class="sheet-note"><strong>Suština posta:</strong> „Ko ne ostavi lažan govor i postupanje po njemu, Allahu nije potrebno da ostavlja svoju hranu i piće.“ Ako te neko vrijeđa, reci: <em>„Ja postim!“</em> (<strong>Buhari 1903, 1904</strong>)</div>` +
         stepHtml("Šta KVARI post", "t-rukn", "Kvari",
           "• Namjerno jelo, piće ili pušenje (od zore do zalaska)<br>• Spolni odnos tokom dana (povlači kefaret)<br>• Namjerno izazvano povraćanje (<em>Tirmizi 720, sahih</em>)<br>• Pojava hajza ili nifasa<br>• Hranljive infuzije (zamjena za hranu)",
@@ -9921,6 +10097,7 @@
       prayer: (v, btn) =>
         `<button type="button" class="gps-btn" id="openCoachFromPrayer" style="margin:0 0 11px;padding:10px;">&#9654; Pokreni animirani vodič za početnike</button>` +
         buildPrayerSteps(Number(btn.dataset.rk)),
+      recitation: v => buildRecitationView(v),
       pillars: v => buildPillarsView(v),
       sahw: v => buildSahwView(v),
       purif: v => buildPurifView(v),
@@ -9973,6 +10150,32 @@
         if (listOpen) out += `</div>`;
         body.innerHTML = out + srcHtml;
       });
+
+      root.querySelectorAll(".s-step").forEach(step => {
+        const ar = step.querySelector(".ar-line")?.textContent?.trim() || "";
+        const tr = step.querySelector(".tr-line")?.textContent?.trim() || "";
+        if (!ar && !tr) return;
+        const head = step.querySelector(".s-step-head");
+        if (!head || head.querySelector(".copy-btn")) return;
+        const cBtn = document.createElement("button");
+        cBtn.type = "button";
+        cBtn.className = "copy-btn";
+        cBtn.textContent = "Kopiraj";
+        cBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          const txt = [ar, tr].filter(Boolean).join("\n\n");
+          const done = () => {
+            tapVib();
+            cBtn.classList.add("ok");
+            cBtn.textContent = "✓ Kopirano";
+            showToast("✓ Dova kopirana");
+            setTimeout(() => { cBtn.classList.remove("ok"); cBtn.textContent = "Kopiraj"; }, 1600);
+          };
+          if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
+          else done();
+        });
+        head.appendChild(cBtn);
+      });
     }
     let sheetSwipeBind = null;
     function attachSheetTabs(sKey, dirCls) {
@@ -9991,6 +10194,27 @@
         closeModal(guideModal);
         setTimeout(() => openCoach(4), 180);
       });
+      const friList = document.querySelector("#guideModalText .fri-chk-list");
+      if (friList) {
+        const fKey = friList.dataset.frikey;
+        let st = {}; try { st = JSON.parse(safeGet(fKey) || "{}"); } catch (e) {}
+        friList.querySelectorAll(".fri-chk-row").forEach(row => {
+          row.addEventListener("click", () => {
+            const k = row.dataset.fk;
+            st[k] = !st[k];
+            safeSet(fKey, JSON.stringify(st));
+            row.classList.toggle("done", st[k]);
+            const allRows = [...friList.querySelectorAll(".fri-chk-row")];
+            const cnt = allRows.filter(x => !!st[x.dataset.fk]).length;
+            const tiles = document.querySelectorAll("#guideModalText .b3-val");
+            if (tiles[2]) tiles[2].textContent = `${cnt} / 5`;
+            if (st[k]) {
+              if (navigator.vibrate) navigator.vibrate([12, 24, 12]);
+              showNurCelebrate(cnt === 5 ? "Džuma mubarek! Svih 5 adaba ✓" : null, row.querySelector(".vird-chk"));
+            } else tapVib();
+          });
+        });
+      }
       const zkIn = document.getElementById("zkAmtInput");
       const zkOut = document.getElementById("zkOutVal");
       if (zkIn && zkOut) {

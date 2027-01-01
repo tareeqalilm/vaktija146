@@ -1368,29 +1368,32 @@
     }
 
     .heat-wrap {
-      padding: 12px;
-      border-radius: 18px;
-      background: var(--surface-sub);
-      border: 1px solid var(--line);
+      padding: 13px 12px 10px;
+      border-radius: 22px;
     }
-    .heat-head { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 9.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .heat-head {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+      text-align: center; font-size: 9.5px; font-weight: 700; color: var(--muted);
+      padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
     .heat-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .heat-cell {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid transparent;
+      aspect-ratio: 1.24;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      border: 1px solid rgba(255, 255, 255, 0.04);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
     }
-    html.ui-light .heat-cell { background: rgba(0, 0, 0, 0.05); }
-    .heat-cell.empty { background: transparent; }
-    .heat-cell.today { border-color: var(--accent-border); color: var(--text-strong); }
+    html.ui-light .heat-cell { background: rgba(0, 0, 0, 0.045); border-color: rgba(0, 0, 0, 0.04); }
+    .heat-cell.empty { background: transparent; border-color: transparent; }
+    .heat-cell.future { opacity: 0.30; pointer-events: none; }
+    .heat-cell.today { border-color: var(--accent-light); color: var(--text-strong); box-shadow: 0 0 10px var(--accent-soft); }
     .heat-cell.lv1 { background: hsla(var(--h), 70%, 54%, 0.16); color: var(--text); }
     .heat-cell.lv2 { background: hsla(var(--h), 72%, 54%, 0.30); color: var(--text-strong); }
     .heat-cell.lv3 { background: hsla(var(--h), 75%, 54%, 0.48); color: var(--text-strong); }
@@ -1402,7 +1405,10 @@
     .heat-grid.yearly { grid-template-columns: repeat(auto-fill, minmax(12.5px, 1fr)); gap: 4px; }
     .heat-grid.yearly .heat-cell { border-radius: 3px; font-size: 0; }
     .heat-grid.yearly .heat-cell.sel { transform: scale(1.38); box-shadow: 0 0 0 1.4px var(--text-strong); }
-    .heat-tip { text-align: center; font-size: 11.5px; font-weight: 600; color: var(--accent-light); margin-top: 9px; min-height: 16px; }
+    .heat-tip {
+      text-align: center; font-size: 11px; font-weight: 600; color: var(--accent-light);
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); min-height: 16px;
+    }
     .heat-leg {
       display: flex; align-items: center; justify-content: center; gap: 5px;
       margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line);
@@ -7349,8 +7355,9 @@
           if (cnt > 0) mActive++;
           if (cnt === 5) { mFull++; run++; if (run > maxRun) maxRun = run; } else run = 0;
           const isTod = (ry === y && rm === m && d === todayD);
+          const isFut = ry > y || (ry === y && rm > m) || (ry === y && rm === m && d > todayD);
           const popCls = withPop ? "heat-pop" : "";
-          cells += `<div class="heat-cell ${popCls} ${cnt ? "lv" + cnt : ""} ${isTod ? "today" : ""}" style="--i:${d - 1};" data-htip="${String(d).padStart(2,"0")}.${String(rm+1).padStart(2,"0")}. • ${cnt}/5 namaza">${d}</div>`;
+          cells += `<div class="heat-cell ${popCls} ${cnt ? "lv" + cnt : ""} ${isTod ? "today" : ""} ${isFut ? "future" : ""}" style="--i:${d - 1};" data-htip="${String(d).padStart(2,"0")}.${String(rm+1).padStart(2,"0")}. • ${cnt}/5 namaza">${d}</div>`;
         }
         return {
           title: `${mNames[rm]} ${ry}.`,
@@ -7374,9 +7381,10 @@
         if (cnt > 0) yActive++;
         if (cnt === 5) { yFull++; run++; if (run > maxRun) maxRun = run; } else run = 0;
         const isTod = (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === todayD);
+        const isFut = targetY > y || (targetY === y && dt > new Date(y, m, todayD));
         const dStr = `${String(dt.getDate()).padStart(2,"0")}.${String(dt.getMonth()+1).padStart(2,"0")}.${targetY}.`;
         const popCls = withPop ? "heat-pop" : "";
-        cells += `<div class="heat-cell ${popCls} ${cnt ? "lv" + cnt : ""} ${isTod ? "today" : ""}" style="--i:${Math.floor(i/7)};" data-htip="${dStr} • ${cnt}/5 namaza"></div>`;
+        cells += `<div class="heat-cell ${popCls} ${cnt ? "lv" + cnt : ""} ${isTod ? "today" : ""} ${isFut ? "future" : ""}" style="--i:${Math.floor(i/7)};" data-htip="${dStr} • ${cnt}/5 namaza"></div>`;
       }
       return {
         title: `${targetY}. godina`,
@@ -7591,7 +7599,7 @@
             </div>
           </div>
         </div>
-        <div class="heat-wrap" id="pHeatCard">${hm.body}</div>
+        <div class="glass heat-wrap" id="pHeatCard">${hm.body}</div>
 
         <div class="glass night-strip" style="margin-top:10px;">
           <div class="st-col">

@@ -7159,9 +7159,16 @@
         if (dow === 5) sp.push(["kehf", "Sura El-Kehf (Džuma)", "Petak"]);
         if (isRam) {
           sp.push(["tarawih", "Teravija namaz (do kraja s imamom)", "Cijela noć"]);
-          if (hm === 9 && hd >= 20) sp.push(["qadr", "Dova Noći Kadr (El-'Afuvv)", "Zadnjih 10"]);
+          if (hm === 9 && hd >= 20) {
+            const t = getTodayArrSafe();
+            const nowH = n.getHours() + n.getMinutes() / 60;
+            const nightNum = nowH < t[0].h ? hd : hd + 1;
+            const isOdd = nightNum <= 29 && nightNum % 2 === 1;
+            if (nightNum <= 30) sp.push(["qadr", "Noćni namaz & Dova Noći Kadr", isOdd ? `${nightNum}. noć (Neparna ★)` : `Zadnjih 10 • ${nightNum}. noć`]);
+          }
+          if (hm === 9 && hd >= 28) sp.push(["fitr", "Zekatul-fitr (prije Bajram-namaza)", "Vadžib"]);
         } else if ((hm === 10 && hd === 1) || (hm === 12 && hd === 10)) {
-          sp.push(["eid", "Bajram-namaz & Tekbiri", "Bajram"]);
+          sp.push(["eid", hm === 12 ? "Bajram-namaz, Kurban & Tekbiri" : "Bajram-namaz & Tekbiri", "Bajram"]);
         } else if (hm === 12 && hd >= 11 && hd <= 13) {
           sp.push(["tashriq", "Tekbiri poslije farza (Dani Tešrika)", "Zikr dana"]);
         } else {
@@ -9492,9 +9499,11 @@
         sub: "Vrhunac mjeseca i završni propisi",
         render: () =>
           `<div class="sheet-note">Poslanik ﷺ bi u zadnjih 10 noći zategao svoj pojas, oživljavao noć ibadetom, budio svoju porodicu i boravio u i'tikafu (<strong>Buhari 2024 • Muslim 1174</strong>).</div>` +
-          stepHtml("1. Traženje Lejletul-kadra", "t-sunnah", "Neparne noći",
-            "Traži se u <strong>zadnjih 10 noći</strong>, posebno u <strong>neparnim noćima</strong> (21., 23., 25., 27., 29.). Noć počinje od akšama i traje do zore.",
-            "Buhari 2017 • Muslim 1169") +
+          stepHtml("1. Lejletul-kadr: Neparne noći i česte zablude", "t-sunnah", "Neparne noći",
+            "• <strong>Neparne noći:</strong> Traži se u zadnjih 10 noći, a posebno u neparnim (<strong>21., 23., 25., 27., 29.</strong>) — svaka noć počinje <strong>od akšama</strong> (npr. 21. noć nastupa na akšam 20. dana) i traje do zore.<br>" +
+            "• <strong>Zabluda o „samo 27. noći“:</strong> Nije ograničena samo na 27. noć (viđena je i 21. i 23. noći — <em>Buhari 2016 • Muslim 1167</em>, dok je 27. najizglednija po <em>Muslimu 762</em>). Ko oživi svih 10 noći, sigurno je neće promašiti.<br>" +
+            "• <strong>Kako se provodi &amp; znak jutra:</strong> Ko je provede u noćnom namazu (2+2), Kur'anu i dovi s imanom — opraštaju mu se prošli grijesi (<em>Buhari 1901 • Muslim 760</em>). Nema posebnog izmišljenog „Kadr-namaza“. Znak nakon te noći: sunce ujutro izlazi bijelo bez jakih zraka (<em>Muslim 762</em>).",
+            "Buhari 1901, 2016, 2017, 2024 • Muslim 760, 762, 1167, 1169") +
           `<div class="s-step"><div class="s-step-head"><div class="s-step-title">2. Dova u Noći Kadr</div><span class="s-tag t-sunnah">Sunnet</span></div>` +
           `<div class="ar-line">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div>` +
           `<div class="tr-line">Allahumme inneke 'afuvvun tuhibbul-'afve fa'fu 'anni.</div>` +

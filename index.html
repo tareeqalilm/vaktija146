@@ -1314,10 +1314,8 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 8px;
-      padding: 14px 10px 10px;
-      border-radius: 18px;
-      background: var(--surface-sub);
-      border: 1px solid var(--line);
+      padding: 15px 12px 12px;
+      border-radius: 22px;
       align-items: end;
     }
     .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -1349,10 +1347,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: 13px 13px;
-      border-radius: 18px;
-      background: var(--surface-sub);
-      border: 1px solid var(--line);
+      padding: 14px 15px;
+      border-radius: 22px;
     }
     .h-bar-row { display: flex; flex-direction: column; gap: 4px; }
     .h-bar-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -3594,8 +3590,8 @@
     .vird-row.done .vird-line::after { width: 100%; }
 
     .donut-card {
-      border-radius: 18px; padding: 13px 14px; display: flex; align-items: center; gap: 14px;
-      margin-bottom: 10px; background: var(--surface-sub); border: 1px solid var(--line);
+      border-radius: 22px; padding: 14px 15px; display: flex; align-items: center; gap: 15px;
+      margin-bottom: 10px;
     }
     .donut-legend { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
     .dl-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
@@ -7510,7 +7506,7 @@
           </div>
         </div>
 
-        <div class="donut-card">
+        <div class="glass donut-card">
           ${donutSvg}
           <div class="donut-legend">
             <div class="dl-row"><span class="dl-left"><span class="dl-dot" style="background:var(--gold)"></span>Dani 5/5</span><span class="dl-val">${mFull} / ${todayD}</span></div>
@@ -7520,10 +7516,10 @@
         </div>
 
         <div class="sec-head" style="margin-top:8px;"><span>Zadnjih 7 dana</span><span class="sec-meta">${wTot} / 35</span></div>
-        <div class="bar-chart">${wCols}</div>
+        <div class="glass bar-chart">${wCols}</div>
 
         <div class="sec-head" style="margin-top:14px;"><span>Po namazu</span><span class="sec-meta">${mNames[m]}</span></div>
-        <div class="h-bar-list">${prayerRows}</div>
+        <div class="glass h-bar-list">${prayerRows}</div>
       `;
 
       const rcBtn = document.getElementById("openRecapBtn");
